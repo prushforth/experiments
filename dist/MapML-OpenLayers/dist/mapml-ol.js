@@ -24658,15 +24658,15 @@ class hT {
     return a;
   }
   _onPointerMove(t) {
-    var s;
+    var r;
     if (t.dragging) return;
-    const e = this._featureAtPixel(t.pixel), n = this._map.getTargetElement();
-    if (e) {
-      n && (n.style.cursor = "pointer");
-      const r = ((s = this._subRingAt(e, t.pixel)) == null ? void 0 : s.link) ?? e._featureLink;
-      r ? (this._tooltipEl.hidden = !0, this._tooltip.setPosition(void 0), this.showLinkPreview(r)) : (this.hideLinkPreview(), this._tooltipEl.textContent = this._featureCaption(e._featureEl), this._tooltipEl.hidden = !1, this._tooltip.setPosition(t.coordinate));
+    const n = this._map.getOverlayContainerStopEvent().contains(t.originalEvent.target) ? null : this._featureAtPixel(t.pixel), s = this._map.getTargetElement();
+    if (n) {
+      s && (s.style.cursor = "pointer");
+      const o = ((r = this._subRingAt(n, t.pixel)) == null ? void 0 : r.link) ?? n._featureLink;
+      o ? (this._tooltipEl.hidden = !0, this._tooltip.setPosition(void 0), this.showLinkPreview(o)) : (this.hideLinkPreview(), this._tooltipEl.textContent = this._featureCaption(n._featureEl), this._tooltipEl.hidden = !1, this._tooltip.setPosition(t.coordinate));
     } else
-      n && (n.style.cursor = ""), this._tooltipEl.hidden = !0, this._tooltip.setPosition(void 0), this.hideLinkPreview();
+      s && (s.style.cursor = ""), this._tooltipEl.hidden = !0, this._tooltip.setPosition(void 0), this.hideLinkPreview();
   }
   // Keyboard focus on a feature shows its caption at `coordinate`, as
   // MapML.js geometry.js `_handleFocus` opens the feature's Leaflet tooltip
@@ -31371,9 +31371,11 @@ class nA {
       paginate: {
         index: t,
         total: a,
+        // stops at the first and last feature, as MapML.js's
+        // _previousFeature/_nextFeature
         onNavigate: (h) => {
-          const c = (t + h + a) % a;
-          this._showFeature(c, e);
+          const c = t + h;
+          c < 0 || c >= a || this._showFeature(c, e);
         }
       }
     });
@@ -40038,7 +40040,7 @@ class cL extends HTMLElement {
   }
   attributeChangedCallback(t, e, n) {
     var s, r;
-    e !== n && (t === "checked" ? this._handleChange() : t === "hidden" || t === "label" ? (s = this._viewer) == null || s.dispatchEvent(new CustomEvent("mapml:layerschanged")) : t === "opacity" && (this._opacity = +n, (r = this._extentGroup) == null || r.setOpacity(this._opacity)));
+    e !== n && (t === "checked" ? this._handleChange() : t === "hidden" || t === "label" ? (s = this._viewer) == null || s.dispatchEvent(new CustomEvent("mapml:layerschanged")) : t === "opacity" && (this._opacity = +n, (r = this._extentGroup) == null || r.setOpacity(this._opacity), this._opacitySlider && (this._opacitySlider.value = n)));
   }
   // Reflect opacity to the extent group (called by the opacity slider). Records
   // `_opacity` so `get opacity()` and the slider stay in sync.
