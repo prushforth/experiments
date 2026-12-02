@@ -24,10 +24,15 @@ body > [is="web-map"]:only-child {
  */
 mapml-viewer:defined,
 [is="web-map"]:defined {
-  height: 100%;
   max-width: 100%;
-  width: 100%;
   vertical-align: middle;
+}
+/* Viewers fill their container, except on a page about their default size.
+   :where() keeps the specificity this rule had without the opt-out. */
+:where(body:not(.default-size)) mapml-viewer:defined,
+:where(body:not(.default-size)) [is="web-map"]:defined {
+  height: 100%;
+  width: 100%;
 }
 
 /* Pre-style to avoid FOUC of inline map-layer and fallback content. */
