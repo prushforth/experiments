@@ -6,6 +6,116 @@ Hosts experiments for the [Web Map Custom Element](https://github.com/Maps4HTML/
 
 Experiments are listed here: https://maps4html.org/experiments/index.html
 
+## Creating a three-implementation experiment
+
+An experiment compares one use case in MapML.js (Leaflet), MapML-MapLibre and
+MapML-OpenLayers, each in its own `<iframe>`, because each library defines its
+own `<mapml-viewer>`. [templates/use-case/](templates/use-case/) is the folder to
+copy. Its [index.html](templates/use-case/index.html) comment describes the
+layout. For a single map in one library, copy
+[templates/full-page/index.html](templates/full-page/index.html) instead.
+
+1. **Build the libraries into `dist/`.** Pages load them from there, through
+   [templates/experiment.js](templates/experiment.js). From each sibling
+   checkout:
+
+   ```sh
+   (cd ../mapml.js && npx grunt experiments)        # dist/MapML.js/
+   (cd ../MapML-MapLibre && npm run experiments)    # dist/MapML-MapLibre/
+   (cd ../MapML-OpenLayers && npm run experiments)  # dist/MapML-OpenLayers/
+   ```
+
+   Then serve the site with `npm start`, which runs Vite on
+   http://localhost:8080/. Use this server, not a plain static one: it serves
+   `.mapml` as `text/mapml`.
+
+2. **Copy the template** into its section of the site, named after the use
+   case:
+
+   ```sh
+   cp -r templates/use-case styling/my-use-case
+   ```
+
+3. **Fix the script path in every page.** Each page has one relative path, the
+   `<script src=".../experiment.js">`, and in the template it points at
+   `templates/experiment.js` from inside `templates/`. For a use case two
+   folders below the root (like `styling/my-use-case/`), run:
+
+   ```sh
+   cd styling/my-use-case
+   find . -name '*.html' -exec sed -i 's|src="\(\(\.\./\)*\)experiment\.js"|src="../\1templates/experiment.js"|' {} +
+   ```
+
+   At another depth, put one `../` in the replacement for each folder level
+   below the root, minus one. The breadcrumb's `data-home` link is rewritten at
+   runtime, so its static `href` only matters without scripting.
+
+4. **Drop the variants that don't apply.** The landing page is a matrix of
+   content type (inline or remote) by root element (`<mapml-viewer>` or
+   `<map is="web-map">`). Delete the pages you don't need, along with their nav
+   links and matrix cells. If only one variant is left, delete the landing page
+   too and rename the comparison page to the use case's `index.html`. Name the
+   remaining variant in the header with `.experiment-tags`, as
+   [progressive-enhancement/index.html](progressive-enhancement/index.html)
+   does.
+
+5. **Author the map once, then copy it to the other implementations.**
+   - Write the markup in one frame, for example `inline/leaflet/index.html`,
+     between its `<!-- code -->` and `<!-- /code -->` markers. That's what the
+     comparison page shows under **View code** and what **Copy code** copies.
+   - Copy it to the other two frames. Only `data-impl`, the `<title>` and the
+     `<h1>` differ. Check with
+     `diff inline/leaflet/index.html inline/ol/index.html`.
+   - Each frame's `web-map.html` has the same layer markup inside
+     `<map is="web-map">`.
+   - Remote variant: put the layer content in `.mapml` documents beside each
+     frame (one set per implementation folder, identical unless the markup
+     really has to differ). Frames reference them with
+     `<map-layer src="…" checked>`. These documents are parsed as XML, so
+     boolean attributes need values (`checked="checked"`). A bare `checked`
+     is a parse error and the layer doesn't load.
+   - Put assets shared by every variant (styles, data) in the use case's
+     `styles/` folder.
+
+6. **Write the prose.** Each comparison page has a `.lede` saying what to look
+   for, one `.example-description` per implementation, and a footer. The
+   landing page has a lede and a note explaining any empty cells. Keep the
+   column order MapML.js, MapML-MapLibre, MapML-OpenLayers.
+
+7. **Mark what an implementation can't do.** Keep the column and replace its
+   `<iframe>` with a note, so the gap is visible:
+
+   ```html
+   <article class="example" data-unavailable>
+     <h2>MapML-MapLibre</h2>
+     <div class="example-map example-unavailable">
+       <p>MapML-MapLibre does not support … yet.</p>
+     </div>
+   </article>
+   ```
+
+8. **Tag it.** Add
+   `<p class="experiment-feature-tags" data-tags="tag-a tag-b"></p>` to the
+   header of each comparison page. Each name must match a
+   `<button data-tag>` in the root [index.html](index.html) (its
+   `data-tag-buttons` list), which also sets the pill colours. Use existing tags
+   where possible. Add a new tag only if several experiments will share it;
+   [tags.js](tags.js) explains why.
+
+9. **List it on the site.** In the matching section of the root
+    [index.html](index.html), add
+    `<li data-tags="tag-a tag-b"><a href="styling/my-use-case/">…</a>`.
+
+10. **Check every page** at http://localhost:8080/. Each frame should render
+    with no console errors. **View code** should show the authored markup, and
+    **Open full page** should open the frame. To try a frame with another
+    library, add `?impl=leaflet|maplibre|openlayers` to its URL.
+
+11. **Record findings.** If building the comparison turns up a defect or a
+    design question, write it in a `README.md` in the use case folder, ending
+    with a **Candidate issues** section. Then add a row for it to the table
+    below.
+
 ## Findings to raise as issues
 
 Some experiments carry a `README.md` of working notes: a defect or a design

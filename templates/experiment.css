@@ -5,6 +5,10 @@
  * Two page shapes:
  *   <body>                  a responsive grid of framed maps (.examples)
  *   <body class="full-page"> one map filling the viewport
+ *
+ * Add the default-size class to both shapes to leave the maps and their
+ * frames at their default object size (300 x 150) instead of filling the
+ * available space.
  */
 
 :root {
@@ -198,6 +202,17 @@ map-layer {
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+body.default-size .example-map {
+  width: fit-content;
+  height: auto;
+}
+
+/* auto is the iframe's default object size, 300 x 150. */
+body.default-size .example-map iframe {
+  width: auto;
+  height: auto;
 }
 
 /* Stands in for the frame where an implementation does not support the variant. */
