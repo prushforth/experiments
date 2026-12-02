@@ -62475,10 +62475,7 @@ var ele = `<img src="data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAA
 	#t = null;
 	#n = null;
 	#r = !1;
-	#i = {
-		width: !1,
-		height: !1
-	};
+	#i = null;
 	#a = !1;
 	#o = null;
 	#s = null;
@@ -62552,10 +62549,10 @@ ${VI}
 ${gce}
 ${tce}
 ${ace}
-${Xse}`, e.appendChild(t), this.#n = document.createElement("div"), this.#n.className = "container", e.appendChild(this.#n);
+${Xse}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.textContent = ":host(mapml-viewer) {}", e.appendChild(this.#i), this.#n = document.createElement("div"), this.#n.className = "container", e.appendChild(this.#n);
 	}
 	_teardownRenderRoot() {
-		this.#t = null, this.#n = null;
+		this.#t = null, this.#i = null, this.#n = null;
 	}
 	get renderRoot() {
 		return this.#t;
@@ -62714,15 +62711,13 @@ ${Xse}`, e.appendChild(t), this.#n = document.createElement("div"), this.#n.clas
 		this.setAttribute("pitch", String(e));
 	}
 	get width() {
-		let e = this.getAttribute("width");
-		return e === null ? this.clientWidth : Number(e);
+		return +window.getComputedStyle(this).width.replace("px", "");
 	}
 	set width(e) {
 		this.setAttribute("width", String(e));
 	}
 	get height() {
-		let e = this.getAttribute("height");
-		return e === null ? this.clientHeight : Number(e);
+		return +window.getComputedStyle(this).height.replace("px", "");
 	}
 	set height(e) {
 		this.setAttribute("height", String(e));
@@ -62825,7 +62820,11 @@ ${Xse}`, e.appendChild(t), this.#n = document.createElement("div"), this.#n.clas
 	}
 	#K(e) {
 		let t = this.getAttribute(e);
-		t === null || t === "" ? (this.#i[e] && this.style.removeProperty(e), this.#i[e] = !1) : (this.style[e] = `${Number(t)}px`, this.#i[e] = !0), this.#e.map?.resize();
+		this._applySize(e, t === null || t === "" ? null : Number(t)), this.#e.map?.resize();
+	}
+	_applySize(e, t) {
+		let n = this.#i?.sheet?.cssRules[0];
+		n !== void 0 && (t === null ? n.style.removeProperty(e) : n.style.setProperty(e, `${t}px`));
 	}
 	#q(e) {
 		iI(e) || console.warn(`Undefined projection: ${e}`);
@@ -63383,6 +63382,13 @@ var W$ = "web-map-default-style", G$ = "mapml-web-map", ile = `
 [is="web-map"] > :not(area):not(.${G$}) { display: none !important; }
 `, K$ = class extends H$(HTMLMapElement) {
 	#e = null;
+	#t = {
+		width: !1,
+		height: !1
+	};
+	_applySize(e, t) {
+		t === null ? (this.#t[e] && this.style.removeProperty(e), this.#t[e] = !1) : (this.style[e] = `${t}px`, this.#t[e] = !0);
+	}
 	get areas() {
 		return this.getElementsByTagName("area");
 	}
@@ -63390,20 +63396,20 @@ var W$ = "web-map-default-style", G$ = "mapml-web-map", ile = `
 		return this.#e;
 	}
 	connectedCallback() {
-		super.connectedCallback(), this.#t();
+		super.connectedCallback(), this.#n();
 	}
-	#t() {
+	#n() {
 		let e = this.getAttribute("name");
 		e !== null && e !== "" && (this.#e = document.querySelector(`img[usemap="#${CSS.escape(e)}"]`), this.#e?.setAttribute("hidden", ""));
 	}
 	_attachShadowRoot() {
 		let e = this.querySelector(`:scope > div.${G$}`);
-		return e === null && (e = document.createElement("div"), e.className = G$, this.appendChild(e)), this.#n(), e.shadowRoot ?? e.attachShadow({ mode: "open" });
+		return e === null && (e = document.createElement("div"), e.className = G$, this.appendChild(e)), this.#r(), e.shadowRoot ?? e.attachShadow({ mode: "open" });
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), this.querySelector(`:scope > div.${G$}`)?.remove(), this._teardownRenderRoot(), this.#e = null;
 	}
-	#n() {
+	#r() {
 		let e = this.getRootNode(), t = e instanceof ShadowRoot;
 		if ((t ? e.getElementById(W$) : document.getElementById(W$)) !== null) return;
 		let n = document.createElement("style");

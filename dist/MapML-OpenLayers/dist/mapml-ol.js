@@ -38340,13 +38340,16 @@ const cy = (i) => class extends i {
   // overriding the default object size. Ported from MapML.js mapml-viewer.js
   // _changeWidth/_changeHeight (which poke the :host rule + container, then
   // invalidateSize); OL's equivalent of Leaflet invalidateSize is updateSize.
+  // Unlike MapML.js, the container is not given the attribute's size too:
+  // `.mapml-container` fills the host, and author CSS on the host beats
+  // the attribute, as it does an <img>'s.
   _changeWidth(t) {
     var e, n;
-    (e = this._sizeStyle) != null && e.sheet && (this._sizeStyle.sheet.cssRules[0].style.width = t + "px"), this._container && (this._container.style.width = t + "px"), (n = this._map) == null || n.updateSize();
+    (e = this._sizeStyle) != null && e.sheet && (this._sizeStyle.sheet.cssRules[0].style.width = t + "px"), (n = this._map) == null || n.updateSize();
   }
   _changeHeight(t) {
     var e, n;
-    (e = this._sizeStyle) != null && e.sheet && (this._sizeStyle.sheet.cssRules[0].style.height = t + "px"), this._container && (this._container.style.height = t + "px"), (n = this._map) == null || n.updateSize();
+    (e = this._sizeStyle) != null && e.sheet && (this._sizeStyle.sheet.cssRules[0].style.height = t + "px"), (n = this._map) == null || n.updateSize();
   }
   // Whether the optional controls (currently the layer control) are shown.
   // Presence of the `controls` attribute gates them, mirroring MapML.js.
