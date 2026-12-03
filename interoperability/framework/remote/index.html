@@ -15,19 +15,19 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Current conditions in four implementations — remote MapML</title>
+    <title>JS framework interoperability — remote MapML</title>
     <script src="../../../templates/experiment.js"></script>
   </head>
   <body>
     <header class="experiment-header">
-      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a> / <a href="../../">Interoperability</a> / <a href="../">Current conditions</a></p>
-      <h1>Current conditions in four implementations, from remote MapML</h1>
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a> / <a href="../../">Interoperability</a> / <a href="../">JS frameworks</a></p>
+      <h1>Three map rendering engines, two component frameworks</h1>
       <p class="lede">
-        The same CBMTILE map in each implementation: Environment and Climate Change Canada's
-        Current Conditions layer over the Canada Base Map, which is <code>hidden</code>, so the
-        layer control lists only Current Conditions. Click a station to query it. Both layers are
-        MapML documents fetched by <code>&lt;map-layer src&gt;</code>, which are parsed as XHTML.
+        The component frameworks include W3C standard HTML Web Components and the GC Design System's Stencil.js-based map component.
+        The map rendering engines include Leaflet, MapLibre, and OpenLayers.
+        The same map markup in MapML.js (Leaflet), MapML-MapLibre, MapML-OpenLayers and Stencil.js-based (Leaflet) GC Design System map component.
       </p>
+      <p>Each implementation folder has the same two MapML documents.</p>
       <nav class="experiment-nav" aria-labelledby="content-type-label">
         <span class="experiment-nav-label" id="content-type-label">Content type</span>
         <a href="../inline/">Inline</a>
@@ -70,7 +70,7 @@
       </article>
 
       <article class="example">
-        <h2>Stencil.js</h2>
+        <h2>Stencil.js (Leaflet)</h2>
         <div class="example-map">
           <iframe src="stencil/" title="Current conditions rendered by gcds-ext-map" loading="lazy"></iframe>`
         </div>
@@ -83,10 +83,6 @@
     </main>
 
     <footer class="experiment-footer">
-      <p>
-        Current Conditions from <a href="https://eccc-msc.github.io/open-data/msc-geomet/readme_en/">MSC GeoMet</a>,
-        Canada Base Map from Natural Resources Canada. Each implementation folder has the same two MapML documents.
-      </p>
     </footer>
   </body>
 </html>
