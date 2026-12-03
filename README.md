@@ -25,6 +25,15 @@ layout. For a single map in one library, copy
    (cd ../MapML-OpenLayers && npm run experiments)  # dist/MapML-OpenLayers/
    ```
 
+   A four-implementation experiment also needs the GC Design System map
+   component, `<gcds-ext-map>`. Build it and copy its browser distribution,
+   without its tests:
+
+   ```sh
+   (cd ../gcds-ext-map && npm run build)
+   rsync -a --delete --exclude test ../gcds-ext-map/dist/gcds-ext-map/ dist/gcds-ext-map/dist/gcds-ext-map/
+   ```
+
    Then serve the site with `npm start`, which runs Vite on
    http://localhost:8080/. Use this server, not a plain static one: it serves
    `.mapml` as `text/mapml`.
@@ -115,6 +124,21 @@ layout. For a single map in one library, copy
     design question, write it in a `README.md` in the use case folder, ending
     with a **Candidate issues** section. Then add a row for it to the table
     below.
+
+### Adding a fourth implementation: gcds-ext-map
+
+[interoperability/framework/](interoperability/framework/) extends
+the template with a fourth frame, `stencil/`, for `<gcds-ext-map>`, in both
+its `inline/` and `remote/` variants:
+
+- The frame is a copy of another frame with `data-impl="gcds"` (which loads
+  `dist/gcds-ext-map/`) and the root element renamed from `<mapml-viewer>` to
+  `<gcds-ext-map>`. The layer markup inside it is the same.
+- `<gcds-ext-map>` has no `<map is="web-map">` form, so drop the root element
+  axis: no `web-map.html` pages, and a landing page with a single column.
+- The comparison page adds a fourth `.example` and the `examples-four` class on
+  `<main class="examples">`, which lays the frames out four, two or one across,
+  so they never wrap three over one.
 
 ## Findings to raise as issues
 

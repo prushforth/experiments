@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+  REMOTE content type of the use case. Four framed maps: the three-implementation
+  comparison of templates/use-case/remote/index.html plus a fourth frame, stencil/, for the
+  Government of Canada Design System's <gcds-ext-map>. That element is loaded
+  from dist/gcds-ext-map/ through templates/experiment.js (data-impl="gcds").
+
+  Each frame's layers are <map-layer src> documents beside it: cbmt.mapml and
+  current-conditions.mapml, the same set in every implementation folder.
+
+  .examples-four lays the frames out four, two or one across (see
+  templates/experiment.css), so they never wrap three over one.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Current conditions in four implementations — remote MapML</title>
+    <script src="../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a> / <a href="../../">Interoperability</a> / <a href="../">Current conditions</a></p>
+      <h1>Current conditions in four implementations, from remote MapML</h1>
+      <p class="lede">
+        The same CBMTILE map in each implementation: Environment and Climate Change Canada's
+        Current Conditions layer over the Canada Base Map, which is <code>hidden</code>, so the
+        layer control lists only Current Conditions. Click a station to query it. Both layers are
+        MapML documents fetched by <code>&lt;map-layer src&gt;</code>, which are parsed as XHTML.
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="../inline/">Inline</a>
+        <a href="./" aria-current="page">Remote</a>
+      </nav>
+      <p class="experiment-feature-tags" data-tags="framework hidden rel-query legends">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+    </header>
+
+    <main class="examples examples-four">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="Current conditions rendered by MapML.js" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>The reference implementation, <code>&lt;mapml-viewer&gt;</code> on Leaflet.</p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="Current conditions rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p><code>&lt;mapml-viewer&gt;</code> on MapLibre GL JS.</p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="Current conditions rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p><code>&lt;mapml-viewer&gt;</code> on OpenLayers.</p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>Stencil.js</h2>
+        <div class="example-map">
+          <iframe src="stencil/" title="Current conditions rendered by gcds-ext-map" loading="lazy"></iframe>`
+        </div>
+        <div class="example-description">
+          <p>
+            The GC Design System map extension component, implemented on the Stencil.js custom elements framework. The MapML markup is essentially the same, with only the root <code>&lt;gcds-ext-map&gt;</code> replacing<code>&lt;mapml-viewer&gt;</code>.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>
+        Current Conditions from <a href="https://eccc-msc.github.io/open-data/msc-geomet/readme_en/">MSC GeoMet</a>,
+        Canada Base Map from Natural Resources Canada. Each implementation folder has the same two MapML documents.
+      </p>
+    </footer>
+  </body>
+</html>

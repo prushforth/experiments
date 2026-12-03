@@ -10,7 +10,7 @@
  * only ever needs to be fixed up in that one `src`.
  *
  * data-impl (or a ?impl= query parameter, which wins) selects the library:
- *   leaflet | openlayers | maplibre
+ *   leaflet | openlayers | maplibre | gcds
  *
  * The script also progressively enhances every `.example` block with a
  * View/Hide code + Copy code toolbar. `.example-map` holds either an inline
@@ -44,6 +44,12 @@
     maplibre: {
       label: 'MapML-MapLibre',
       src: 'dist/MapML-MapLibre/dist/mapml-maplibre.js'
+    },
+    // Defines <gcds-ext-map> rather than <mapml-viewer>, so its pages author
+    // that element and can't be switched to another library with ?impl=.
+    gcds: {
+      label: 'GC Design System map (gcds-ext-map)',
+      src: 'dist/gcds-ext-map/dist/gcds-ext-map/gcds-ext-map.esm.js'
     }
   };
   const ALIASES = {
@@ -52,7 +58,8 @@
     ol: 'openlayers',
     'mapml-ol': 'openlayers',
     'mapml-openlayers': 'openlayers',
-    'mapml-maplibre': 'maplibre'
+    'mapml-maplibre': 'maplibre',
+    'gcds-ext-map': 'gcds'
   };
 
   const requested = (
@@ -114,7 +121,7 @@
   function extractSource(text) {
     const marked = text.match(/<!--\s*code\s*-->([\s\S]*?)<!--\s*\/code\s*-->/i);
     if (marked) return dedent(marked[1]);
-    const open = /<(mapml-viewer|map)(?=[\s>])/i.exec(text);
+    const open = /<(mapml-viewer|gcds-ext-map|map)(?=[\s>])/i.exec(text);
     if (!open) return '';
     const close = '</' + open[1].toLowerCase() + '>';
     const end = text.toLowerCase().lastIndexOf(close);
@@ -308,7 +315,7 @@
     // A page that only frames other pages (an implementation comparison) has no
     // map element of its own and needs no library.
     const needsLibrary =
-      !!document.querySelector('mapml-viewer, [is="web-map"]') ||
+      !!document.querySelector('mapml-viewer, gcds-ext-map, [is="web-map"]') ||
       !!script.dataset.impl ||
       new URLSearchParams(location.search).has('impl');
     if (!needsLibrary) return;
