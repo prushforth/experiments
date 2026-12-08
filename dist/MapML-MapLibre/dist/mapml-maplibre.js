@@ -40715,11 +40715,11 @@ var QB = Object.assign(SI, {
 });
 ZB(QB);
 var $B = (e) => [e.max[0] - e.min[0], e.max[1] - e.min[1]];
-function eV(e, t, n, r) {
-	let i = (t) => {
-		let n = (r ? r() : e().bounds)[t];
-		return e().unproject(n[0], n[1]);
-	}, a = {
+function eV(e, t, n) {
+	let r = (t) => {
+		let r = (n ? n() : e().bounds)[t];
+		return e().unproject(r[0], r[1]);
+	}, i = {
 		tcrs: {
 			horizontal: {
 				name: "x",
@@ -40732,13 +40732,13 @@ function eV(e, t, n, r) {
 				max: (t) => Math.round($B(e().bounds)[1] / e().resolutions[t])
 			},
 			bounds: (e) => ({
-				min: [a.tcrs.horizontal.min, a.tcrs.vertical.min],
-				max: [a.tcrs.horizontal.max(e), a.tcrs.vertical.max(e)]
+				min: [i.tcrs.horizontal.min, i.tcrs.vertical.min],
+				max: [i.tcrs.horizontal.max(e), i.tcrs.vertical.max(e)]
 			})
 		},
 		pcrs: {
 			horizontal: {
-				name: t[0],
+				name: "easting",
 				get min() {
 					return e().bounds.min[0];
 				},
@@ -40747,7 +40747,7 @@ function eV(e, t, n, r) {
 				}
 			},
 			vertical: {
-				name: t[1],
+				name: "northing",
 				get min() {
 					return e().bounds.min[1];
 				},
@@ -40763,25 +40763,25 @@ function eV(e, t, n, r) {
 			horizontal: {
 				name: "longitude",
 				get min() {
-					return n ? n.lon[0] : i("min")[0];
+					return t ? t.lon[0] : r("min")[0];
 				},
 				get max() {
-					return n ? n.lon[1] : i("max")[0];
+					return t ? t.lon[1] : r("max")[0];
 				}
 			},
 			vertical: {
 				name: "latitude",
 				get min() {
-					return n ? n.lat[0] : i("min")[1];
+					return t ? t.lat[0] : r("min")[1];
 				},
 				get max() {
-					return n ? n.lat[1] : i("max")[1];
+					return t ? t.lat[1] : r("max")[1];
 				}
 			},
 			get bounds() {
 				return {
-					min: [a.gcrs.horizontal.min, a.gcrs.vertical.min],
-					max: [a.gcrs.horizontal.max, a.gcrs.vertical.max]
+					min: [i.gcrs.horizontal.min, i.gcrs.vertical.min],
+					max: [i.gcrs.horizontal.max, i.gcrs.vertical.max]
 				};
 			}
 		},
@@ -40810,8 +40810,8 @@ function eV(e, t, n, r) {
 			},
 			get bounds() {
 				return {
-					min: [a.tile.horizontal.min, a.tile.vertical.min],
-					max: [a.tile.horizontal.max, a.tile.vertical.max]
+					min: [i.tile.horizontal.min, i.tile.vertical.min],
+					max: [i.tile.horizontal.max, i.tile.vertical.max]
 				};
 			}
 		},
@@ -40819,20 +40819,20 @@ function eV(e, t, n, r) {
 			horizontal: {
 				name: "column",
 				min: 0,
-				max: (e) => Math.round(a.tcrs.horizontal.max(e) / $B(a.tile.bounds)[0])
+				max: (e) => Math.round(i.tcrs.horizontal.max(e) / $B(i.tile.bounds)[0])
 			},
 			vertical: {
 				name: "row",
 				min: 0,
-				max: (e) => Math.round(a.tcrs.vertical.max(e) / $B(a.tile.bounds)[1])
+				max: (e) => Math.round(i.tcrs.vertical.max(e) / $B(i.tile.bounds)[1])
 			},
 			bounds: (e) => ({
-				min: [a.tilematrix.horizontal.min, a.tilematrix.vertical.min],
-				max: [a.tilematrix.horizontal.max(e), a.tilematrix.vertical.max(e)]
+				min: [i.tilematrix.horizontal.min, i.tilematrix.vertical.min],
+				max: [i.tilematrix.horizontal.max(e), i.tilematrix.vertical.max(e)]
 			})
 		}
 	};
-	return a;
+	return i;
 }
 function tV(e) {
 	let t = e.map((e) => 1 / e), n = (e) => {
@@ -40884,7 +40884,7 @@ function nV(e) {
 			return [e / n + r, i - t / n];
 		}
 	};
-	return a.crs = eV(() => a, e.pcrsAxes ?? ["easting", "northing"], e.gcrsRange, e.gcrsFrom), a;
+	return a.crs = eV(() => a, e.gcrsRange, e.gcrsFrom), a;
 }
 var rV = 6378137, iV = Math.PI * rV, aV = 85.05112878;
 function oV() {
@@ -40942,7 +40942,7 @@ function oV() {
 			return [2 * iV * (e / n - .5), 2 * iV * (.5 - t / n)];
 		}
 	};
-	return e.crs = eV(() => e, ["easting", "northing"]), e;
+	return e.crs = eV(() => e), e;
 }
 var sV = nV({
 	name: "WGS84",
@@ -40977,7 +40977,6 @@ var sV = nV({
 		6.705522537e-7,
 		3.352761269e-7
 	],
-	pcrsAxes: ["longitude", "latitude"],
 	gcrsRange: {
 		lon: [-180, 180],
 		lat: [-90, 90]
@@ -41300,6 +41299,10 @@ function HV(e, t, n) {
 		});
 	}
 	let [p, m] = DV(t, a, o), [h, g] = DV(t, s, c);
+	if (gV(t).code === "EPSG:4326") {
+		let e = s > -180 && a < 180 && c > -90 && o < 90, t = (t, n) => e ? Math.max(-n, Math.min(n, t)) : NaN;
+		[p, h] = [t(p, 180), t(h, 180)], [m, g] = [t(m, 90), t(g, 90)];
+	}
 	return {
 		topLeft: {
 			tcrs: l,
@@ -41736,82 +41739,8 @@ function EH(e) {
 	return t === "Point" || t === "MultiPoint" || t === "LineString" || t === "MultiLineString" || t === "Polygon" || t === "MultiPolygon" || t === "GeometryCollection";
 }
 //#endregion
-//#region src/core/mapMeta.ts
-var DH = [
-	"projection",
-	"extent",
-	"cs",
-	"zoom"
-];
-function OH(e) {
-	return DH.includes(e);
-}
-function kH(e) {
-	let t = {};
-	if (e === null) return t;
-	for (let n of e.split(",")) {
-		let e = n.indexOf("=");
-		if (e <= 0) continue;
-		let r = n.slice(0, e).trim(), i = n.slice(e + 1).trim();
-		r !== "" && (t[r] = i);
-	}
-	return t;
-}
-function AH(e, t) {
-	let n = kH(e), r = null;
-	for (let e of Object.keys(n)) {
-		if (e === "zoom") continue;
-		let t = null;
-		if (e.startsWith("top-left-") ? t = e.slice(9) : e.startsWith("bottom-right-") && (t = e.slice(13)), t === null) continue;
-		let n = NV(t);
-		if (n !== null) {
-			r = n;
-			break;
-		}
-	}
-	if (r === null) return null;
-	let [i, a] = PV(r), o = n[`top-left-${i}`], s = n[`top-left-${a}`], c = n[`bottom-right-${i}`], l = n[`bottom-right-${a}`];
-	if (o === void 0 || s === void 0 || c === void 0 || l === void 0) return null;
-	let u = Number(o), d = Number(s), f = Number(c), p = Number(l);
-	if ([
-		u,
-		d,
-		f,
-		p
-	].some((e) => !Number.isFinite(e))) return null;
-	let m, h = n.zoom;
-	if (h !== void 0) {
-		let e = Number(h);
-		Number.isFinite(e) && (m = e);
-	}
-	if ((r === "TCRS" || r === "TILEMATRIX") && m === void 0) return null;
-	let g = IV({
-		cs: r,
-		hMin: u,
-		hMax: f,
-		vMin: d,
-		vMax: p
-	}, t, m ?? 0);
-	if (g === null) return null;
-	let _ = { bounds: g };
-	return m !== void 0 && (_.zoom = m), _;
-}
-function jH(e) {
-	let t = kH(e), n = Number(t.min), r = Number(t.max);
-	if (!Number.isFinite(n) || !Number.isFinite(r)) return null;
-	let i = t.value === void 0 || t.value === "" ? NaN : Number(t.value);
-	return Number.isFinite(i) ? {
-		min: n,
-		max: r,
-		value: i
-	} : {
-		min: n,
-		max: r
-	};
-}
-//#endregion
 //#region src/core/prettyPrintMapml.ts
-var MH = /* @__PURE__ */ new Set([
+var DH = /* @__PURE__ */ new Set([
 	"area",
 	"base",
 	"br",
@@ -41829,29 +41758,29 @@ var MH = /* @__PURE__ */ new Set([
 	"map-input",
 	"map-meta",
 	"map-link"
-]), NH = /* @__PURE__ */ new Set(["script", "style"]);
-function PH(e, t = "  ") {
+]), OH = /* @__PURE__ */ new Set(["script", "style"]);
+function kH(e, t = "  ") {
 	let n = [];
-	return FH(e, 0, t, n), n.join("\n");
+	return AH(e, 0, t, n), n.join("\n");
 }
-function FH(e, t, n, r) {
-	let i = n.repeat(t), a = e.tagName.toLowerCase(), o = RH(e);
-	if (MH.has(a)) {
+function AH(e, t, n, r) {
+	let i = n.repeat(t), a = e.tagName.toLowerCase(), o = NH(e);
+	if (DH.has(a)) {
 		r.push(`${i}${o}`);
 		return;
 	}
-	if (NH.has(a)) {
+	if (OH.has(a)) {
 		let t = e.textContent ?? "";
 		t.length === 0 ? r.push(`${i}${o}</${a}>`) : (r.push(`${i}${o}`), r.push(t), r.push(`${i}</${a}>`));
 		return;
 	}
-	let s = LH(e);
+	let s = MH(e);
 	if (s.mode === "empty") {
 		r.push(`${i}${o}</${a}>`);
 		return;
 	}
 	if (s.mode === "textOnly") {
-		r.push(`${i}${o}${BH(s.text)}</${a}>`);
+		r.push(`${i}${o}${FH(s.text)}</${a}>`);
 		return;
 	}
 	if (s.mode === "mixed") {
@@ -41859,12 +41788,12 @@ function FH(e, t, n, r) {
 		return;
 	}
 	r.push(`${i}${o}`);
-	for (let i of e.childNodes) IH(i, t + 1, n, r);
+	for (let i of e.childNodes) jH(i, t + 1, n, r);
 	r.push(`${i}</${a}>`);
 }
-function IH(e, t, n, r) {
+function jH(e, t, n, r) {
 	if (e.nodeType === Node.ELEMENT_NODE) {
-		FH(e, t, n, r);
+		AH(e, t, n, r);
 		return;
 	}
 	if (e.nodeType === Node.COMMENT_NODE) {
@@ -41876,11 +41805,11 @@ function IH(e, t, n, r) {
 		let i = (e.nodeValue ?? "").trim();
 		if (i.length === 0) return;
 		let a = n.repeat(t);
-		r.push(`${a}${BH(i)}`);
+		r.push(`${a}${FH(i)}`);
 		return;
 	}
 }
-function LH(e) {
+function MH(e) {
 	let t = !1, n = !1, r = "";
 	for (let i of e.childNodes) switch (i.nodeType) {
 		case Node.ELEMENT_NODE:
@@ -41910,54 +41839,54 @@ function LH(e) {
 		text: ""
 	};
 }
-function RH(e) {
-	return `<${e.tagName.toLowerCase()}${Array.from(e.attributes).map((e) => ` ${e.name}="${zH(e.value)}"`).join("")}>`;
+function NH(e) {
+	return `<${e.tagName.toLowerCase()}${Array.from(e.attributes).map((e) => ` ${e.name}="${PH(e.value)}"`).join("")}>`;
 }
-function zH(e) {
+function PH(e) {
 	return e.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
-function BH(e) {
+function FH(e) {
 	return e.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 //#endregion
 //#region src/core/projection.ts
-var VH = [
+var IH = [
 	"OSMTILE",
 	"WGS84",
 	"CBMTILE",
 	"APSTILE",
 	"GLOBE"
 ];
-function HH(e) {
-	return VH.includes(e) || mV(e);
+function LH(e) {
+	return IH.includes(e) || mV(e);
 }
-function UH(e) {
+function RH(e) {
 	return new Promise((t, n) => {
-		if (HH(e)) {
+		if (LH(e)) {
 			t();
 			return;
 		}
 		let r = setInterval(() => {
-			HH(e) && (clearInterval(r), clearTimeout(i), t());
+			LH(e) && (clearInterval(r), clearTimeout(i), t());
 		}, 200), i = setTimeout(() => {
 			clearInterval(r), n(/* @__PURE__ */ Error("Timeout reached waiting for projection to be defined"));
 		}, 5e3);
 	});
 }
-function WH(e) {
+function zH(e) {
 	return e === "OSMTILE" || e === "GLOBE";
 }
 //#endregion
 //#region src/core/view.ts
-var GH = [
+var BH = [
 	"map",
 	"globe",
 	"perspective"
 ];
-function KH(e) {
-	return GH.includes(e);
+function VH(e) {
+	return BH.includes(e);
 }
-function qH(e) {
+function HH(e) {
 	switch (e) {
 		case "globe": return {
 			projection: "globe",
@@ -41976,67 +41905,67 @@ function qH(e) {
 		};
 	}
 }
-function JH(e, t) {
-	return e !== "globe" || WH(t);
+function UH(e, t) {
+	return e !== "globe" || zH(t);
 }
-function YH(e, t = "OSMTILE") {
-	let n = GH.indexOf(e);
-	for (let e = 0; e < GH.length; e++) if (n = (n + 1) % GH.length, JH(GH[n], t)) return GH[n];
+function WH(e, t = "OSMTILE") {
+	let n = BH.indexOf(e);
+	for (let e = 0; e < BH.length; e++) if (n = (n + 1) % BH.length, UH(BH[n], t)) return BH[n];
 	return e;
 }
 //#endregion
 //#region src/core/shadow.ts
-function XH(e) {
+function GH(e) {
 	let t = e.parentNode;
 	return t === null ? null : t instanceof Element ? t : t instanceof ShadowRoot ? t.host : null;
 }
-function ZH(e, t) {
+function KH(e, t) {
 	let n = e;
 	for (; n !== null;) {
 		if (t(n)) return n;
-		n = XH(n);
+		n = GH(n);
 	}
 	return null;
 }
-function QH(e, t) {
+function qH(e, t) {
 	let n = t.toLowerCase(), r = e;
 	for (; r !== null;) {
 		if (r.tagName.toLowerCase() === n) return r;
-		r = XH(r);
+		r = GH(r);
 	}
 	return null;
 }
-var $H = "mapml-viewer,map[is=\"web-map\"]";
-function eU(e, t) {
+var JH = "mapml-viewer,map[is=\"web-map\"]";
+function YH(e, t) {
 	let n = e;
 	for (; n !== null;) {
 		if (n.matches(t)) return n;
-		n = XH(n);
+		n = GH(n);
 	}
 	return null;
 }
-function tU(e, t) {
-	let n = nU(e), r = nU(t);
+function XH(e, t) {
+	let n = ZH(e), r = ZH(t);
 	for (let e = 0; e < Math.min(n.length, r.length); e++) {
 		let t = (n[e] ?? 0) - (r[e] ?? 0);
 		if (t !== 0) return t;
 	}
 	return n.length - r.length;
 }
-function nU(e) {
+function ZH(e) {
 	let t = [], n = e;
 	for (let e = n.parentNode; e !== null; e = n.parentNode) t.push(Array.prototype.indexOf.call(e.childNodes, n)), e instanceof ShadowRoot ? (t.push(-1), n = e.host) : n = e;
 	return t.reverse();
 }
-function rU(e) {
-	return eU(e, $H);
+function QH(e) {
+	return YH(e, JH);
 }
-function iU(e, t) {
+function $H(e, t) {
 	let n = t.toLowerCase();
 	for (let t of e.children) if (t.tagName.toLowerCase() === "map-meta" && (t.getAttribute("name") ?? "").toLowerCase() === n) return t;
 	return null;
 }
-function aU(e, t) {
+function eU(e, t) {
 	let n = t.toLowerCase(), r = (e) => {
 		for (let t of e.children) if (t.tagName.toLowerCase() === "map-meta" && (t.getAttribute("name") ?? "").toLowerCase() === n) return t;
 		return null;
@@ -42054,21 +41983,21 @@ function aU(e, t) {
 }
 //#endregion
 //#region src/core/zoomScale.ts
-var oU = 512;
-function sU(e) {
+var tU = 512;
+function nU(e) {
 	return e.every((t, n) => n === 0 || Math.abs(e[n - 1] / t - 2) < 1e-6);
 }
-var cU = /* @__PURE__ */ new Map();
-function lU(e) {
-	let t = gV(e), n = cU.get(t.name);
+var rU = /* @__PURE__ */ new Map();
+function iU(e) {
+	let t = gV(e), n = rU.get(t.name);
 	if (n) return n;
-	let r = uU(t);
-	return cU.set(t.name, r), r;
+	let r = aU(t);
+	return rU.set(t.name, r), r;
 }
-function uU(e) {
+function aU(e) {
 	let t = e.tileSize * e.resolutions[0], n = t * 1e-9, r = e.bounds.min[0] < e.origin[0] - n ? e.bounds.min[0] : e.origin[0], i = e.bounds.max[1] > e.origin[1] + n ? e.bounds.max[1] : e.origin[1], a = Math.max(e.bounds.max[0] - r, i - e.bounds.min[1]), o = 0;
 	for (; t * 2 ** o < a * .999999999;) o++;
-	let s = t * 2 ** o, c = sU(e.resolutions);
+	let s = t * 2 ** o, c = nU(e.resolutions);
 	return {
 		crs: e.name,
 		origin: [r, i],
@@ -42076,33 +42005,33 @@ function uU(e) {
 		pyramid: c,
 		native: c && r === e.origin[0] && i === e.origin[1],
 		k: o,
-		zoomOffset: c ? o + Math.log2(e.tileSize / oU) : NaN
+		zoomOffset: c ? o + Math.log2(e.tileSize / tU) : NaN
 	};
 }
-function dU(e) {
-	let t = lU(e);
+function oU(e) {
+	let t = iU(e);
 	return t.native ? t.k : null;
 }
-function fU(e, t) {
-	let n = lU(e);
+function sU(e, t) {
+	let n = iU(e);
 	if (n.pyramid) return t + n.zoomOffset;
 	let r = gV(e).scale(t);
-	return Math.log2(n.extentAtZoom0 * r / oU);
+	return Math.log2(n.extentAtZoom0 * r / tU);
 }
-function pU(e) {
+function cU(e) {
 	return Math.floor(e + 1e-6);
 }
-function mU(e, t) {
-	return lU(e).extentAtZoom0 / (oU * 2 ** t);
+function lU(e, t) {
+	return iU(e).extentAtZoom0 / (tU * 2 ** t);
 }
-function hU(e) {
-	let t = lU(e);
+function uU(e) {
+	let t = iU(e);
 	return t.pyramid && Number.isInteger(t.zoomOffset) ? 1 : 0;
 }
-function gU(e, t) {
-	let n = lU(e);
+function dU(e, t) {
+	let n = iU(e);
 	if (n.pyramid) return t - n.zoomOffset;
-	let r = gV(e), i = oU * 2 ** t / n.extentAtZoom0, a = r.zoom(i);
+	let r = gV(e), i = tU * 2 ** t / n.extentAtZoom0, a = r.zoom(i);
 	if (a === -Infinity) return Math.log2(i / r.scale(0));
 	if (a === Infinity) {
 		let e = r.resolutions.length - 1;
@@ -42110,27 +42039,27 @@ function gU(e, t) {
 	}
 	return a;
 }
-var _U = 12, vU = 85.051129;
-function yU(e) {
-	return -Math.log2(Math.cos(Math.min(Math.abs(e), vU) * Math.PI / 180));
+var fU = 12, pU = 85.051129;
+function mU(e) {
+	return -Math.log2(Math.cos(Math.min(Math.abs(e), pU) * Math.PI / 180));
 }
-function bU(e) {
+function hU(e) {
 	return Math.max(1, 2 * e);
 }
-function xU(e, t) {
-	let n = yU(t);
-	return e + Math.min(Math.max((_U - e) / bU(n), 0), 1) * n;
+function gU(e, t) {
+	let n = mU(t);
+	return e + Math.min(Math.max((fU - e) / hU(n), 0), 1) * n;
 }
-function SU(e, t) {
-	let n = yU(t), r = bU(n);
-	if (e >= _U) return e;
-	if (e <= _U - r + n) return e - n;
+function _U(e, t) {
+	let n = mU(t), r = hU(n);
+	if (e >= fU) return e;
+	if (e <= fU - r + n) return e - n;
 	let i = n / r;
-	return (e - _U * i) / (1 - i);
+	return (e - fU * i) / (1 - i);
 }
 //#endregion
 //#region src/renderer/FeatureFocusIndex.ts
-var CU = class e {
+var vU = class e {
 	#e;
 	#t;
 	#n;
@@ -42201,7 +42130,7 @@ var CU = class e {
 		if (n === void 0) return !1;
 		let r = this.#f.indexOf(n);
 		if (r >= 0) return this.#x(r), n.proxy.focus(t), !0;
-		let { item: i, proxy: a } = n, o = this.#e, s = pU(this.#t(o.getZoom()));
+		let { item: i, proxy: a } = n, o = this.#e, s = cU(this.#t(o.getZoom()));
 		if (s < i.min || s > i.max) return !1;
 		let c = o.project([i.centerLng, i.centerLat]);
 		return a.style.left = `${Math.round(c.x)}px`, a.style.top = `${Math.round(c.y)}px`, this.#c.appendChild(a), a.focus({
@@ -42228,10 +42157,10 @@ var CU = class e {
 		return this.#d.get(e) ?? [];
 	}
 	linkedPartAt(e, t = 8) {
-		let n = this.#e, r = pU(this.#t(n.getZoom())), i = null, a = Infinity;
+		let n = this.#e, r = cU(this.#t(n.getZoom())), i = null, a = Infinity;
 		for (let { item: o } of this.#u.values()) {
 			if (!o.hasLink || o.partCoordinates === void 0 || r < o.min || r > o.max) continue;
-			let s = wU(e, o.partCoordinates.map((e) => n.project(e)));
+			let s = yU(e, o.partCoordinates.map((e) => n.project(e)));
 			s <= t && s < a && (a = s, i = o);
 		}
 		return i;
@@ -42289,7 +42218,7 @@ var CU = class e {
 		}
 		let e = this.#e, t = e.getCanvas(), n = t.clientWidth, r = t.clientHeight, i = n / 2, a = r / 2, o = [];
 		for (let t of this.#u.values()) {
-			let { item: s, proxy: c } = t, l = pU(this.#t(e.getZoom()));
+			let { item: s, proxy: c } = t, l = cU(this.#t(e.getZoom()));
 			if (l < s.min || l > s.max) {
 				c.remove(), t.inbound = !1, t.dist = Infinity;
 				continue;
@@ -42327,7 +42256,7 @@ var CU = class e {
 		let n = this.#f.findIndex((e) => e.proxy === t);
 		if (n >= 0 && this.#x(n), this.#w(), n >= 0) {
 			let e = this.#f[n];
-			if (e.item.partIndex !== void 0) {
+			if (e.item.partIndex !== void 0 || e.item.featureEl.localName === "area") {
 				this.#o(null, null);
 				return;
 			}
@@ -42398,7 +42327,7 @@ var CU = class e {
 		}
 	};
 };
-function wU(e, t) {
+function yU(e, t) {
 	if (t.length === 0) return Infinity;
 	if (t.length === 1) return Math.hypot(e.x - t[0].x, e.y - t[0].y);
 	let n = Infinity;
@@ -42408,18 +42337,18 @@ function wU(e, t) {
 	}
 	return n;
 }
-var TU = "\n.mapml-feature-focus-layer {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  overflow: hidden;\n}\n.mapml-feature-focus-layer .mapml-feature-focus-proxy {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: 0;\n  border: 0;\n  background: transparent;\n  color: transparent;\n  overflow: hidden;\n  /* Nudge the button so its focus ring visually centres on the\n     projected feature point rather than sitting to the bottom-right\n     of it. Purely cosmetic for the (rare) case where the browser\n     honours a custom focus outline width. */\n  transform: translate(-50%, -50%);\n  /* Suppress the browser's default focus outline on the 1×1 proxy —\n     the outline hugs a 1-pixel box and reads as visual noise. The\n     visible affordance is the sibling .mapml-feature-focus-ring\n     rectangle, which is sized to the feature's screen-space bbox. */\n  outline: none;\n}\n/*\n * Visible focus indicator drawn around the whole focused feature.\n * Positioned absolutely by JS on every focusin + move; hidden with\n * display:none the rest of the time. Not focusable itself (no\n * tabindex, aria-hidden) — the proxy button next to it owns the\n * accessibility surface. The dashed outline + halo mirror the\n * MapML.js Leaflet convention of a 2px focus ring around the SVG\n * path plus a soft outer shadow so it's visible against both dark\n * (satellite) and light (streetmap) basemaps.\n */\n.mapml-feature-focus-layer .mapml-feature-focus-ring {\n  position: absolute;\n  box-sizing: border-box;\n  border: 2px solid #005fcc;\n  border-radius: 3px;\n  outline: 2px solid rgba(255, 255, 255, 0.85);\n  outline-offset: 0;\n  box-shadow: 0 0 0 4px rgba(0, 95, 204, 0.25);\n  pointer-events: none;\n}\n", EU = 250, DU = 1e-9, OU = 1e-6;
-function kU(e, t) {
-	return t > 0 ? Math.ceil(e - OU) : t < 0 ? Math.floor(e + OU) : Math.round(e);
+var bU = "\n.mapml-feature-focus-layer {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  overflow: hidden;\n}\n.mapml-feature-focus-layer .mapml-feature-focus-proxy {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: 0;\n  border: 0;\n  background: transparent;\n  color: transparent;\n  overflow: hidden;\n  /* Nudge the button so its focus ring visually centres on the\n     projected feature point rather than sitting to the bottom-right\n     of it. Purely cosmetic for the (rare) case where the browser\n     honours a custom focus outline width. */\n  transform: translate(-50%, -50%);\n  /* Suppress the browser's default focus outline on the 1×1 proxy —\n     the outline hugs a 1-pixel box and reads as visual noise. The\n     visible affordance is the sibling .mapml-feature-focus-ring\n     rectangle, which is sized to the feature's screen-space bbox. */\n  outline: none;\n}\n/*\n * Visible focus indicator drawn around the whole focused feature.\n * Positioned absolutely by JS on every focusin + move; hidden with\n * display:none the rest of the time. Not focusable itself (no\n * tabindex, aria-hidden) — the proxy button next to it owns the\n * accessibility surface. The dashed outline + halo mirror the\n * MapML.js Leaflet convention of a 2px focus ring around the SVG\n * path plus a soft outer shadow so it's visible against both dark\n * (satellite) and light (streetmap) basemaps.\n */\n.mapml-feature-focus-layer .mapml-feature-focus-ring {\n  position: absolute;\n  box-sizing: border-box;\n  border: 2px solid #005fcc;\n  border-radius: 3px;\n  outline: 2px solid rgba(255, 255, 255, 0.85);\n  outline-offset: 0;\n  box-shadow: 0 0 0 4px rgba(0, 95, 204, 0.25);\n  pointer-events: none;\n}\n", xU = 250, SU = 1e-9, CU = 1e-6;
+function wU(e, t) {
+	return t > 0 ? Math.ceil(e - CU) : t < 0 ? Math.floor(e + CU) : Math.round(e);
 }
-function AU(e) {
-	return Math.abs(e - Math.round(e)) < OU;
+function TU(e) {
+	return Math.abs(e - Math.round(e)) < CU;
 }
-function jU(e) {
+function EU(e) {
 	if (e !== void 0) return Array.isArray(e) ? e[1] : e.lat;
 }
-function MU(e, t) {
-	let n = NU(e, t), r = PU(e, t), i = () => t.uniform() ? () => {} : FU(e, t), a = i(), o = !1, s, c = !1, l = 0, u = (e) => {
+function DU(e, t) {
+	let n = OU(e, t), r = kU(e, t), i = () => t.uniform() ? () => {} : AU(e, t), a = i(), o = !1, s, c = !1, l = 0, u = (e) => {
 		e.deltaY && (l = -Math.sign(e.deltaY));
 	}, d = e.getCanvasContainer();
 	d.addEventListener("wheel", u, {
@@ -42431,12 +42360,12 @@ function MU(e, t) {
 	}, p = () => {
 		if (o) return;
 		let n = t.toMapml(e.getZoom());
-		if (AU(n)) return;
-		let { min: r, max: i } = t.range(), a = kU(n, c ? l : 0), u = t.toNative(a);
-		a < r - OU || a > i + OU || u < t.minNative() - DU || (o = !0, s = setTimeout(() => {
+		if (TU(n)) return;
+		let { min: r, max: i } = t.range(), a = wU(n, c ? l : 0), u = t.toNative(a);
+		a < r - CU || a > i + CU || u < t.minNative() - SU || (o = !0, s = setTimeout(() => {
 			s = void 0, o = !1, !e.isMoving() && e.easeTo({
 				zoom: u,
-				duration: EU
+				duration: xU
 			});
 		}, 0));
 	};
@@ -42450,7 +42379,7 @@ function MU(e, t) {
 		}
 	};
 }
-function NU(e, t) {
+function OU(e, t) {
 	let n = null, r = !1, i = () => {
 		r || (n = null);
 	}, a = (i, a, o) => {
@@ -42468,7 +42397,7 @@ function NU(e, t) {
 		e.off("movestart", i), delete e.zoomIn, delete e.zoomOut;
 	};
 }
-function PU(e, t) {
+function kU(e, t) {
 	let n = e.scrollZoom, r = n.renderFrame;
 	return typeof r == "function" ? (n.renderFrame = function(...i) {
 		let a = n._delta ?? 0;
@@ -42483,7 +42412,7 @@ function PU(e, t) {
 		}
 		let c = n._targetZoom;
 		if (typeof c == "number") {
-			let { min: e, max: r } = t.range(), i = Math.min(Math.max(kU(t.toMapml(c), Math.sign(a)), e), r);
+			let { min: e, max: r } = t.range(), i = Math.min(Math.max(wU(t.toMapml(c), Math.sign(a)), e), r);
 			n._targetZoom = Math.max(t.toNative(i), t.minNative());
 		}
 		return s;
@@ -42491,10 +42420,10 @@ function PU(e, t) {
 		delete n.renderFrame;
 	}) : () => {};
 }
-function FU(e, t) {
+function AU(e, t) {
 	let n = (e, n = 0) => {
 		if (e?.zoom === void 0) return e;
-		let r = jU(e.center), i = kU(t.toMapml(e.zoom, r), n);
+		let r = EU(e.center), i = wU(t.toMapml(e.zoom, r), n);
 		return {
 			...e,
 			zoom: t.toNative(i, r)
@@ -42511,24 +42440,24 @@ function FU(e, t) {
 }
 //#endregion
 //#region src/renderer/projectionHandlerWorker.ts?worker&url
-var IU = "" + new URL("assets/projectionHandlerWorker-ChKfZIXT.js", import.meta.url).href;
+var jU = "" + new URL("assets/projectionHandlerWorker-ChKfZIXT.js", import.meta.url).href;
 //#endregion
 //#region src/renderer/maplibreProjection.ts
-function LU(e) {
+function MU(e) {
 	let t = gV(e);
 	return t.name === "OSMTILE" ? "mercator" : t.code.includes(":") ? t.code : `mapml:${t.code}`;
 }
-var RU = null;
-function zU() {
-	return RU ??= nP(new URL(`${IU}#.mjs`, import.meta.url).href).catch((e) => {
-		RU = null, console.warn("MapML: could not load the projection handler into MapLibre workers", e);
-	}), RU;
+var NU = null;
+function PU() {
+	return NU ??= nP(new URL(`${jU}#.mjs`, import.meta.url).href).catch((e) => {
+		NU = null, console.warn("MapML: could not load the projection handler into MapLibre workers", e);
+	}), NU;
 }
-var BU = /* @__PURE__ */ new Set();
-function VU(e) {
-	let t = LU(e);
-	if (t === "mercator" || BU.has(t)) return t;
-	let n = gV(e), r = lU(e);
+var FU = /* @__PURE__ */ new Set();
+function IU(e) {
+	let t = MU(e);
+	if (t === "mercator" || FU.has(t)) return t;
+	let n = gV(e), r = iU(e);
 	return kb({
 		name: t,
 		definition: n.proj4,
@@ -42543,20 +42472,20 @@ function VU(e) {
 			origin: r.origin,
 			extentAtZoom0: r.extentAtZoom0
 		}
-	}), BU.add(t), t;
+	}), FU.add(t), t;
 }
-function HU(e) {
-	return LU(e) === "mercator" ? Promise.resolve() : zU();
+function LU(e) {
+	return MU(e) === "mercator" ? Promise.resolve() : PU();
 }
 //#endregion
 //#region src/core/LayerGroup.ts
-function UU(e) {
+function RU(e) {
 	return Number.isFinite(e) ? e < 0 ? 0 : e > 1 ? 1 : e : 1;
 }
-function WU(e) {
-	return e instanceof KU;
+function zU(e) {
+	return e instanceof VU;
 }
-var GU = /* @__PURE__ */ new WeakMap(), KU = class {
+var BU = /* @__PURE__ */ new WeakMap(), VU = class {
 	id;
 	kind = "group";
 	#e = [];
@@ -42571,29 +42500,29 @@ var GU = /* @__PURE__ */ new WeakMap(), KU = class {
 	#l = /* @__PURE__ */ new Set();
 	#u = /* @__PURE__ */ new Set();
 	constructor(e, t = {}) {
-		this.id = e, this.#n = t.rendered ?? !0, this.#r = UU(t.opacity ?? 1), this.#i = this.#n, this.#a = this.#r;
+		this.id = e, this.#n = t.rendered ?? !0, this.#r = RU(t.opacity ?? 1), this.#i = this.#n, this.#a = this.#r;
 	}
 	addLayer(e) {
 		return this.insertLayerAt(this.#e.length, e);
 	}
 	insertLayerAt(e, t) {
 		for (let e of this.#e) if (e !== t && e.id === t.id) throw Error(`LayerGroup "${this.id}": duplicate child id "${t.id}"`);
-		if (WU(t)) t.#t !== null && t.#t !== this && t.#t.removeLayer(t);
+		if (zU(t)) t.#t !== null && t.#t !== this && t.#t.removeLayer(t);
 		else {
-			let e = GU.get(t);
+			let e = BU.get(t);
 			e !== void 0 && e !== this && e.removeLayer(t);
 		}
 		let n = this.#e.indexOf(t);
 		n >= 0 && this.#e.splice(n, 1);
 		let r = Math.max(0, Math.min(e, this.#e.length));
-		this.#e.splice(r, 0, t), WU(t) ? t.#t = this : GU.set(t, this), this.#d(t);
+		this.#e.splice(r, 0, t), zU(t) ? t.#t = this : BU.set(t, this), this.#d(t);
 		for (let e of this.#o) e(t);
 		return this;
 	}
 	removeLayer(e) {
 		let t = this.#e.indexOf(e);
 		if (t < 0) return this;
-		this.#e.splice(t, 1), WU(e) ? e.#t === this && (e.#t = null) : GU.get(e) === this && GU.delete(e);
+		this.#e.splice(t, 1), zU(e) ? e.#t === this && (e.#t = null) : BU.get(e) === this && BU.delete(e);
 		for (let t of this.#s) t(e);
 		return this;
 	}
@@ -42609,7 +42538,7 @@ var GU = /* @__PURE__ */ new WeakMap(), KU = class {
 		return this.#e.length;
 	}
 	isEmpty() {
-		for (let e of this.#e) if (WU(e)) {
+		for (let e of this.#e) if (zU(e)) {
 			if (!e.isEmpty()) return !1;
 		} else return !1;
 		return !0;
@@ -42626,7 +42555,7 @@ var GU = /* @__PURE__ */ new WeakMap(), KU = class {
 		for (let e of this.#e) yield e;
 	}
 	*leaves() {
-		for (let e of this.#e) WU(e) ? yield* e.leaves() : yield e;
+		for (let e of this.#e) zU(e) ? yield* e.leaves() : yield e;
 	}
 	eachLayer(e) {
 		for (let t of this.#e) e(t);
@@ -42648,7 +42577,7 @@ var GU = /* @__PURE__ */ new WeakMap(), KU = class {
 		return this.#t === null ? e : e * this.#t.effectiveOpacity();
 	}
 	setOpacity(e) {
-		let t = UU(e);
+		let t = RU(e);
 		this.#r !== t && (this.#r = t, this.#p());
 	}
 	reorder(e) {
@@ -42675,7 +42604,7 @@ var GU = /* @__PURE__ */ new WeakMap(), KU = class {
 	remove() {
 		this.#t !== null && this.#t.removeLayer(this);
 		let e = this.#e.slice();
-		for (let t of e) WU(t), t.remove();
+		for (let t of e) zU(t), t.remove();
 		this.#e.length = 0;
 	}
 	onAdd(e) {
@@ -42705,12 +42634,12 @@ var GU = /* @__PURE__ */ new WeakMap(), KU = class {
 	}
 	#d(e) {
 		let t = this.effectiveRendered(), n = this.effectiveOpacity();
-		WU(e) ? (e.#f(), e.#p()) : (e.setVisible(t), e.setOpacity(n));
+		zU(e) ? (e.#f(), e.#p()) : (e.setVisible(t), e.setOpacity(n));
 	}
 	#f() {
 		let e = this.effectiveRendered(), t = e !== this.#i;
 		this.#i = e;
-		for (let n of this.#e) WU(n) ? n.#f() : t && n.setVisible(e);
+		for (let n of this.#e) zU(n) ? n.#f() : t && n.setVisible(e);
 		if (t) for (let t of this.#l) t(e);
 	}
 	_recomputeEffectiveRendered() {
@@ -42719,65 +42648,65 @@ var GU = /* @__PURE__ */ new WeakMap(), KU = class {
 	#p() {
 		let e = this.effectiveOpacity(), t = e !== this.#a;
 		this.#a = e;
-		for (let n of this.#e) WU(n) ? n.#p() : t && n.setOpacity(e);
+		for (let n of this.#e) zU(n) ? n.#p() : t && n.setOpacity(e);
 		if (t) for (let t of this.#u) t(e);
 	}
-}, qU = .96422, JU = 1, YU = .82521, XU = 4 / 29, ZU = 6 / 29, QU = 3 * ZU * ZU, $U = ZU * ZU * ZU, eW = Math.PI / 180, tW = 180 / Math.PI;
-function nW(e) {
+}, HU = .96422, UU = 1, WU = .82521, GU = 4 / 29, KU = 6 / 29, qU = 3 * KU * KU, JU = KU * KU * KU, YU = Math.PI / 180, XU = 180 / Math.PI;
+function ZU(e) {
 	return e %= 360, e < 0 && (e += 360), e;
 }
-function rW([e, t, n, r]) {
-	e = iW(e), t = iW(t), n = iW(n);
-	let i, a, o = aW((.2225045 * e + .7168786 * t + .0606169 * n) / JU);
-	return e === t && t === n ? i = a = o : (i = aW((.4360747 * e + .3850649 * t + .1430804 * n) / qU), a = aW((.0139322 * e + .0971045 * t + .7141733 * n) / YU)), [
+function QU([e, t, n, r]) {
+	e = $U(e), t = $U(t), n = $U(n);
+	let i, a, o = eW((.2225045 * e + .7168786 * t + .0606169 * n) / UU);
+	return e === t && t === n ? i = a = o : (i = eW((.4360747 * e + .3850649 * t + .1430804 * n) / HU), a = eW((.0139322 * e + .0971045 * t + .7141733 * n) / WU)), [
 		116 * o - 16,
 		500 * (i - o),
 		200 * (o - a),
 		r
 	];
 }
-function iW(e) {
+function $U(e) {
 	let t = Math.abs(e);
 	return t <= .04045 ? e / 12.92 : Math.sign(e) * ((t + .055) / 1.055) ** 2.4;
 }
-function aW(e) {
-	return e > $U ? e ** (1 / 3) : e / QU + XU;
+function eW(e) {
+	return e > JU ? e ** (1 / 3) : e / qU + GU;
 }
-function oW([e, t, n, r]) {
+function tW([e, t, n, r]) {
 	let i = (e + 16) / 116, a = isNaN(t) ? i : i + t / 500, o = isNaN(n) ? i : i - n / 200;
-	return i = JU * cW(i), a = qU * cW(a), o = YU * cW(o), [
-		sW(3.1338561 * a - 1.6168667 * i - .4906146 * o),
-		sW(-.9787684 * a + 1.9161415 * i + .033454 * o),
-		sW(.0719453 * a - .2289914 * i + 1.4052427 * o),
+	return i = UU * rW(i), a = HU * rW(a), o = WU * rW(o), [
+		nW(3.1338561 * a - 1.6168667 * i - .4906146 * o),
+		nW(-.9787684 * a + 1.9161415 * i + .033454 * o),
+		nW(.0719453 * a - .2289914 * i + 1.4052427 * o),
 		r
 	];
 }
-function sW(e) {
+function nW(e) {
 	let t = Math.abs(e);
 	return t <= .00304 ? 12.92 * e : Math.sign(e) * (1.055 * t ** (1 / 2.4) - .055);
 }
-function cW(e) {
-	return e > ZU ? e * e * e : QU * (e - XU);
+function rW(e) {
+	return e > KU ? e * e * e : qU * (e - GU);
 }
-function lW(e) {
-	let [t, n, r, i] = rW(e), a = Math.sqrt(n * n + r * r);
+function iW(e) {
+	let [t, n, r, i] = QU(e), a = Math.sqrt(n * n + r * r);
 	return [
-		Math.round(a * 1e4) ? nW(Math.atan2(r, n) * tW) : NaN,
+		Math.round(a * 1e4) ? ZU(Math.atan2(r, n) * XU) : NaN,
 		a,
 		t,
 		i
 	];
 }
-function uW([e, t, n, r]) {
-	return e = isNaN(e) ? 0 : e * eW, oW([
+function aW([e, t, n, r]) {
+	return e = isNaN(e) ? 0 : e * YU, tW([
 		n,
 		Math.cos(e) * t,
 		Math.sin(e) * t,
 		r
 	]);
 }
-function dW([e, t, n, r]) {
-	e = nW(e), t /= 100, n /= 100;
+function oW([e, t, n, r]) {
+	e = ZU(e), t /= 100, n /= 100;
 	function i(r) {
 		let i = (r + e / 30) % 12, a = t * Math.min(n, 1 - n);
 		return n - a * Math.max(-1, Math.min(i - 3, 9 - i, 1));
@@ -42789,7 +42718,7 @@ function dW([e, t, n, r]) {
 		r
 	];
 }
-var fW = [
+var sW = [
 	[
 		506752 / 1228815,
 		87881 / 245763,
@@ -42805,7 +42734,7 @@ var fW = [
 		87881 / 737289,
 		1001167 / 1053270
 	]
-], pW = [
+], cW = [
 	[
 		12831 / 3959,
 		-329 / 214,
@@ -42821,7 +42750,7 @@ var fW = [
 		-2585 / 12673,
 		705 / 667
 	]
-], mW = [
+], lW = [
 	[
 		.819022437996703,
 		.3619062600528904,
@@ -42837,7 +42766,7 @@ var fW = [
 		.2642395317527308,
 		.6335478284694309
 	]
-], hW = [
+], uW = [
 	[
 		.210454268309314,
 		.7936177747023054,
@@ -42853,7 +42782,7 @@ var fW = [
 		.7827717124575296,
 		-.8086757549230774
 	]
-], gW = [
+], dW = [
 	[
 		1,
 		.3963377773761749,
@@ -42869,7 +42798,7 @@ var fW = [
 		-.0894841775298119,
 		-1.2914855480194092
 	]
-], _W = [
+], fW = [
 	[
 		1.2268798758459243,
 		-.5578149944602171,
@@ -42886,43 +42815,43 @@ var fW = [
 		1.5869240198367816
 	]
 ];
-function vW(e, [t, n, r]) {
+function pW(e, [t, n, r]) {
 	return [
 		e[0][0] * t + e[0][1] * n + e[0][2] * r,
 		e[1][0] * t + e[1][1] * n + e[1][2] * r,
 		e[2][0] * t + e[2][1] * n + e[2][2] * r
 	];
 }
-function yW(e) {
+function mW(e) {
 	let t = Math.abs(e);
 	return t > .0031308 ? Math.sign(e) * (1.055 * t ** (1 / 2.4) - .055) : 12.92 * e;
 }
-function bW([e, t, n]) {
-	let [r, i, a] = vW(mW, vW(fW, [
-		iW(e),
-		iW(t),
-		iW(n)
+function hW([e, t, n]) {
+	let [r, i, a] = pW(lW, pW(sW, [
+		$U(e),
+		$U(t),
+		$U(n)
 	]));
-	return vW(hW, [
+	return pW(uW, [
 		Math.cbrt(r),
 		Math.cbrt(i),
 		Math.cbrt(a)
 	]);
 }
-function xW(e) {
-	let [t, n, r] = vW(gW, e), [i, a, o] = vW(pW, vW(_W, [
+function gW(e) {
+	let [t, n, r] = pW(dW, e), [i, a, o] = pW(cW, pW(fW, [
 		t * t * t,
 		n * n * n,
 		r * r * r
 	]));
 	return [
-		yW(i),
-		yW(a),
-		yW(o)
+		mW(i),
+		mW(a),
+		mW(o)
 	];
 }
-function SW([e, t, n, r]) {
-	let [i, a, o] = bW([
+function _W([e, t, n, r]) {
+	let [i, a, o] = hW([
 		e,
 		t,
 		n
@@ -42934,8 +42863,8 @@ function SW([e, t, n, r]) {
 		r
 	];
 }
-function CW([e, t, n, r]) {
-	let [i, a, o] = bW([
+function vW([e, t, n, r]) {
+	let [i, a, o] = hW([
 		e,
 		t,
 		n
@@ -42948,13 +42877,13 @@ function CW([e, t, n, r]) {
 	] : [
 		i,
 		s,
-		nW(Math.atan2(o, a) * tW),
+		ZU(Math.atan2(o, a) * XU),
 		r
 	];
 }
-var wW = 1e6;
-function TW([e, t, n, r]) {
-	let i = isNaN(n) ? 0 : n * eW, a = Math.min(t, wW), [o, s, c] = xW([
+var yW = 1e6;
+function bW([e, t, n, r]) {
+	let i = isNaN(n) ? 0 : n * YU, a = Math.min(t, yW), [o, s, c] = gW([
 		e,
 		a * Math.cos(i),
 		a * Math.sin(i)
@@ -42966,15 +42895,15 @@ function TW([e, t, n, r]) {
 		r
 	];
 }
-function EW([e, t, n, r]) {
-	return TW([
+function xW([e, t, n, r]) {
+	return bW([
 		e,
 		Math.hypot(t, n),
-		Math.atan2(n, t) * tW,
+		Math.atan2(n, t) * XU,
 		r
 	]);
 }
-var DW = [
+var SW = [
 	[
 		608311 / 1250200,
 		189793 / 714400,
@@ -42990,7 +42919,7 @@ var DW = [
 		32229 / 714400,
 		5220557 / 5000800
 	]
-], OW = [
+], CW = [
 	[
 		446124 / 178915,
 		-333277 / 357830,
@@ -43006,17 +42935,17 @@ var DW = [
 		-50337 / 660830,
 		316169 / 330415
 	]
-], kW = 1e6;
-function AW([e, t, n, r]) {
+], wW = 1e6;
+function TW([e, t, n, r]) {
 	let [i, a, o] = [
 		e,
 		t,
 		n
-	].map((e) => iW(Math.min(Math.max(e, -1e6), kW))), [s, c, l] = vW(pW, vW(DW, [
+	].map((e) => $U(Math.min(Math.max(e, -1e6), wW))), [s, c, l] = pW(cW, pW(SW, [
 		i,
 		a,
 		o
-	])).map(yW);
+	])).map(mW);
 	return [
 		s,
 		c,
@@ -43024,12 +42953,12 @@ function AW([e, t, n, r]) {
 		r
 	];
 }
-function jW([e, t, n, r]) {
-	let [i, a, o] = vW(OW, vW(fW, [
-		iW(e),
-		iW(t),
-		iW(n)
-	])).map((e) => Math.min(Math.max(yW(e), 0), 1));
+function EW([e, t, n, r]) {
+	let [i, a, o] = pW(CW, pW(sW, [
+		$U(e),
+		$U(t),
+		$U(n)
+	])).map((e) => Math.min(Math.max(mW(e), 0), 1));
 	return [
 		i,
 		a,
@@ -43039,22 +42968,22 @@ function jW([e, t, n, r]) {
 }
 //#endregion
 //#region node_modules/@maplibre/maplibre-gl-style-spec/dist/util/get_own.mjs
-var MW = Object.hasOwn || function(e, t) {
+var DW = Object.hasOwn || function(e, t) {
 	return Object.prototype.hasOwnProperty.call(e, t);
 };
-function NW(e, t) {
-	return MW(e, t) ? e[t] : void 0;
+function OW(e, t) {
+	return DW(e, t) ? e[t] : void 0;
 }
 //#endregion
 //#region node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/types/parse_css_color.mjs
-function PW(e) {
+function kW(e) {
 	if (e = e.toLowerCase().trim(), e === "transparent") return [
 		0,
 		0,
 		0,
 		0
 	];
-	let t = NW(GW, e);
+	let t = OW(BW, e);
 	if (t) {
 		let [e, n, r] = t;
 		return [
@@ -43067,10 +42996,10 @@ function PW(e) {
 	if (e.startsWith("#") && /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/.test(e)) {
 		let t = e.length < 6 ? 1 : 2, n = 1;
 		return [
-			VW(e.slice(n, n += t)),
-			VW(e.slice(n, n += t)),
-			VW(e.slice(n, n += t)),
-			VW(e.slice(n, n + t) || "ff")
+			IW(e.slice(n, n += t)),
+			IW(e.slice(n, n += t)),
+			IW(e.slice(n, n += t)),
+			IW(e.slice(n, n + t) || "ff")
 		];
 	}
 	if (e.startsWith("rgb")) {
@@ -43089,12 +43018,12 @@ function PW(e) {
 				].join(""), t = e === "%%%" ? 100 : e === "" ? 255 : 0;
 				if (t) {
 					let e = [
-						UW(+n / t, 0, 1),
-						UW(+a / t, 0, 1),
-						UW(+c / t, 0, 1),
-						d ? HW(+d, f) : 1
+						RW(+n / t, 0, 1),
+						RW(+a / t, 0, 1),
+						RW(+c / t, 0, 1),
+						d ? LW(+d, f) : 1
 					];
-					if (WW(e)) return e;
+					if (zW(e)) return e;
 				}
 			}
 			return;
@@ -43110,83 +43039,83 @@ function PW(e) {
 		if (u === "  " || u === "  /" || u === ",," || u === ",,,") {
 			let e = [
 				+t,
-				UW(+i, 0, 100),
-				UW(+o, 0, 100),
-				c ? HW(+c, l) : 1
+				RW(+i, 0, 100),
+				RW(+o, 0, 100),
+				c ? LW(+c, l) : 1
 			];
-			if (WW(e)) return dW(e);
+			if (zW(e)) return oW(e);
 		}
 	}
-	let r = e.match(IW);
+	let r = e.match(jW);
 	if (r) {
 		let [, e, t, n, i] = r, a = [
-			BW(e, 1),
-			BW(t, .4),
-			BW(n, 1),
-			i === void 0 ? 1 : BW(i, 1)
+			FW(e, 1),
+			FW(t, .4),
+			FW(n, 1),
+			i === void 0 ? 1 : FW(i, 1)
 		];
-		if (a.every(Number.isFinite)) return TW([
-			UW(a[0], 0, 1),
+		if (a.every(Number.isFinite)) return bW([
+			RW(a[0], 0, 1),
 			Math.max(a[1], 0),
 			a[2] % 360,
-			UW(a[3], 0, 1)
+			RW(a[3], 0, 1)
 		]);
 	}
-	let i = e.match(LW);
+	let i = e.match(MW);
 	if (i) {
 		let [, e, t, n, r] = i, a = [
-			BW(e, 1),
-			BW(t, .4),
-			BW(n, .4),
-			r === void 0 ? 1 : BW(r, 1)
+			FW(e, 1),
+			FW(t, .4),
+			FW(n, .4),
+			r === void 0 ? 1 : FW(r, 1)
 		];
-		if (a.every(Number.isFinite)) return EW([
-			UW(a[0], 0, 1),
+		if (a.every(Number.isFinite)) return xW([
+			RW(a[0], 0, 1),
 			a[1],
 			a[2],
-			UW(a[3], 0, 1)
+			RW(a[3], 0, 1)
 		]);
 	}
-	let a = e.match(RW);
+	let a = e.match(NW);
 	if (a) {
 		let [, e, t, n, r] = a, i = [
-			BW(e, 1),
-			BW(t, 1),
-			BW(n, 1),
-			r === void 0 ? 1 : BW(r, 1)
+			FW(e, 1),
+			FW(t, 1),
+			FW(n, 1),
+			r === void 0 ? 1 : FW(r, 1)
 		];
-		if (i.every(Number.isFinite)) return AW([
+		if (i.every(Number.isFinite)) return TW([
 			i[0],
 			i[1],
 			i[2],
-			UW(i[3], 0, 1)
+			RW(i[3], 0, 1)
 		]);
 	}
 }
-var FW = "[+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?", IW = RegExp(`^oklch\\(\\s*(none|${FW}%?)\\s+(none|${FW}%?)\\s+(none|${FW}(?:deg|grad|rad|turn)?)\\s*(?:\\/\\s*(none|${FW}%?)\\s*)?\\)$`), LW = RegExp(`^oklab\\(\\s*(none|${FW}%?)\\s+(none|${FW}%?)\\s+(none|${FW}%?)\\s*(?:\\/\\s*(none|${FW}%?)\\s*)?\\)$`), RW = RegExp(`^color\\(\\s*display-p3\\s+(none|${FW}%?)\\s+(none|${FW}%?)\\s+(none|${FW}%?)\\s*(?:\\/\\s*(none|${FW}%?)\\s*)?\\)$`), zW = {
+var AW = "[+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?", jW = RegExp(`^oklch\\(\\s*(none|${AW}%?)\\s+(none|${AW}%?)\\s+(none|${AW}(?:deg|grad|rad|turn)?)\\s*(?:\\/\\s*(none|${AW}%?)\\s*)?\\)$`), MW = RegExp(`^oklab\\(\\s*(none|${AW}%?)\\s+(none|${AW}%?)\\s+(none|${AW}%?)\\s*(?:\\/\\s*(none|${AW}%?)\\s*)?\\)$`), NW = RegExp(`^color\\(\\s*display-p3\\s+(none|${AW}%?)\\s+(none|${AW}%?)\\s+(none|${AW}%?)\\s*(?:\\/\\s*(none|${AW}%?)\\s*)?\\)$`), PW = {
 	deg: 1,
 	grad: .9,
 	rad: 180 / Math.PI,
 	turn: 360
 };
-function BW(e, t) {
+function FW(e, t) {
 	if (e === "none") return 0;
 	let [, n, r] = e.match(/^(.+?)(%|[a-z]+)?$/);
-	return r === "%" ? n / 100 * t : r ? n % (360 / zW[r]) * zW[r] : +n;
+	return r === "%" ? n / 100 * t : r ? n % (360 / PW[r]) * PW[r] : +n;
 }
-function VW(e) {
+function IW(e) {
 	return parseInt(e.padEnd(2, e), 16) / 255;
 }
-function HW(e, t) {
-	return UW(t ? e / 100 : e, 0, 1);
+function LW(e, t) {
+	return RW(t ? e / 100 : e, 0, 1);
 }
-function UW(e, t, n) {
+function RW(e, t, n) {
 	return Math.min(Math.max(t, e), n);
 }
-function WW(e) {
+function zW(e) {
 	return !e.some(Number.isNaN);
 }
-var GW = {
+var BW = {
 	aliceblue: [
 		240,
 		248,
@@ -43930,15 +43859,15 @@ var GW = {
 };
 //#endregion
 //#region node_modules/@maplibre/maplibre-gl-style-spec/dist/util/interpolate-primitives.mjs
-function KW(e, t, n) {
+function VW(e, t, n) {
 	return e + n * (t - e);
 }
-function qW(e, t, n) {
-	return e.map((e, r) => KW(e, t[r], n));
+function HW(e, t, n) {
+	return e.map((e, r) => VW(e, t[r], n));
 }
 //#endregion
 //#region node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/types/color.mjs
-var JW = class e {
+var UW = class e {
 	constructor(e, t, n, r = 1, i = !0) {
 		!i && (Math.min(e, t, n) < 0 || Math.max(e, t, n) > 1) && (this.overwriteGetter("unclippedRgb", [
 			e,
@@ -43967,7 +43896,7 @@ var JW = class e {
 	static parse(t) {
 		if (t instanceof e) return t;
 		if (typeof t != "string") return;
-		let n = PW(t);
+		let n = kW(t);
 		if (n) return new e(...n, !1);
 	}
 	get rgb() {
@@ -43980,19 +43909,19 @@ var JW = class e {
 		]);
 	}
 	get hcl() {
-		return this.overwriteGetter("hcl", lW(this.unclippedRgb));
+		return this.overwriteGetter("hcl", iW(this.unclippedRgb));
 	}
 	get lab() {
-		return this.overwriteGetter("lab", rW(this.unclippedRgb));
+		return this.overwriteGetter("lab", QU(this.unclippedRgb));
 	}
 	get oklch() {
-		return this.overwriteGetter("oklch", CW(this.unclippedRgb));
+		return this.overwriteGetter("oklch", vW(this.unclippedRgb));
 	}
 	get oklab() {
-		return this.overwriteGetter("oklab", SW(this.unclippedRgb));
+		return this.overwriteGetter("oklab", _W(this.unclippedRgb));
 	}
 	get displayP3() {
-		return this.overwriteGetter("displayP3", jW(this.unclippedRgb));
+		return this.overwriteGetter("displayP3", EW(this.unclippedRgb));
 	}
 	get unclippedRgb() {
 		return this.rgb;
@@ -44011,7 +43940,7 @@ var JW = class e {
 	static interpolate(t, n, r, i = "rgb") {
 		switch (i) {
 			case "rgb": {
-				let [i, a, o, s] = qW(t.unclippedRgb, n.unclippedRgb, r);
+				let [i, a, o, s] = HW(t.unclippedRgb, n.unclippedRgb, r);
 				return new e(i, a, o, s, !1);
 			}
 			case "hcl": {
@@ -44020,44 +43949,44 @@ var JW = class e {
 					let e = c - i;
 					c > i && e > 180 ? e -= 360 : c < i && i - c > 180 && (e += 360), f = i + r * e;
 				} else isNaN(i) ? isNaN(c) ? f = NaN : (f = c, (o === 1 || o === 0) && (p = l)) : (f = i, (u === 1 || u === 0) && (p = a));
-				let [m, h, g, _] = uW([
+				let [m, h, g, _] = aW([
 					f,
-					p ?? KW(a, l, r),
-					KW(o, u, r),
-					KW(s, d, r)
+					p ?? VW(a, l, r),
+					VW(o, u, r),
+					VW(s, d, r)
 				]);
 				return new e(m, h, g, _, !1);
 			}
 			case "lab": {
-				let [i, a, o, s] = oW(qW(t.lab, n.lab, r));
+				let [i, a, o, s] = tW(HW(t.lab, n.lab, r));
 				return new e(i, a, o, s, !1);
 			}
 			case "oklch": {
 				let [i, a, o, s] = t.oklch, [c, l, u, d] = n.oklch, f = isNaN(o) ? u : o, p = isNaN(u) ? o : u;
 				p - f > 180 ? f += 360 : p - f < -180 && (p += 360);
-				let m = KW(s, d, r), h = m === 0 ? 1 : m, [g, _, v] = TW([
-					KW(i * s, c * d, r) / h,
-					KW(a * s, l * d, r) / h,
-					KW(f, p, r),
+				let m = VW(s, d, r), h = m === 0 ? 1 : m, [g, _, v] = bW([
+					VW(i * s, c * d, r) / h,
+					VW(a * s, l * d, r) / h,
+					VW(f, p, r),
 					m
 				]);
 				return new e(g, _, v, m, !1);
 			}
 			case "oklab": {
-				let [i, a, o, s] = t.oklab, [c, l, u, d] = n.oklab, f = KW(s, d, r), p = f === 0 ? 1 : f, [m, h, g] = EW([
-					KW(i * s, c * d, r) / p,
-					KW(a * s, l * d, r) / p,
-					KW(o * s, u * d, r) / p,
+				let [i, a, o, s] = t.oklab, [c, l, u, d] = n.oklab, f = VW(s, d, r), p = f === 0 ? 1 : f, [m, h, g] = xW([
+					VW(i * s, c * d, r) / p,
+					VW(a * s, l * d, r) / p,
+					VW(o * s, u * d, r) / p,
 					f
 				]);
 				return new e(m, h, g, f, !1);
 			}
 		}
 	}
-}, YW = {
+}, WW = {
 	"fill-color": "#3388ff",
 	"fill-opacity": .2,
-	"line-color": XW([
+	"line-color": GW([
 		"case",
 		[
 			"==",
@@ -44068,11 +43997,11 @@ var JW = class e {
 		"#0000EE"
 	], "#3388ff"),
 	"line-opacity": 1,
-	"line-width": XW(1, 3),
+	"line-width": GW(1, 3),
 	"line-dasharray": void 0,
 	"circle-color": "#3388ff",
 	"circle-radius": 5,
-	"circle-stroke-color": XW([
+	"circle-stroke-color": GW([
 		"case",
 		[
 			"==",
@@ -44082,10 +44011,10 @@ var JW = class e {
 		"#6c00a2",
 		"#0000EE"
 	], "#ffffff"),
-	"circle-stroke-width": XW(1, 2),
+	"circle-stroke-width": GW(1, 2),
 	"circle-stroke-opacity": 1
 };
-function XW(e, t) {
+function GW(e, t) {
 	return [
 		"case",
 		["has", "linkHref"],
@@ -44093,7 +44022,7 @@ function XW(e, t) {
 		t
 	];
 }
-function ZW(e, t = YW) {
+function KW(e, t = WW) {
 	let n = {
 		fill: {},
 		line: {},
@@ -44102,12 +44031,12 @@ function ZW(e, t = YW) {
 	if (e.length === 0) return n;
 	let r = /* @__PURE__ */ new Map(), i = /* @__PURE__ */ new Map(), a = 0;
 	for (let t of e) {
-		let e = eG(t.classNames), n = JSON.stringify(e);
+		let e = YW(t.classNames), n = JSON.stringify(e);
 		i.set(n, e);
 		let o = t.classNames.length;
 		for (let e of t.declarations) {
 			a++;
-			for (let [t, i] of tG(e)) {
+			for (let [t, i] of XW(e)) {
 				let e = r.get(t);
 				e || (e = /* @__PURE__ */ new Map(), r.set(t, e)), e.set(n, {
 					value: i,
@@ -44143,20 +44072,20 @@ function ZW(e, t = YW) {
 	}
 	return n;
 }
-function QW(e) {
+function qW(e) {
 	let t = {};
 	for (let n of (e ?? "").split(";")) {
 		let e = n.indexOf(":");
 		if (e < 0) continue;
 		let r = n.slice(0, e).trim().toLowerCase(), i = n.slice(e + 1).trim();
-		for (let [e, n] of tG({
+		for (let [e, n] of XW({
 			property: r,
 			value: i
 		})) (e === "line-color" || e === "line-width") && (t[`style:${e}`] = n);
 	}
 	return t;
 }
-function $W(e, t) {
+function JW(e, t) {
 	let n = `style:${e}`;
 	return [
 		"case",
@@ -44165,7 +44094,7 @@ function $W(e, t) {
 		t
 	];
 }
-function eG(e) {
+function YW(e) {
 	let t = [
 		"coalesce",
 		["get", "classNames"],
@@ -44181,36 +44110,36 @@ function eG(e) {
 		t
 	])];
 }
-function tG(e) {
+function XW(e) {
 	let { property: t, value: n } = e;
 	switch (t) {
 		case "fill": {
-			let e = iG(n);
+			let e = $W(n);
 			return e === null ? [] : [["fill-color", e]];
 		}
 		case "fill-opacity": {
-			let e = nG(n);
+			let e = ZW(n);
 			return e === null ? [] : [["fill-opacity", e]];
 		}
 		case "stroke": {
-			let e = iG(n);
+			let e = $W(n);
 			return e === null ? [] : [["line-color", e], ["circle-stroke-color", e]];
 		}
 		case "stroke-opacity": {
-			let e = nG(n);
+			let e = ZW(n);
 			return e === null ? [] : [["line-opacity", e], ["circle-stroke-opacity", e]];
 		}
 		case "stroke-width": {
-			let e = nG(n);
+			let e = ZW(n);
 			return e === null ? [] : [["line-width", e], ["circle-stroke-width", e]];
 		}
 		case "stroke-dasharray": {
-			let e = rG(n);
+			let e = QW(n);
 			return e === null ? [] : [["line-dasharray", ["literal", e]]];
 		}
 		case "r": return [];
 		case "color": {
-			let e = iG(n);
+			let e = $W(n);
 			return e === null ? [] : [["circle-color", e]];
 		}
 		case "display": return n.trim().toLowerCase() === "none" ? [
@@ -44221,30 +44150,30 @@ function tG(e) {
 		default: return [];
 	}
 }
-function nG(e) {
+function ZW(e) {
 	let t = /^-?\d*\.?\d+/.exec(e.trim());
 	if (t === null) return null;
 	let n = Number(t[0]);
 	return Number.isFinite(n) ? n : null;
 }
-function rG(e) {
+function QW(e) {
 	let t = e.trim().split(/[\s,]+/), n = [];
 	for (let e of t) {
-		let t = nG(e);
+		let t = ZW(e);
 		if (t === null) return null;
 		n.push(t);
 	}
 	return n.length === 0 ? null : n;
 }
-function iG(e) {
+function $W(e) {
 	let t = e.trim();
-	return t === "" || t === "inherit" || t === "initial" || t === "unset" ? null : t.toLowerCase() === "none" ? "rgba(0, 0, 0, 0)" : JW.parse(t) ? t : null;
+	return t === "" || t === "inherit" || t === "initial" || t === "unset" ? null : t.toLowerCase() === "none" ? "rgba(0, 0, 0, 0)" : UW.parse(t) ? t : null;
 }
 //#endregion
 //#region src/renderer/regrid.ts
-var aG = 512;
-function oG(e, t, n, r) {
-	let i = lU(e), a = i.extentAtZoom0 / 2 ** t, o = i.origin[0] + n * a, s = i.origin[1] - r * a;
+var eG = 512;
+function tG(e, t, n, r) {
+	let i = iU(e), a = i.extentAtZoom0 / 2 ** t, o = i.origin[0] + n * a, s = i.origin[1] - r * a;
 	return {
 		minx: o,
 		miny: s - a,
@@ -44253,26 +44182,26 @@ function oG(e, t, n, r) {
 		side: a
 	};
 }
-function sG(e, t, n = 256, r = !0) {
-	let i = fU(e, t) + Math.log2(aG / n);
+function nG(e, t, n = 256, r = !0) {
+	let i = sU(e, t) + Math.log2(eG / n);
 	return r ? Math.round(i) : Math.floor(i + 1e-9);
 }
-function cG(e, t, n = {}) {
+function rG(e, t, n = {}) {
 	let { tileLevel: r = (e) => e } = n;
-	return r(lG(e, t, n));
+	return r(iG(e, t, n));
 }
-function lG(e, t, n) {
+function iG(e, t, n) {
 	let { tileSize: r = 256, roundZoom: i = !0, level: a } = n, { resolutions: o } = gV(e);
-	if (a !== void 0 && Number.isInteger(a) && a >= 0 && a < o.length && sG(e, a, r, i) === t) return a;
-	let s = lU(e).extentAtZoom0 / 2 ** t / r, c = 0, l = Infinity;
+	if (a !== void 0 && Number.isInteger(a) && a >= 0 && a < o.length && nG(e, a, r, i) === t) return a;
+	let s = iU(e).extentAtZoom0 / 2 ** t / r, c = 0, l = Infinity;
 	return o.forEach((e, t) => {
 		let n = Math.abs(Math.log(e / s));
 		n <= l + 1e-12 && (c = t, l = Math.min(n, l));
 	}), c;
 }
-var uG = 2;
-function dG(e, t, n, r, i = {}) {
-	let { tileSize: a = 256 } = i, o = gV(e), s = cG(e, t, i), c = o.resolutions[s], l = oG(e, t, n, r), u = Math.min(uG * a, Math.max(1, Math.round(l.side / c))), d = l.side / u, f = o.tileSize * c, [p, m] = o.origin, h = Math.min(0, Math.floor((o.bounds.min[0] - p) / f + 1e-9)), g = Math.min(0, Math.floor((m - o.bounds.max[1]) / f + 1e-9)), _ = Math.ceil((o.bounds.max[0] - p) / f - 1e-9), v = Math.ceil((m - o.bounds.min[1]) / f - 1e-9), y = Math.max(h, Math.floor((l.minx - p) / f)), b = Math.min(_ - 1, Math.ceil((l.maxx - p) / f - 1e-9) - 1), x = Math.max(g, Math.floor((m - l.maxy) / f)), S = Math.min(v - 1, Math.ceil((m - l.miny) / f - 1e-9) - 1);
+var aG = 2;
+function oG(e, t, n, r, i = {}) {
+	let { tileSize: a = 256 } = i, o = gV(e), s = rG(e, t, i), c = o.resolutions[s], l = tG(e, t, n, r), u = Math.min(aG * a, Math.max(1, Math.round(l.side / c))), d = l.side / u, f = o.tileSize * c, [p, m] = o.origin, h = Math.min(0, Math.floor((o.bounds.min[0] - p) / f + 1e-9)), g = Math.min(0, Math.floor((m - o.bounds.max[1]) / f + 1e-9)), _ = Math.ceil((o.bounds.max[0] - p) / f - 1e-9), v = Math.ceil((m - o.bounds.min[1]) / f - 1e-9), y = Math.max(h, Math.floor((l.minx - p) / f)), b = Math.min(_ - 1, Math.ceil((l.maxx - p) / f - 1e-9) - 1), x = Math.max(g, Math.floor((m - l.maxy) / f)), S = Math.min(v - 1, Math.ceil((m - l.miny) / f - 1e-9) - 1);
 	if (y > b || x > S) return null;
 	let C = [];
 	for (let e = x; e <= S; e++) for (let t = y; t <= b; t++) C.push({
@@ -44288,7 +44217,7 @@ function dG(e, t, n, r, i = {}) {
 		tiles: C
 	};
 }
-async function fG(e, t, n) {
+async function sG(e, t, n) {
 	let r = new OffscreenCanvas(e.size, e.size), i = r.getContext("2d");
 	if (!i) return null;
 	i.imageSmoothingQuality = "high";
@@ -44298,29 +44227,29 @@ async function fG(e, t, n) {
 		!o || n?.aborted || (i.drawImage(o, r.dx, r.dy, r.size, r.size), a++);
 	})), n?.throwIfAborted(), a > 0 ? r.transferToImageBitmap() : null;
 }
-var pG = 128, mG = /* @__PURE__ */ new Map();
-function hG(e, t = {}, n = kG) {
-	let r = mG.get(e);
-	if (r) return mG.delete(e), mG.set(e, r), r;
+var cG = 128, lG = /* @__PURE__ */ new Map();
+function uG(e, t = {}, n = wG) {
+	let r = lG.get(e);
+	if (r) return lG.delete(e), lG.set(e, r), r;
 	let i = n(e, t).then(async (e) => {
 		if (e === null) return null;
-		let t = await FG(e);
+		let t = await AG(e);
 		return t instanceof ArrayBuffer ? null : t;
-	}).catch(() => null).then((t) => (!t && mG.get(e) === i && mG.delete(e), t));
-	return mG.set(e, i), mG.size > pG && mG.delete(mG.keys().next().value), i;
+	}).catch(() => null).then((t) => (!t && lG.get(e) === i && lG.delete(e), t));
+	return lG.set(e, i), lG.size > cG && lG.delete(lG.keys().next().value), i;
 }
-function gG(e, t, n = {}) {
-	return lU(t).native && !n.tileLevel ? null : {
+function dG(e, t, n = {}) {
+	return iU(t).native && !n.tileLevel ? null : {
 		projection: t,
 		tileSize: n.tileSize ?? 256,
 		roundZoom: n.roundZoom ?? !0,
-		level: () => pU(gU(t, e.getZoom())),
+		level: () => cU(dU(t, e.getZoom())),
 		drawn: /* @__PURE__ */ new Map(),
 		...n.tileLevel ? { tileLevel: n.tileLevel } : {}
 	};
 }
-async function _G(e, t, n, r, i, a) {
-	let o = dG(e.projection, t, n, r, {
+async function fG(e, t, n, r, i, a) {
+	let o = oG(e.projection, t, n, r, {
 		tileSize: e.tileSize,
 		roundZoom: e.roundZoom,
 		level: e.level(),
@@ -44328,10 +44257,10 @@ async function _G(e, t, n, r, i, a) {
 	});
 	if (o === null) return null;
 	let s = e.drawn.get(t);
-	return s || e.drawn.set(t, s = /* @__PURE__ */ new Set()), s.add(o.zoom), fG(o, i, a);
+	return s || e.drawn.set(t, s = /* @__PURE__ */ new Set()), s.add(o.zoom), sG(o, i, a);
 }
-function vG(e) {
-	let t = e.level(), n = sG(e.projection, t, e.tileSize, e.roundZoom), r = cG(e.projection, n, {
+function pG(e) {
+	let t = e.level(), n = nG(e.projection, t, e.tileSize, e.roundZoom), r = rG(e.projection, n, {
 		tileSize: e.tileSize,
 		roundZoom: e.roundZoom,
 		level: t,
@@ -44341,98 +44270,98 @@ function vG(e) {
 }
 //#endregion
 //#region src/renderer/mapLibreMapTileProtocol.ts
-var yG = "mapmltile", bG = /* @__PURE__ */ new Map(), xG = /* @__PURE__ */ new Map();
-function SG(e, t, n) {
+var mG = "mapmltile", hG = /* @__PURE__ */ new Map(), gG = /* @__PURE__ */ new Map();
+function _G(e, t, n) {
 	return `${e}/${t}/${n}`;
 }
-var CG = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII="), (e) => e.charCodeAt(0)), wG = 512, TG = /* @__PURE__ */ new Map(), EG = /* @__PURE__ */ new Set();
-function DG(e, t) {
-	EG.has(e) || (EG.size >= 256 && EG.clear(), EG.add(e), console.warn(`<map-tile> ${yG}: ${t}: ${e}`));
+var vG = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII="), (e) => e.charCodeAt(0)), yG = 512, bG = /* @__PURE__ */ new Map(), xG = /* @__PURE__ */ new Set();
+function SG(e, t) {
+	xG.has(e) || (xG.size >= 256 && xG.clear(), xG.add(e), console.warn(`<map-tile> ${mG}: ${t}: ${e}`));
 }
-function OG(e) {
+function CG(e) {
 	let t = new Uint8Array(e);
 	return t.length < 4 ? !1 : t[0] === 137 && t[1] === 80 && t[2] === 78 && t[3] === 71 || t[0] === 255 && t[1] === 216 && t[2] === 255 || t[0] === 71 && t[1] === 73 && t[2] === 70 && t[3] === 56 || t.length >= 12 && t[0] === 82 && t[1] === 73 && t[2] === 70 && t[3] === 70 && t[8] === 87 && t[9] === 69 && t[10] === 66 && t[11] === 80;
 }
-async function kG(e, t) {
+async function wG(e, t) {
 	let n;
 	try {
 		n = await fetch(e, t);
 	} catch (n) {
-		return t.signal?.aborted || DG(e, `fetch failed (${n instanceof Error ? n.message : String(n)})`), null;
+		return t.signal?.aborted || SG(e, `fetch failed (${n instanceof Error ? n.message : String(n)})`), null;
 	}
-	if (!n.ok) return DG(e, `HTTP ${n.status} ${n.statusText}`), null;
+	if (!n.ok) return SG(e, `HTTP ${n.status} ${n.statusText}`), null;
 	let r = await n.arrayBuffer();
-	return OG(r) ? r : (DG(e, "response body was not a decodable image"), null);
+	return CG(r) ? r : (SG(e, "response body was not a decodable image"), null);
 }
-var AG = 3, jG = 0, MG = [];
-function NG() {
-	return jG < AG ? (jG++, Promise.resolve()) : new Promise((e) => MG.push(e));
+var TG = 3, EG = 0, DG = [];
+function OG() {
+	return EG < TG ? (EG++, Promise.resolve()) : new Promise((e) => DG.push(e));
 }
-function PG() {
-	let e = MG.shift();
-	e ? e() : jG--;
+function kG() {
+	let e = DG.shift();
+	e ? e() : EG--;
 }
-async function FG(e) {
+async function AG(e) {
 	if (typeof createImageBitmap != "function") return e;
-	await NG();
+	await OG();
 	try {
-		let t = await IG(new Blob([new Uint8Array(e)], { type: "image/png" }));
-		return t === null ? await IG(new Blob([new Uint8Array(CG)], { type: "image/png" })) ?? e : t;
+		let t = await jG(new Blob([new Uint8Array(e)], { type: "image/png" }));
+		return t === null ? await jG(new Blob([new Uint8Array(vG)], { type: "image/png" })) ?? e : t;
 	} finally {
-		PG();
+		kG();
 	}
 }
-async function IG(e) {
-	for (let t = 0; t <= LG; t++) try {
+async function jG(e) {
+	for (let t = 0; t <= MG; t++) try {
 		return await createImageBitmap(e);
 	} catch {}
 	return null;
 }
-var LG = 3;
-function RG() {
-	return FG(CG.slice().buffer);
+var MG = 3;
+function NG() {
+	return AG(vG.slice().buffer);
 }
-function zG(e) {
+function PG(e) {
 	for (let t of e) {
-		if (t === "" || TG.has(t)) continue;
-		if (TG.size >= wG) {
-			let e = TG.keys().next().value;
-			e !== void 0 && TG.delete(e);
+		if (t === "" || bG.has(t)) continue;
+		if (bG.size >= yG) {
+			let e = bG.keys().next().value;
+			e !== void 0 && bG.delete(e);
 		}
-		let e = kG(t, {});
-		TG.set(t, e);
+		let e = wG(t, {});
+		bG.set(t, e);
 	}
 }
-var BG = !1;
-function VG() {
-	BG || (BG = !0, An(yG, async (e, t) => {
-		let n = UG(e.url);
-		if (n === null) throw Error(`Malformed ${yG}:// URL: ${e.url}`);
-		let r = bG.get(n.id), i = xG.get(n.id);
-		if (r && i) return { data: await _G(i, n.z, n.x, n.y, async (e, t, n) => {
-			let i = r.get(SG(e, t, n));
-			return i === void 0 ? null : hG(i, {}, HG);
-		}, t.signal) ?? await RG() };
-		let a = r?.get(SG(n.z, n.x, n.y));
-		if (a === void 0) return { data: CG.slice().buffer };
-		let o = TG.get(a);
+var FG = !1;
+function IG() {
+	FG || (FG = !0, An(mG, async (e, t) => {
+		let n = RG(e.url);
+		if (n === null) throw Error(`Malformed ${mG}:// URL: ${e.url}`);
+		let r = hG.get(n.id), i = gG.get(n.id);
+		if (r && i) return { data: await fG(i, n.z, n.x, n.y, async (e, t, n) => {
+			let i = r.get(_G(e, t, n));
+			return i === void 0 ? null : uG(i, {}, LG);
+		}, t.signal) ?? await NG() };
+		let a = r?.get(_G(n.z, n.x, n.y));
+		if (a === void 0) return { data: vG.slice().buffer };
+		let o = bG.get(a);
 		if (o !== void 0) {
-			TG.delete(a);
+			bG.delete(a);
 			let e = await o;
-			return e === null ? { data: CG.slice().buffer } : { data: e.slice(0) };
+			return e === null ? { data: vG.slice().buffer } : { data: e.slice(0) };
 		}
 		let s = { signal: t.signal };
 		e.credentials !== void 0 && (s.credentials = e.credentials);
-		let c = await kG(a, s);
-		return c === null ? { data: CG.slice().buffer } : { data: c };
+		let c = await wG(a, s);
+		return c === null ? { data: vG.slice().buffer } : { data: c };
 	}));
 }
-function HG(e, t) {
-	let n = TG.get(e);
-	return n === void 0 ? kG(e, t) : (TG.delete(e), n);
+function LG(e, t) {
+	let n = bG.get(e);
+	return n === void 0 ? wG(e, t) : (bG.delete(e), n);
 }
-function UG(e) {
-	let t = `${yG}://`;
+function RG(e) {
+	let t = `${mG}://`;
 	if (!e.startsWith(t)) return null;
 	let n = e.slice(t.length).split("/");
 	if (n.length !== 4) return null;
@@ -44446,28 +44375,28 @@ function UG(e) {
 }
 //#endregion
 //#region src/renderer/mapLibreWmsProtocol.ts
-var WG = "mapmlwmstile", GG = /* @__PURE__ */ new Map(), KG = !1;
-function qG() {
-	KG || (KG = !0, An(WG, async (e, t) => {
-		let n = JG(e.url);
-		if (n === null) throw Error(`Malformed ${WG}:// URL: ${e.url}`);
-		let r = GG.get(n.id);
+var zG = "mapmlwmstile", BG = /* @__PURE__ */ new Map(), VG = !1;
+function HG() {
+	VG || (VG = !0, An(zG, async (e, t) => {
+		let n = UG(e.url);
+		if (n === null) throw Error(`Malformed ${zG}:// URL: ${e.url}`);
+		let r = BG.get(n.id);
 		if (!r) return { data: /* @__PURE__ */ new ArrayBuffer(0) };
 		if (r.regrid) {
 			let i = {};
-			return e.credentials !== void 0 && (i.credentials = e.credentials), { data: await _G(r.regrid, n.z, n.x, n.y, (e, t, n) => hG(YG(r.templateUrl, r.cornerMap, r.unitsForCorners, "xyz", e, t, n, r.projection), i), t.signal) ?? await RG() };
+			return e.credentials !== void 0 && (i.credentials = e.credentials), { data: await fG(r.regrid, n.z, n.x, n.y, (e, t, n) => uG(WG(r.templateUrl, r.cornerMap, r.unitsForCorners, "xyz", e, t, n, r.projection), i), t.signal) ?? await NG() };
 		}
 		let i = n.z - r.zoomOffset;
-		if (i < 0) return { data: CG.slice().buffer };
-		let a = YG(r.templateUrl, r.cornerMap, r.unitsForCorners, r.scheme, i, n.x, n.y, r.projection), o = { signal: t.signal };
+		if (i < 0) return { data: vG.slice().buffer };
+		let a = WG(r.templateUrl, r.cornerMap, r.unitsForCorners, r.scheme, i, n.x, n.y, r.projection), o = { signal: t.signal };
 		e.credentials !== void 0 && (o.credentials = e.credentials);
 		let s = await fetch(a, o);
 		if (!s.ok) throw Error(`mapmlwmstile fetch ${s.status} ${s.statusText}: ${a}`);
 		return { data: await s.arrayBuffer() };
 	}));
 }
-function JG(e) {
-	let t = `${WG}://`;
+function UG(e) {
+	let t = `${zG}://`;
 	if (!e.startsWith(t)) return null;
 	let n = e.slice(t.length).split("/");
 	if (n.length !== 4) return null;
@@ -44479,7 +44408,7 @@ function JG(e) {
 		y: l
 	};
 }
-function YG(e, t, n, r, i, a, o, s = "OSMTILE") {
+function WG(e, t, n, r, i, a, o, s = "OSMTILE") {
 	let c = o;
 	r === "tms" && (c = RV(s, i) - 1 - o);
 	let [l, u] = AV(s, a, c, i), [d, f] = AV(s, a + 1, c + 1, i), p, m, h, g;
@@ -44493,16 +44422,16 @@ function YG(e, t, n, r, i, a, o, s = "OSMTILE") {
 }
 //#endregion
 //#region src/renderer/mapLibreMapmlTileProtocol.ts
-var XG = "mapmlmetatile", ZG = /* @__PURE__ */ new Map(), QG = /* @__PURE__ */ new Map(), $G = 512;
-function eK(e, t, n) {
+var GG = "mapmlmetatile", KG = /* @__PURE__ */ new Map(), qG = /* @__PURE__ */ new Map(), JG = 512;
+function YG(e, t, n) {
 	return `${e}/${t}/${n}`;
 }
-function tK(e) {
+function XG(e) {
 	let t = `${e}|`;
-	for (let e of QG.keys()) e.startsWith(t) && QG.delete(e);
+	for (let e of qG.keys()) e.startsWith(t) && qG.delete(e);
 }
-async function nK(e, t, n, r, i) {
-	let a = t.cornerMap ? YG(t.template, t.cornerMap, t.unitsForCorners ?? "pcrs", t.scheme ?? "xyz", n, r, i, t.projection) : t.template.split("{z}").join(String(n)).split("{x}").join(String(r)).split("{y}").join(String(i)), o;
+async function ZG(e, t, n, r, i) {
+	let a = t.cornerMap ? WG(t.template, t.cornerMap, t.unitsForCorners ?? "pcrs", t.scheme ?? "xyz", n, r, i, t.projection) : t.template.split("{z}").join(String(n)).split("{x}").join(String(r)).split("{y}").join(String(i)), o;
 	try {
 		let e = await fetch(a, {
 			redirect: "follow",
@@ -44551,7 +44480,7 @@ async function nK(e, t, n, r, i) {
 	}
 	let u = l.length;
 	return t.onTileParsed?.({
-		key: eK(n, r, i),
+		key: YG(n, r, i),
 		z: n,
 		x: r,
 		y: i,
@@ -44565,28 +44494,28 @@ async function nK(e, t, n, r, i) {
 		runCount: u
 	};
 }
-function rK(e, t, n, r, i) {
-	let a = `${e}|${eK(n, r, i)}`, o = QG.get(a);
+function QG(e, t, n, r, i) {
+	let a = `${e}|${YG(n, r, i)}`, o = qG.get(a);
 	if (o !== void 0) return {
 		pending: o,
 		fresh: !1
 	};
-	if (QG.size >= $G) {
-		let e = QG.keys().next().value;
-		e !== void 0 && QG.delete(e);
+	if (qG.size >= JG) {
+		let e = qG.keys().next().value;
+		e !== void 0 && qG.delete(e);
 	}
-	let s = nK(e, t, n, r, i);
-	return QG.set(a, s), {
+	let s = ZG(e, t, n, r, i);
+	return qG.set(a, s), {
 		pending: s,
 		fresh: !0
 	};
 }
-async function iK(e, t, n, r) {
-	let i = ZG.get(e);
+async function $G(e, t, n, r) {
+	let i = KG.get(e);
 	if (i === void 0) return;
-	let { pending: a, fresh: o } = rK(e, i, t, n, r), s = await a;
+	let { pending: a, fresh: o } = QG(e, i, t, n, r), s = await a;
 	o || s.doc === null || i.onTileParsed?.({
-		key: eK(t, n, r),
+		key: YG(t, n, r),
 		z: t,
 		x: n,
 		y: r,
@@ -44595,31 +44524,31 @@ async function iK(e, t, n, r) {
 		runCount: s.runCount
 	});
 }
-var aK = !1;
-function oK() {
-	aK || (aK = !0, An(XG, async (e, t) => {
-		let n = sK(e.url);
-		if (n === null) throw Error(`Malformed ${XG}:// URL: ${e.url}`);
-		let r = ZG.get(n.id);
-		if (r === void 0) return { data: await RG() };
+var eK = !1;
+function tK() {
+	eK || (eK = !0, An(GG, async (e, t) => {
+		let n = nK(e.url);
+		if (n === null) throw Error(`Malformed ${GG}:// URL: ${e.url}`);
+		let r = KG.get(n.id);
+		if (r === void 0) return { data: await NG() };
 		let i = {};
-		if (e.credentials !== void 0 && (i.credentials = e.credentials), r.regrid) return { data: await _G(r.regrid, n.z, n.x, n.y, async (e, t, a) => {
-			let o = (await rK(n.id, r, e, t, a).pending).runs[n.run];
-			return o === void 0 ? null : hG(o, i);
-		}, t.signal) ?? await RG() };
+		if (e.credentials !== void 0 && (i.credentials = e.credentials), r.regrid) return { data: await fG(r.regrid, n.z, n.x, n.y, async (e, t, a) => {
+			let o = (await QG(n.id, r, e, t, a).pending).runs[n.run];
+			return o === void 0 ? null : uG(o, i);
+		}, t.signal) ?? await NG() };
 		let a = n.z - (r.zoomOffset ?? 0);
-		if (a < 0) return { data: await RG() };
-		let { pending: o } = rK(n.id, r, a, n.x, n.y), s = (await o).runs[n.run];
-		if (s === void 0) return { data: await RG() };
-		let c = await kG(s, {
+		if (a < 0) return { data: await NG() };
+		let { pending: o } = QG(n.id, r, a, n.x, n.y), s = (await o).runs[n.run];
+		if (s === void 0) return { data: await NG() };
+		let c = await wG(s, {
 			...i,
 			signal: t.signal
 		});
-		return c === null ? { data: await RG() } : { data: await FG(c) };
+		return c === null ? { data: await NG() } : { data: await AG(c) };
 	}));
 }
-function sK(e) {
-	let t = `${XG}://`;
+function nK(e) {
+	let t = `${GG}://`;
 	if (!e.startsWith(t)) return null;
 	let n = e.slice(t.length).split("/");
 	if (n.length !== 5) return null;
@@ -44634,7 +44563,7 @@ function sK(e) {
 }
 //#endregion
 //#region node_modules/pmtiles/dist/index.js
-var cK = Math.pow, lK = (e, t, n) => new Promise((r, i) => {
+var rK = Math.pow, iK = (e, t, n) => new Promise((r, i) => {
 	var a = (e) => {
 		try {
 			s(n.next(e));
@@ -44649,7 +44578,7 @@ var cK = Math.pow, lK = (e, t, n) => new Promise((r, i) => {
 		}
 	}, s = (e) => e.done ? r(e.value) : Promise.resolve(e.value).then(a, o);
 	s((n = n.apply(e, t)).next());
-}), uK = Uint8Array, dK = Uint16Array, fK = Int32Array, pK = new uK([
+}), aK = Uint8Array, oK = Uint16Array, sK = Int32Array, cK = new aK([
 	0,
 	0,
 	0,
@@ -44682,7 +44611,7 @@ var cK = Math.pow, lK = (e, t, n) => new Promise((r, i) => {
 	0,
 	0,
 	0
-]), mK = new uK([
+]), lK = new aK([
 	0,
 	0,
 	0,
@@ -44715,7 +44644,7 @@ var cK = Math.pow, lK = (e, t, n) => new Promise((r, i) => {
 	13,
 	0,
 	0
-]), hK = new uK([
+]), uK = new aK([
 	16,
 	17,
 	18,
@@ -44735,56 +44664,56 @@ var cK = Math.pow, lK = (e, t, n) => new Promise((r, i) => {
 	14,
 	1,
 	15
-]), gK = function(e, t) {
-	for (var n = new dK(31), r = 0; r < 31; ++r) n[r] = t += 1 << e[r - 1];
-	for (var i = new fK(n[30]), r = 1; r < 30; ++r) for (var a = n[r]; a < n[r + 1]; ++a) i[a] = a - n[r] << 5 | r;
+]), dK = function(e, t) {
+	for (var n = new oK(31), r = 0; r < 31; ++r) n[r] = t += 1 << e[r - 1];
+	for (var i = new sK(n[30]), r = 1; r < 30; ++r) for (var a = n[r]; a < n[r + 1]; ++a) i[a] = a - n[r] << 5 | r;
 	return {
 		b: n,
 		r: i
 	};
-}, _K = gK(pK, 2), vK = _K.b, yK = _K.r;
-vK[28] = 258, yK[258] = 28;
-var bK = gK(mK, 0), xK = bK.b;
-bK.r;
-var SK = new dK(32768);
-for (wK = 0; wK < 32768; ++wK) CK = (wK & 43690) >> 1 | (wK & 21845) << 1, CK = (CK & 52428) >> 2 | (CK & 13107) << 2, CK = (CK & 61680) >> 4 | (CK & 3855) << 4, SK[wK] = ((CK & 65280) >> 8 | (CK & 255) << 8) >> 1;
-var CK, wK, TK = function(e, t, n) {
-	for (var r = e.length, i = 0, a = new dK(t); i < r; ++i) e[i] && ++a[e[i] - 1];
-	var o = new dK(t);
+}, fK = dK(cK, 2), pK = fK.b, mK = fK.r;
+pK[28] = 258, mK[258] = 28;
+var hK = dK(lK, 0), gK = hK.b;
+hK.r;
+var _K = new oK(32768);
+for (yK = 0; yK < 32768; ++yK) vK = (yK & 43690) >> 1 | (yK & 21845) << 1, vK = (vK & 52428) >> 2 | (vK & 13107) << 2, vK = (vK & 61680) >> 4 | (vK & 3855) << 4, _K[yK] = ((vK & 65280) >> 8 | (vK & 255) << 8) >> 1;
+var vK, yK, bK = function(e, t, n) {
+	for (var r = e.length, i = 0, a = new oK(t); i < r; ++i) e[i] && ++a[e[i] - 1];
+	var o = new oK(t);
 	for (i = 1; i < t; ++i) o[i] = o[i - 1] + a[i - 1] << 1;
 	var s;
 	if (n) {
-		s = new dK(1 << t);
+		s = new oK(1 << t);
 		var c = 15 - t;
-		for (i = 0; i < r; ++i) if (e[i]) for (var l = i << 4 | e[i], u = t - e[i], d = o[e[i] - 1]++ << u, f = d | (1 << u) - 1; d <= f; ++d) s[SK[d] >> c] = l;
-	} else for (s = new dK(r), i = 0; i < r; ++i) e[i] && (s[i] = SK[o[e[i] - 1]++] >> 15 - e[i]);
+		for (i = 0; i < r; ++i) if (e[i]) for (var l = i << 4 | e[i], u = t - e[i], d = o[e[i] - 1]++ << u, f = d | (1 << u) - 1; d <= f; ++d) s[_K[d] >> c] = l;
+	} else for (s = new oK(r), i = 0; i < r; ++i) e[i] && (s[i] = _K[o[e[i] - 1]++] >> 15 - e[i]);
 	return s;
-}, EK = new uK(288);
-for (wK = 0; wK < 144; ++wK) EK[wK] = 8;
-var wK;
-for (wK = 144; wK < 256; ++wK) EK[wK] = 9;
-var wK;
-for (wK = 256; wK < 280; ++wK) EK[wK] = 7;
-var wK;
-for (wK = 280; wK < 288; ++wK) EK[wK] = 8;
-var wK, DK = new uK(32);
-for (wK = 0; wK < 32; ++wK) DK[wK] = 5;
-var wK, OK = /* @__PURE__ */ TK(EK, 9, 1), kK = /* @__PURE__ */ TK(DK, 5, 1), AK = function(e) {
+}, xK = new aK(288);
+for (yK = 0; yK < 144; ++yK) xK[yK] = 8;
+var yK;
+for (yK = 144; yK < 256; ++yK) xK[yK] = 9;
+var yK;
+for (yK = 256; yK < 280; ++yK) xK[yK] = 7;
+var yK;
+for (yK = 280; yK < 288; ++yK) xK[yK] = 8;
+var yK, SK = new aK(32);
+for (yK = 0; yK < 32; ++yK) SK[yK] = 5;
+var yK, CK = /* @__PURE__ */ bK(xK, 9, 1), wK = /* @__PURE__ */ bK(SK, 5, 1), TK = function(e) {
 	for (var t = e[0], n = 1; n < e.length; ++n) e[n] > t && (t = e[n]);
 	return t;
-}, jK = function(e, t, n) {
+}, EK = function(e, t, n) {
 	var r = t / 8 | 0;
 	return (e[r] | e[r + 1] << 8) >> (t & 7) & n;
-}, MK = function(e, t) {
+}, DK = function(e, t) {
 	var n = t / 8 | 0;
 	return (e[n] | e[n + 1] << 8 | e[n + 2] << 16) >> (t & 7);
-}, NK = function(e) {
+}, OK = function(e) {
 	return (e + 7) / 8 | 0;
-}, PK = function(e, t, n) {
+}, kK = function(e, t, n) {
 	(t == null || t < 0) && (t = 0), (n == null || n > e.length) && (n = e.length);
-	var r = new uK(n - t);
+	var r = new aK(n - t);
 	return r.set(e.subarray(t, n)), r;
-}, FK = [
+}, AK = [
 	"unexpected EOF",
 	"invalid block type",
 	"invalid length/literal",
@@ -44799,91 +44728,91 @@ var wK, OK = /* @__PURE__ */ TK(EK, 9, 1), kK = /* @__PURE__ */ TK(DK, 5, 1), AK
 	"filename too long",
 	"stream finishing",
 	"invalid zip data"
-], IK = function(e, t, n) {
-	var r = Error(t || FK[e]);
-	if (r.code = e, Error.captureStackTrace && Error.captureStackTrace(r, IK), !n) throw r;
+], jK = function(e, t, n) {
+	var r = Error(t || AK[e]);
+	if (r.code = e, Error.captureStackTrace && Error.captureStackTrace(r, jK), !n) throw r;
 	return r;
-}, LK = function(e, t, n, r) {
+}, MK = function(e, t, n, r) {
 	var i = e.length, a = r ? r.length : 0;
-	if (!i || t.f && !t.l) return n || new uK(0);
+	if (!i || t.f && !t.l) return n || new aK(0);
 	var o = !n || t.i != 2, s = t.i;
-	n ||= new uK(i * 3);
+	n ||= new aK(i * 3);
 	var c = function(e) {
 		var t = n.length;
 		if (e > t) {
-			var r = new uK(Math.max(t * 2, e));
+			var r = new aK(Math.max(t * 2, e));
 			r.set(n), n = r;
 		}
 	}, l = t.f || 0, u = t.p || 0, d = t.b || 0, f = t.l, p = t.d, m = t.m, h = t.n, g = i * 8;
 	do {
 		if (!f) {
-			l = jK(e, u, 1);
-			var _ = jK(e, u + 1, 3);
+			l = EK(e, u, 1);
+			var _ = EK(e, u + 1, 3);
 			if (u += 3, !_) {
-				var v = NK(u) + 4, y = e[v - 4] | e[v - 3] << 8, b = v + y;
+				var v = OK(u) + 4, y = e[v - 4] | e[v - 3] << 8, b = v + y;
 				if (b > i) {
-					s && IK(0);
+					s && jK(0);
 					break;
 				}
 				o && c(d + y), n.set(e.subarray(v, b), d), t.b = d += y, t.p = u = b * 8, t.f = l;
 				continue;
-			} else if (_ == 1) f = OK, p = kK, m = 9, h = 5;
+			} else if (_ == 1) f = CK, p = wK, m = 9, h = 5;
 			else if (_ == 2) {
-				var x = jK(e, u, 31) + 257, S = jK(e, u + 10, 15) + 4, C = x + jK(e, u + 5, 31) + 1;
+				var x = EK(e, u, 31) + 257, S = EK(e, u + 10, 15) + 4, C = x + EK(e, u + 5, 31) + 1;
 				u += 14;
-				for (var w = new uK(C), T = new uK(19), E = 0; E < S; ++E) T[hK[E]] = jK(e, u + E * 3, 7);
+				for (var w = new aK(C), T = new aK(19), E = 0; E < S; ++E) T[uK[E]] = EK(e, u + E * 3, 7);
 				u += S * 3;
-				for (var D = AK(T), O = (1 << D) - 1, k = TK(T, D, 1), E = 0; E < C;) {
-					var A = k[jK(e, u, O)];
+				for (var D = TK(T), O = (1 << D) - 1, k = bK(T, D, 1), E = 0; E < C;) {
+					var A = k[EK(e, u, O)];
 					u += A & 15;
 					var v = A >> 4;
 					if (v < 16) w[E++] = v;
 					else {
 						var j = 0, ee = 0;
-						for (v == 16 ? (ee = 3 + jK(e, u, 3), u += 2, j = w[E - 1]) : v == 17 ? (ee = 3 + jK(e, u, 7), u += 3) : v == 18 && (ee = 11 + jK(e, u, 127), u += 7); ee--;) w[E++] = j;
+						for (v == 16 ? (ee = 3 + EK(e, u, 3), u += 2, j = w[E - 1]) : v == 17 ? (ee = 3 + EK(e, u, 7), u += 3) : v == 18 && (ee = 11 + EK(e, u, 127), u += 7); ee--;) w[E++] = j;
 					}
 				}
 				var te = w.subarray(0, x), M = w.subarray(x);
-				m = AK(te), h = AK(M), f = TK(te, m, 1), p = TK(M, h, 1);
-			} else IK(1);
+				m = TK(te), h = TK(M), f = bK(te, m, 1), p = bK(M, h, 1);
+			} else jK(1);
 			if (u > g) {
-				s && IK(0);
+				s && jK(0);
 				break;
 			}
 		}
 		o && c(d + 131072);
 		for (var ne = (1 << m) - 1, re = (1 << h) - 1, ie = u;; ie = u) {
-			var j = f[MK(e, u) & ne], ae = j >> 4;
+			var j = f[DK(e, u) & ne], ae = j >> 4;
 			if (u += j & 15, u > g) {
-				s && IK(0);
+				s && jK(0);
 				break;
 			}
-			if (j || IK(2), ae < 256) n[d++] = ae;
+			if (j || jK(2), ae < 256) n[d++] = ae;
 			else if (ae == 256) {
 				ie = u, f = null;
 				break;
 			} else {
 				var oe = ae - 254;
 				if (ae > 264) {
-					var E = ae - 257, se = pK[E];
-					oe = jK(e, u, (1 << se) - 1) + vK[E], u += se;
+					var E = ae - 257, se = cK[E];
+					oe = EK(e, u, (1 << se) - 1) + pK[E], u += se;
 				}
-				var ce = p[MK(e, u) & re], le = ce >> 4;
-				ce || IK(3), u += ce & 15;
-				var M = xK[le];
+				var ce = p[DK(e, u) & re], le = ce >> 4;
+				ce || jK(3), u += ce & 15;
+				var M = gK[le];
 				if (le > 3) {
-					var se = mK[le];
-					M += MK(e, u) & (1 << se) - 1, u += se;
+					var se = lK[le];
+					M += DK(e, u) & (1 << se) - 1, u += se;
 				}
 				if (u > g) {
-					s && IK(0);
+					s && jK(0);
 					break;
 				}
 				o && c(d + 131072);
 				var ue = d + oe;
 				if (d < M) {
 					var de = a - M, fe = Math.min(M, ue);
-					for (de + d < 0 && IK(3); d < fe; ++d) n[d] = r[de + d];
+					for (de + d < 0 && jK(3); d < fe; ++d) n[d] = r[de + d];
 				}
 				for (; d < ue; d += 4) n[d] = n[d - M], n[d + 1] = n[d + 1 - M], n[d + 2] = n[d + 2 - M], n[d + 3] = n[d + 3 - M];
 				d = ue;
@@ -44891,44 +44820,44 @@ var wK, OK = /* @__PURE__ */ TK(EK, 9, 1), kK = /* @__PURE__ */ TK(DK, 5, 1), AK
 		}
 		t.l = f, t.p = ie, t.b = d, t.f = l, f && (l = 1, t.m = m, t.d = p, t.n = h);
 	} while (!l);
-	return d == n.length ? n : PK(n, 0, d);
-}, RK = /* @__PURE__ */ new uK(0), zK = function(e) {
-	(e[0] != 31 || e[1] != 139 || e[2] != 8) && IK(6, "invalid gzip data");
+	return d == n.length ? n : kK(n, 0, d);
+}, NK = /* @__PURE__ */ new aK(0), PK = function(e) {
+	(e[0] != 31 || e[1] != 139 || e[2] != 8) && jK(6, "invalid gzip data");
 	var t = e[3], n = 10;
 	t & 4 && (n += (e[10] | e[11] << 8) + 2);
 	for (var r = (t >> 3 & 1) + (t >> 4 & 1); r > 0; r -= !e[n++]);
 	return n + (t & 2);
-}, BK = function(e) {
+}, FK = function(e) {
 	var t = e.length;
 	return (e[t - 4] | e[t - 3] << 8 | e[t - 2] << 16 | e[t - 1] << 24) >>> 0;
-}, VK = function(e, t) {
-	return ((e[0] & 15) != 8 || e[0] >> 4 > 7 || (e[0] << 8 | e[1]) % 31) && IK(6, "invalid zlib data"), (e[1] >> 5 & 1) == +!t && IK(6, "invalid zlib data: " + (e[1] & 32 ? "need" : "unexpected") + " dictionary"), (e[1] >> 3 & 4) + 2;
+}, IK = function(e, t) {
+	return ((e[0] & 15) != 8 || e[0] >> 4 > 7 || (e[0] << 8 | e[1]) % 31) && jK(6, "invalid zlib data"), (e[1] >> 5 & 1) == +!t && jK(6, "invalid zlib data: " + (e[1] & 32 ? "need" : "unexpected") + " dictionary"), (e[1] >> 3 & 4) + 2;
 };
-function HK(e, t) {
-	return LK(e, { i: 2 }, t && t.out, t && t.dictionary);
+function LK(e, t) {
+	return MK(e, { i: 2 }, t && t.out, t && t.dictionary);
 }
-function UK(e, t) {
-	var n = zK(e);
-	return n + 8 > e.length && IK(6, "invalid gzip data"), LK(e.subarray(n, -8), { i: 2 }, t && t.out || new uK(BK(e)), t && t.dictionary);
+function RK(e, t) {
+	var n = PK(e);
+	return n + 8 > e.length && jK(6, "invalid gzip data"), MK(e.subarray(n, -8), { i: 2 }, t && t.out || new aK(FK(e)), t && t.dictionary);
 }
-function WK(e, t) {
-	return LK(e.subarray(VK(e, t && t.dictionary), -4), { i: 2 }, t && t.out, t && t.dictionary);
+function zK(e, t) {
+	return MK(e.subarray(IK(e, t && t.dictionary), -4), { i: 2 }, t && t.out, t && t.dictionary);
 }
-function GK(e, t) {
-	return e[0] == 31 && e[1] == 139 && e[2] == 8 ? UK(e, t) : (e[0] & 15) != 8 || e[0] >> 4 > 7 || (e[0] << 8 | e[1]) % 31 ? HK(e, t) : WK(e, t);
+function BK(e, t) {
+	return e[0] == 31 && e[1] == 139 && e[2] == 8 ? RK(e, t) : (e[0] & 15) != 8 || e[0] >> 4 > 7 || (e[0] << 8 | e[1]) % 31 ? LK(e, t) : zK(e, t);
 }
-var KK = typeof TextDecoder < "u" && /* @__PURE__ */ new TextDecoder();
+var VK = typeof TextDecoder < "u" && /* @__PURE__ */ new TextDecoder();
 try {
-	KK.decode(RK, { stream: !0 });
+	VK.decode(NK, { stream: !0 });
 } catch {}
-var qK = (e, t) => e * cK(2, t), JK = (e, t) => Math.floor(e / cK(2, t)), YK = (e, t) => qK(e.getUint16(t + 1, !0), 8) + e.getUint8(t), XK = (e, t) => qK(e.getUint32(t + 2, !0), 16) + e.getUint16(t, !0), ZK = (e, t, n, r, i) => {
+var HK = (e, t) => e * rK(2, t), UK = (e, t) => Math.floor(e / rK(2, t)), WK = (e, t) => HK(e.getUint16(t + 1, !0), 8) + e.getUint8(t), GK = (e, t) => HK(e.getUint32(t + 2, !0), 16) + e.getUint16(t, !0), KK = (e, t, n, r, i) => {
 	if (e !== r.getUint8(i)) return e - r.getUint8(i);
-	let a = YK(r, i + 1);
+	let a = WK(r, i + 1);
 	if (t !== a) return t - a;
-	let o = YK(r, i + 4);
+	let o = WK(r, i + 4);
 	return n === o ? 0 : n - o;
-}, QK = (e, t, n, r) => {
-	let i = eq(e, t | 128, n, r);
+}, qK = (e, t, n, r) => {
+	let i = YK(e, t | 128, n, r);
 	return i ? {
 		z: t,
 		x: n,
@@ -44937,8 +44866,8 @@ var qK = (e, t) => e * cK(2, t), JK = (e, t) => Math.floor(e / cK(2, t)), YK = (
 		length: i[1],
 		isDir: !0
 	} : null;
-}, $K = (e, t, n, r) => {
-	let i = eq(e, t, n, r);
+}, JK = (e, t, n, r) => {
+	let i = YK(e, t, n, r);
 	return i ? {
 		z: t,
 		x: n,
@@ -44947,40 +44876,40 @@ var qK = (e, t) => e * cK(2, t), JK = (e, t) => Math.floor(e / cK(2, t)), YK = (
 		length: i[1],
 		isDir: !1
 	} : null;
-}, eq = (e, t, n, r) => {
+}, YK = (e, t, n, r) => {
 	let i = 0, a = e.byteLength / 17 - 1;
 	for (; i <= a;) {
-		let o = a + i >> 1, s = ZK(t, n, r, e, o * 17);
+		let o = a + i >> 1, s = KK(t, n, r, e, o * 17);
 		if (s > 0) i = o + 1;
 		else if (s < 0) a = o - 1;
-		else return [XK(e, o * 17 + 7), e.getUint32(o * 17 + 13, !0)];
+		else return [GK(e, o * 17 + 7), e.getUint32(o * 17 + 13, !0)];
 	}
 	return null;
-}, tq = (e, t) => e.isDir && !t.isDir ? 1 : !e.isDir && t.isDir ? -1 : e.z === t.z ? e.x === t.x ? e.y - t.y : e.x - t.x : e.z - t.z, nq = (e, t) => {
+}, XK = (e, t) => e.isDir && !t.isDir ? 1 : !e.isDir && t.isDir ? -1 : e.z === t.z ? e.x === t.x ? e.y - t.y : e.x - t.x : e.z - t.z, ZK = (e, t) => {
 	let n = e.getUint8(t * 17);
 	return {
 		z: n & 127,
-		x: YK(e, t * 17 + 1),
-		y: YK(e, t * 17 + 4),
-		offset: XK(e, t * 17 + 7),
+		x: WK(e, t * 17 + 1),
+		y: WK(e, t * 17 + 4),
+		offset: GK(e, t * 17 + 7),
 		length: e.getUint32(t * 17 + 13, !0),
 		isDir: n >> 7 == 1
 	};
-}, rq = (e) => {
+}, QK = (e) => {
 	let t = [], n = new DataView(e);
-	for (let e = 0; e < n.byteLength / 17; e++) t.push(nq(n, e));
-	return iq(t);
-}, iq = (e) => {
-	e.sort(tq);
+	for (let e = 0; e < n.byteLength / 17; e++) t.push(ZK(n, e));
+	return $K(t);
+}, $K = (e) => {
+	e.sort(XK);
 	let t = /* @__PURE__ */ new ArrayBuffer(17 * e.length), n = new Uint8Array(t);
 	for (let t = 0; t < e.length; t++) {
 		let r = e[t], i = r.z;
-		r.isDir && (i |= 128), n[t * 17] = i, n[t * 17 + 1] = r.x & 255, n[t * 17 + 2] = r.x >> 8 & 255, n[t * 17 + 3] = r.x >> 16 & 255, n[t * 17 + 4] = r.y & 255, n[t * 17 + 5] = r.y >> 8 & 255, n[t * 17 + 6] = r.y >> 16 & 255, n[t * 17 + 7] = r.offset & 255, n[t * 17 + 8] = JK(r.offset, 8) & 255, n[t * 17 + 9] = JK(r.offset, 16) & 255, n[t * 17 + 10] = JK(r.offset, 24) & 255, n[t * 17 + 11] = JK(r.offset, 32) & 255, n[t * 17 + 12] = JK(r.offset, 48) & 255, n[t * 17 + 13] = r.length & 255, n[t * 17 + 14] = r.length >> 8 & 255, n[t * 17 + 15] = r.length >> 16 & 255, n[t * 17 + 16] = r.length >> 24 & 255;
+		r.isDir && (i |= 128), n[t * 17] = i, n[t * 17 + 1] = r.x & 255, n[t * 17 + 2] = r.x >> 8 & 255, n[t * 17 + 3] = r.x >> 16 & 255, n[t * 17 + 4] = r.y & 255, n[t * 17 + 5] = r.y >> 8 & 255, n[t * 17 + 6] = r.y >> 16 & 255, n[t * 17 + 7] = r.offset & 255, n[t * 17 + 8] = UK(r.offset, 8) & 255, n[t * 17 + 9] = UK(r.offset, 16) & 255, n[t * 17 + 10] = UK(r.offset, 24) & 255, n[t * 17 + 11] = UK(r.offset, 32) & 255, n[t * 17 + 12] = UK(r.offset, 48) & 255, n[t * 17 + 13] = r.length & 255, n[t * 17 + 14] = r.length >> 8 & 255, n[t * 17 + 15] = r.length >> 16 & 255, n[t * 17 + 16] = r.length >> 24 & 255;
 	}
 	return t;
-}, aq = (e, t) => {
+}, eq = (e, t) => {
 	if (e.byteLength < 17) return null;
-	let n = nq(e, e.byteLength / 17 - 1);
+	let n = ZK(e, e.byteLength / 17 - 1);
 	if (n.isDir) {
 		let e = n.z, r = t.z - e;
 		return {
@@ -44991,8 +44920,8 @@ var qK = (e, t) => e * cK(2, t), JK = (e, t) => Math.floor(e / cK(2, t)), YK = (
 	}
 	return null;
 };
-function oq(e) {
-	return lK(this, null, function* () {
+function tq(e) {
+	return iK(this, null, function* () {
 		let t = yield e.getBytes(0, 512e3), n = new DataView(t.data), r = n.getUint32(4, !0), i = n.getUint16(8, !0), a = new TextDecoder("utf-8"), o = JSON.parse(a.decode(new DataView(t.data, 10, r))), s = 0;
 		o.compression === "gzip" && (s = 2);
 		let c = 0;
@@ -45038,47 +44967,47 @@ function oq(e) {
 		};
 	});
 }
-function sq(e, t, n, r, i, a, o) {
-	return lK(this, null, function* () {
+function nq(e, t, n, r, i, a, o) {
+	return iK(this, null, function* () {
 		let s = yield n.getArrayBuffer(t, e.rootDirectoryOffset, e.rootDirectoryLength, e);
-		e.specVersion === 1 && (s = rq(s));
-		let c = $K(new DataView(s), r, i, a);
+		e.specVersion === 1 && (s = QK(s));
+		let c = JK(new DataView(s), r, i, a);
 		if (c) {
 			let e = (yield t.getBytes(c.offset, c.length, o)).data, n = new DataView(e);
-			return n.getUint8(0) === 31 && n.getUint8(1) === 139 && (e = GK(new Uint8Array(e))), { data: e };
+			return n.getUint8(0) === 31 && n.getUint8(1) === 139 && (e = BK(new Uint8Array(e))), { data: e };
 		}
-		let l = aq(new DataView(s), {
+		let l = eq(new DataView(s), {
 			z: r,
 			x: i,
 			y: a
 		});
 		if (l) {
-			let c = QK(new DataView(s), l.z, l.x, l.y);
+			let c = qK(new DataView(s), l.z, l.x, l.y);
 			if (c) {
 				let s = yield n.getArrayBuffer(t, c.offset, c.length, e);
-				e.specVersion === 1 && (s = rq(s));
-				let l = $K(new DataView(s), r, i, a);
+				e.specVersion === 1 && (s = QK(s));
+				let l = JK(new DataView(s), r, i, a);
 				if (l) {
 					let e = (yield t.getBytes(l.offset, l.length, o)).data, n = new DataView(e);
-					return n.getUint8(0) === 31 && n.getUint8(1) === 139 && (e = GK(new Uint8Array(e))), { data: e };
+					return n.getUint8(0) === 31 && n.getUint8(1) === 139 && (e = BK(new Uint8Array(e))), { data: e };
 				}
 			}
 		}
 	});
 }
-var cq = {
-	getHeader: oq,
-	getZxy: sq
-}, lq = (e) => (t, n) => {
+var rq = {
+	getHeader: tq,
+	getZxy: nq
+}, iq = (e) => (t, n) => {
 	if (n instanceof AbortController) return e(t, n);
 	let r = new AbortController();
 	return e(t, r).then((e) => n(void 0, e.data, e.cacheControl || "", e.expires || ""), (e) => n(e)).catch((e) => n(e)), { cancel: () => r.abort() };
-}, uq = class {
+}, aq = class {
 	constructor(e) {
-		this.tilev4 = (e, t) => lK(this, null, function* () {
+		this.tilev4 = (e, t) => iK(this, null, function* () {
 			if (e.type === "json") {
 				let t = e.url.substr(10), n = this.tiles.get(t);
-				if (n || (n = new Aq(t), this.tiles.set(t, n)), this.metadata) return { data: yield n.getTileJson(e.url) };
+				if (n || (n = new Tq(t), this.tiles.set(t, n)), this.metadata) return { data: yield n.getTileJson(e.url) };
 				let r = yield n.getHeader();
 				return { data: {
 					tiles: [`${e.url}/{z}/{x}/{y}`],
@@ -45095,14 +45024,14 @@ var cq = {
 			let n = /* @__PURE__ */ new RegExp(/pmtiles:\/\/(.+)\/(\d+)\/(\d+)\/(\d+)/), r = e.url.match(n);
 			if (!r) throw Error("Invalid PMTiles protocol URL");
 			let i = r[1], a = this.tiles.get(i);
-			a || (a = new Aq(i), this.tiles.set(i, a));
+			a || (a = new Tq(i), this.tiles.set(i, a));
 			let o = r[2], s = r[3], c = r[4], l = yield a.getHeader(), u = yield a?.getZxy(+o, +s, +c, t.signal);
 			return u ? {
 				data: new Uint8Array(u.data),
 				cacheControl: u.cacheControl,
 				expires: u.expires
 			} : l.tileType === 1 ? { data: /* @__PURE__ */ new Uint8Array() } : { data: null };
-		}), this.tile = lq(this.tilev4), this.tiles = /* @__PURE__ */ new Map(), this.metadata = e?.metadata || !1;
+		}), this.tile = iq(this.tilev4), this.tiles = /* @__PURE__ */ new Map(), this.metadata = e?.metadata || !1;
 	}
 	add(e) {
 		this.tiles.set(e.source.getKey(), e);
@@ -45111,26 +45040,26 @@ var cq = {
 		return this.tiles.get(e);
 	}
 };
-function dq(e, t) {
+function oq(e, t) {
 	return (t >>> 0) * 4294967296 + (e >>> 0);
 }
-function fq(e, t) {
+function sq(e, t) {
 	let n = t.buf, r = n[t.pos++], i = (r & 112) >> 4;
-	if (r < 128 || (r = n[t.pos++], i |= (r & 127) << 3, r < 128) || (r = n[t.pos++], i |= (r & 127) << 10, r < 128) || (r = n[t.pos++], i |= (r & 127) << 17, r < 128) || (r = n[t.pos++], i |= (r & 127) << 24, r < 128) || (r = n[t.pos++], i |= (r & 1) << 31, r < 128)) return dq(e, i);
+	if (r < 128 || (r = n[t.pos++], i |= (r & 127) << 3, r < 128) || (r = n[t.pos++], i |= (r & 127) << 10, r < 128) || (r = n[t.pos++], i |= (r & 127) << 17, r < 128) || (r = n[t.pos++], i |= (r & 127) << 24, r < 128) || (r = n[t.pos++], i |= (r & 1) << 31, r < 128)) return oq(e, i);
 	throw Error("Expected varint not more than 10 bytes");
 }
-function pq(e) {
+function cq(e) {
 	let t = e.buf, n = t[e.pos++], r = n & 127;
-	return n < 128 || (n = t[e.pos++], r |= (n & 127) << 7, n < 128) || (n = t[e.pos++], r |= (n & 127) << 14, n < 128) || (n = t[e.pos++], r |= (n & 127) << 21, n < 128) ? r : (n = t[e.pos], r |= (n & 15) << 28, fq(r, e));
+	return n < 128 || (n = t[e.pos++], r |= (n & 127) << 7, n < 128) || (n = t[e.pos++], r |= (n & 127) << 14, n < 128) || (n = t[e.pos++], r |= (n & 127) << 21, n < 128) ? r : (n = t[e.pos], r |= (n & 15) << 28, sq(r, e));
 }
-function mq(e, t, n, r) {
+function lq(e, t, n, r) {
 	if (r === 0) {
 		n === 1 && (t[0] = e - 1 - t[0], t[1] = e - 1 - t[1]);
 		let r = t[0];
 		t[0] = t[1], t[1] = r;
 	}
 }
-var hq = [
+var uq = [
 	0,
 	1,
 	5,
@@ -45159,18 +45088,18 @@ var hq = [
 	375299968947541,
 	0x5555555555555
 ];
-function gq(e, t, n) {
+function dq(e, t, n) {
 	if (e > 26) throw Error("Tile zoom level exceeds max safe number limit (26)");
-	if (t > cK(2, e) - 1 || n > cK(2, e) - 1) throw Error("tile x/y outside zoom level bounds");
-	let r = hq[e], i = cK(2, e), a = 0, o = 0, s = 0, c = [t, n], l = i / 2;
-	for (; l > 0;) a = +((c[0] & l) > 0), o = +((c[1] & l) > 0), s += l * l * (3 * a ^ o), mq(l, c, a, o), l /= 2;
+	if (t > rK(2, e) - 1 || n > rK(2, e) - 1) throw Error("tile x/y outside zoom level bounds");
+	let r = uq[e], i = rK(2, e), a = 0, o = 0, s = 0, c = [t, n], l = i / 2;
+	for (; l > 0;) a = +((c[0] & l) > 0), o = +((c[1] & l) > 0), s += l * l * (3 * a ^ o), lq(l, c, a, o), l /= 2;
 	return r + s;
 }
-function _q(e, t) {
-	return lK(this, null, function* () {
+function fq(e, t) {
+	return iK(this, null, function* () {
 		if (t === 1 || t === 0) return e;
 		if (t === 2) {
-			if (globalThis.DecompressionStream === void 0) return GK(new Uint8Array(e));
+			if (globalThis.DecompressionStream === void 0) return BK(new Uint8Array(e));
 			let t = new Response(e).body;
 			if (!t) throw Error("Failed to read response stream");
 			let n = t.pipeThrough(new globalThis.DecompressionStream("gzip"));
@@ -45179,11 +45108,11 @@ function _q(e, t) {
 		throw Error("Compression method not supported");
 	});
 }
-function vq(e) {
+function pq(e) {
 	return e === 1 ? ".mvt" : e === 2 ? ".png" : e === 3 ? ".jpg" : e === 4 ? ".webp" : e === 5 ? ".avif" : "";
 }
-var yq = 127;
-function bq(e, t) {
+var mq = 127;
+function hq(e, t) {
 	let n = 0, r = e.length - 1;
 	for (; n <= r;) {
 		let i = r + n >> 1, a = t - e[i].tileId;
@@ -45193,7 +45122,7 @@ function bq(e, t) {
 	}
 	return r >= 0 && (e[r].runLength === 0 || t - e[r].tileId < e[r].runLength) ? e[r] : null;
 }
-var xq = class {
+var gq = class {
 	constructor(e, t = new Headers()) {
 		this.url = e, this.customHeaders = t, this.mustReload = !1;
 		let n = "";
@@ -45208,7 +45137,7 @@ var xq = class {
 		this.customHeaders = e;
 	}
 	getBytes(e, t, n, r) {
-		return lK(this, null, function* () {
+		return iK(this, null, function* () {
 			let i, a;
 			n ? a = n : (i = new AbortController(), a = i.signal);
 			let o = new Headers(this.customHeaders);
@@ -45231,7 +45160,7 @@ var xq = class {
 				});
 			}
 			let l = c.headers.get("Etag");
-			if (l?.startsWith("W/") && (l = null), c.status === 416 || r && l && l !== r) throw this.mustReload = !0, new Eq(`Server returned non-matching ETag ${r} after one retry. Check browser extensions and servers for issues that may affect correct ETag headers.`);
+			if (l?.startsWith("W/") && (l = null), c.status === 416 || r && l && l !== r) throw this.mustReload = !0, new xq(`Server returned non-matching ETag ${r} after one retry. Check browser extensions and servers for issues that may affect correct ETag headers.`);
 			if (c.status >= 300) throw Error(`Bad response code: ${c.status}`);
 			let u = c.headers.get("Content-Length");
 			if (c.status === 200 && (!u || +u > t)) throw i && i.abort(), Error("Server returned no content-length header or content-length exceeding request. Check that your storage backend supports HTTP Byte Serving.");
@@ -45244,26 +45173,26 @@ var xq = class {
 		});
 	}
 };
-function Sq(e, t) {
+function _q(e, t) {
 	let n = e.getUint32(t + 4, !0), r = e.getUint32(t + 0, !0);
-	return n * cK(2, 32) + r;
+	return n * rK(2, 32) + r;
 }
-function Cq(e, t) {
+function vq(e, t) {
 	let n = new DataView(e), r = n.getUint8(7);
 	if (r > 3) throw Error(`Archive is spec version ${r} but this library supports up to spec version 3`);
 	return {
 		specVersion: r,
-		rootDirectoryOffset: Sq(n, 8),
-		rootDirectoryLength: Sq(n, 16),
-		jsonMetadataOffset: Sq(n, 24),
-		jsonMetadataLength: Sq(n, 32),
-		leafDirectoryOffset: Sq(n, 40),
-		leafDirectoryLength: Sq(n, 48),
-		tileDataOffset: Sq(n, 56),
-		tileDataLength: Sq(n, 64),
-		numAddressedTiles: Sq(n, 72),
-		numTileEntries: Sq(n, 80),
-		numTileContents: Sq(n, 88),
+		rootDirectoryOffset: _q(n, 8),
+		rootDirectoryLength: _q(n, 16),
+		jsonMetadataOffset: _q(n, 24),
+		jsonMetadataLength: _q(n, 32),
+		leafDirectoryOffset: _q(n, 40),
+		leafDirectoryLength: _q(n, 48),
+		tileDataOffset: _q(n, 56),
+		tileDataLength: _q(n, 64),
+		numAddressedTiles: _q(n, 72),
+		numTileEntries: _q(n, 80),
+		numTileContents: _q(n, 88),
 		clustered: n.getUint8(96) === 1,
 		internalCompression: n.getUint8(97),
 		tileCompression: n.getUint8(98),
@@ -45280,13 +45209,13 @@ function Cq(e, t) {
 		etag: t
 	};
 }
-function wq(e) {
+function yq(e) {
 	let t = {
 		buf: new Uint8Array(e),
 		pos: 0
-	}, n = pq(t), r = [], i = 0;
+	}, n = cq(t), r = [], i = 0;
 	for (let e = 0; e < n; e++) {
-		let e = pq(t);
+		let e = cq(t);
 		r.push({
 			tileId: i + e,
 			offset: 0,
@@ -45294,25 +45223,25 @@ function wq(e) {
 			runLength: 1
 		}), i += e;
 	}
-	for (let e = 0; e < n; e++) r[e].runLength = pq(t);
-	for (let e = 0; e < n; e++) r[e].length = pq(t);
+	for (let e = 0; e < n; e++) r[e].runLength = cq(t);
+	for (let e = 0; e < n; e++) r[e].length = cq(t);
 	for (let e = 0; e < n; e++) {
-		let n = pq(t);
+		let n = cq(t);
 		n === 0 && e > 0 ? r[e].offset = r[e - 1].offset + r[e - 1].length : r[e].offset = n - 1;
 	}
 	return r;
 }
-function Tq(e) {
+function bq(e) {
 	let t = new DataView(e);
 	return t.getUint16(2, !0) === 2 ? (console.warn("PMTiles spec version 2 has been deprecated; please see github.com/protomaps/PMTiles for tools to upgrade"), 2) : t.getUint16(2, !0) === 1 ? (console.warn("PMTiles spec version 1 has been deprecated; please see github.com/protomaps/PMTiles for tools to upgrade"), 1) : 3;
 }
-var Eq = class extends Error {};
-function Dq(e, t) {
-	return lK(this, null, function* () {
+var xq = class extends Error {};
+function Sq(e, t) {
+	return iK(this, null, function* () {
 		let n = yield e.getBytes(0, 16384);
 		if (new DataView(n.data).getUint16(0, !0) !== 19792) throw Error("Wrong magic number for PMTiles archive");
-		if (Tq(n.data) < 3) return [yield cq.getHeader(e)];
-		let r = Cq(n.data.slice(0, yq), n.etag), i = n.data.slice(r.rootDirectoryOffset, r.rootDirectoryOffset + r.rootDirectoryLength), a = `${e.getKey()}|${r.etag || ""}|${r.rootDirectoryOffset}|${r.rootDirectoryLength}`, o = wq(yield t(i, r.internalCompression));
+		if (bq(n.data) < 3) return [yield rq.getHeader(e)];
+		let r = vq(n.data.slice(0, mq), n.etag), i = n.data.slice(r.rootDirectoryOffset, r.rootDirectoryOffset + r.rootDirectoryLength), a = `${e.getKey()}|${r.etag || ""}|${r.rootDirectoryOffset}|${r.rootDirectoryLength}`, o = yq(yield t(i, r.internalCompression));
 		return [r, [
 			a,
 			o.length,
@@ -45320,23 +45249,23 @@ function Dq(e, t) {
 		]];
 	});
 }
-function Oq(e, t, n, r, i) {
-	return lK(this, null, function* () {
-		let a = wq(yield t((yield e.getBytes(n, r, void 0, i.etag)).data, i.internalCompression));
+function Cq(e, t, n, r, i) {
+	return iK(this, null, function* () {
+		let a = yq(yield t((yield e.getBytes(n, r, void 0, i.etag)).data, i.internalCompression));
 		if (a.length === 0) throw Error("Empty directory is invalid");
 		return a;
 	});
 }
-var kq = class {
-	constructor(e = 100, t = !0, n = _q) {
+var wq = class {
+	constructor(e = 100, t = !0, n = fq) {
 		this.cache = /* @__PURE__ */ new Map(), this.invalidations = /* @__PURE__ */ new Map(), this.maxCacheEntries = e, this.counter = 1, this.decompress = n;
 	}
 	getHeader(e) {
-		return lK(this, null, function* () {
+		return iK(this, null, function* () {
 			let t = e.getKey(), n = this.cache.get(t);
 			if (n) return n.lastUsed = this.counter++, yield n.data;
 			let r = new Promise((t, n) => {
-				Dq(e, this.decompress).then((e) => {
+				Sq(e, this.decompress).then((e) => {
 					e[1] && this.cache.set(e[1][0], {
 						lastUsed: this.counter++,
 						data: Promise.resolve(e[1][2])
@@ -45352,11 +45281,11 @@ var kq = class {
 		});
 	}
 	getDirectory(e, t, n, r) {
-		return lK(this, null, function* () {
+		return iK(this, null, function* () {
 			let i = `${e.getKey()}|${r.etag || ""}|${t}|${n}`, a = this.cache.get(i);
 			if (a) return a.lastUsed = this.counter++, yield a.data;
 			let o = new Promise((i, a) => {
-				Oq(e, this.decompress, t, n, r).then((e) => {
+				Cq(e, this.decompress, t, n, r).then((e) => {
 					i(e), this.prune();
 				}).catch((e) => {
 					a(e);
@@ -45369,7 +45298,7 @@ var kq = class {
 		});
 	}
 	getArrayBuffer(e, t, n, r) {
-		return lK(this, null, function* () {
+		return iK(this, null, function* () {
 			let i = `${e.getKey()}|${r.etag || ""}|${t}|${n}`, a = this.cache.get(i);
 			if (a) return a.lastUsed = this.counter++, yield a.data;
 			let o = new Promise((a, o) => {
@@ -45394,7 +45323,7 @@ var kq = class {
 		}
 	}
 	invalidate(e) {
-		return lK(this, null, function* () {
+		return iK(this, null, function* () {
 			let t = e.getKey();
 			if (this.invalidations.get(t)) return yield this.invalidations.get(t);
 			this.cache.delete(e.getKey());
@@ -45408,23 +45337,23 @@ var kq = class {
 			this.invalidations.set(t, n);
 		});
 	}
-}, Aq = class {
+}, Tq = class {
 	constructor(e, t, n) {
-		typeof e == "string" ? this.source = new xq(e) : this.source = e, n ? this.decompress = n : this.decompress = _q, t ? this.cache = t : this.cache = new kq();
+		typeof e == "string" ? this.source = new gq(e) : this.source = e, n ? this.decompress = n : this.decompress = fq, t ? this.cache = t : this.cache = new wq();
 	}
 	getHeader() {
-		return lK(this, null, function* () {
+		return iK(this, null, function* () {
 			return yield this.cache.getHeader(this.source);
 		});
 	}
 	getZxyAttempt(e, t, n, r) {
-		return lK(this, null, function* () {
-			let i = gq(e, t, n), a = yield this.cache.getHeader(this.source);
-			if (a.specVersion < 3) return cq.getZxy(a, this.source, this.cache, e, t, n, r);
+		return iK(this, null, function* () {
+			let i = dq(e, t, n), a = yield this.cache.getHeader(this.source);
+			if (a.specVersion < 3) return rq.getZxy(a, this.source, this.cache, e, t, n, r);
 			if (e < a.minZoom || e > a.maxZoom) return;
 			let o = a.rootDirectoryOffset, s = a.rootDirectoryLength;
 			for (let e = 0; e <= 3; e++) {
-				let e = bq(yield this.cache.getDirectory(this.source, o, s, a), i);
+				let e = hq(yield this.cache.getDirectory(this.source, o, s, a), i);
 				if (e) {
 					if (e.runLength > 0) {
 						let t = yield this.source.getBytes(a.tileDataOffset + e.offset, e.length, r, a.etag);
@@ -45441,38 +45370,38 @@ var kq = class {
 		});
 	}
 	getZxy(e, t, n, r) {
-		return lK(this, null, function* () {
+		return iK(this, null, function* () {
 			try {
 				return yield this.getZxyAttempt(e, t, n, r);
 			} catch (i) {
-				if (i instanceof Eq) return this.cache.invalidate(this.source), yield this.getZxyAttempt(e, t, n, r);
+				if (i instanceof xq) return this.cache.invalidate(this.source), yield this.getZxyAttempt(e, t, n, r);
 				throw i;
 			}
 		});
 	}
 	getMetadataAttempt() {
-		return lK(this, null, function* () {
+		return iK(this, null, function* () {
 			let e = yield this.cache.getHeader(this.source), t = yield this.source.getBytes(e.jsonMetadataOffset, e.jsonMetadataLength, void 0, e.etag), n = yield this.decompress(t.data, e.internalCompression), r = new TextDecoder("utf-8");
 			return JSON.parse(r.decode(n));
 		});
 	}
 	getMetadata() {
-		return lK(this, null, function* () {
+		return iK(this, null, function* () {
 			try {
 				return yield this.getMetadataAttempt();
 			} catch (e) {
-				if (e instanceof Eq) return this.cache.invalidate(this.source), yield this.getMetadataAttempt();
+				if (e instanceof xq) return this.cache.invalidate(this.source), yield this.getMetadataAttempt();
 				throw e;
 			}
 		});
 	}
 	getTileJson(e) {
-		return lK(this, null, function* () {
+		return iK(this, null, function* () {
 			let t = yield this.getHeader(), n = yield this.getMetadata();
 			return {
 				tilejson: "3.0.0",
 				scheme: "xyz",
-				tiles: [`${e}/{z}/{x}/{y}${vq(t.tileType)}`],
+				tiles: [`${e}/{z}/{x}/{y}${pq(t.tileType)}`],
 				vector_layers: n.vector_layers,
 				attribution: n.attribution,
 				description: n.description,
@@ -45494,75 +45423,75 @@ var kq = class {
 			};
 		});
 	}
-}, jq = "pmtiles", Mq = !1, Nq;
-function Pq() {
-	Mq || (Mq = !0, Nq = new uq(), An(jq, Nq.tile));
+}, Eq = "pmtiles", Dq = !1, Oq;
+function kq() {
+	Dq || (Dq = !0, Oq = new aq(), An(Eq, Oq.tile));
 }
 //#endregion
 //#region src/renderer/mapLibreZxyProtocol.ts
-var Fq = "mapmlzxytile", Iq = /* @__PURE__ */ new Map(), Lq = !1;
-function Rq() {
-	Lq || (Lq = !0, An(Fq, async (e, t) => {
+var Aq = "mapmlzxytile", jq = /* @__PURE__ */ new Map(), Mq = !1;
+function Nq() {
+	Mq || (Mq = !0, An(Aq, async (e, t) => {
 		let n = /^mapmlzxytile:\/\/([^/]+)\/(\d+)\/(\d+)\/(\d+)$/.exec(e.url);
-		if (n === null) throw Error(`Malformed ${Fq}:// URL: ${e.url}`);
-		let r = Iq.get(decodeURIComponent(n[1])), [i, a, o] = [
+		if (n === null) throw Error(`Malformed ${Aq}:// URL: ${e.url}`);
+		let r = jq.get(decodeURIComponent(n[1])), [i, a, o] = [
 			Number(n[2]),
 			Number(n[3]),
 			Number(n[4])
 		], s = {};
-		if (e.credentials !== void 0 && (s.credentials = e.credentials), r?.regrid) return { data: await _G(r.regrid, i, a, o, (e, t, n) => hG(Bq(r, e, t, n), s), t.signal) ?? await RG() };
-		let c = r && zq(r, i, a, o);
-		if (!c) return { data: CG.slice().buffer };
+		if (e.credentials !== void 0 && (s.credentials = e.credentials), r?.regrid) return { data: await fG(r.regrid, i, a, o, (e, t, n) => uG(Fq(r, e, t, n), s), t.signal) ?? await NG() };
+		let c = r && Pq(r, i, a, o);
+		if (!c) return { data: vG.slice().buffer };
 		let l = await fetch(c, {
 			...s,
 			signal: t.signal
 		});
-		if (!l.ok) throw Error(`${Fq} fetch ${l.status} ${l.statusText}: ${c}`);
+		if (!l.ok) throw Error(`${Aq} fetch ${l.status} ${l.statusText}: ${c}`);
 		return { data: await l.arrayBuffer() };
 	}));
 }
-function zq(e, t, n, r) {
+function Pq(e, t, n, r) {
 	let i = t - e.zoomOffset;
-	return i < 0 ? null : Bq(e, i, n, r);
+	return i < 0 ? null : Fq(e, i, n, r);
 }
-function Bq(e, t, n, r) {
+function Fq(e, t, n, r) {
 	let i = e.scheme === "tms" ? RV(e.projection, t) - 1 - r : r;
 	return e.template.split("{z}").join(String(t)).split("{x}").join(String(n)).split("{y}").join(String(i));
 }
 //#endregion
 //#region src/core/tileZoom.ts
-function Vq(e, { minNativeZoom: t, maxNativeZoom: n, step: r }) {
+function Iq(e, { minNativeZoom: t, maxNativeZoom: n, step: r }) {
 	let i = Math.min(Math.max(e, t), n);
 	if (e !== i) return i;
 	let a = Math.max(1, Math.min(r, n));
 	return e % a === 0 ? e : Math.floor(e / a) * a;
 }
-function Hq(e, t, n) {
-	for (let r = Math.ceil(t); r <= n; r++) if (Vq(r, e) !== r) return !1;
+function Lq(e, t, n) {
+	for (let r = Math.ceil(t); r <= n; r++) if (Iq(r, e) !== r) return !1;
 	return !0;
 }
-function Uq(e) {
+function Rq(e) {
 	return e !== void 0 && e > 0 ? e : 1;
 }
 //#endregion
 //#region src/renderer/MapLibreLayers.ts
-function Wq(e, t, n) {
+function zq(e, t, n) {
 	let r = e.getLayersOrder(), i = r.indexOf(n);
 	if (!(i < 0)) for (let e = i + 1; e < r.length; e++) {
 		let n = r[e];
 		if (n !== t) return n;
 	}
 }
-function Gq(e) {
-	return e ? { tileLevel: (t) => Vq(t, e) } : {};
+function Bq(e) {
+	return e ? { tileLevel: (t) => Iq(t, e) } : {};
 }
-function Kq(e, t, n) {
+function Vq(e, t, n) {
 	let r = () => {
-		if (vG(t)) for (let [t, r] of n()) e.getSource(t)?.setTiles?.(r);
+		if (pG(t)) for (let [t, r] of n()) e.getSource(t)?.setTiles?.(r);
 	};
 	return e.on("moveend", r), () => e.off("moveend", r);
 }
-var qq = class {
+var Hq = class {
 	id;
 	kind = "raster-tile";
 	topStackingId;
@@ -45570,17 +45499,17 @@ var qq = class {
 	#t;
 	constructor(e, t) {
 		this.#e = e, this.id = t.id, this.topStackingId = t.id;
-		let { tiles: n, tileSize: r = 256, scheme: i = "xyz", attribution: a, minzoom: o, maxzoom: s, bounds: c, visible: l = !0, projection: u = "OSMTILE", tileZoom: d } = t, f = dU(u) ?? 0, p = gG(e, u, {
+		let { tiles: n, tileSize: r = 256, scheme: i = "xyz", attribution: a, minzoom: o, maxzoom: s, bounds: c, visible: l = !0, projection: u = "OSMTILE", tileZoom: d } = t, f = oU(u) ?? 0, p = dG(e, u, {
 			tileSize: r,
-			...Gq(d)
-		}), m = (p !== null || f !== 0) && n.length > 0, h = [`${Fq}://${encodeURIComponent(this.id)}/{z}/{x}/{y}`];
-		m && (Rq(), Iq.set(this.id, {
+			...Bq(d)
+		}), m = (p !== null || f !== 0) && n.length > 0, h = [`${Aq}://${encodeURIComponent(this.id)}/{z}/{x}/{y}`];
+		m && (Nq(), jq.set(this.id, {
 			template: n[0],
 			zoomOffset: f,
 			projection: u,
 			scheme: i,
 			...p ? { regrid: p } : {}
-		}), p && (this.#t = Kq(e, p, () => [[this.id, h]])));
+		}), p && (this.#t = Vq(e, p, () => [[this.id, h]])));
 		let g = {
 			type: "raster",
 			tiles: m ? h : n,
@@ -45606,13 +45535,13 @@ var qq = class {
 	}
 	moveAbove(e) {
 		if (!this.#e.getLayer(this.id)) return;
-		let t = e === void 0 ? void 0 : Wq(this.#e, this.id, e.topStackingId);
+		let t = e === void 0 ? void 0 : zq(this.#e, this.id, e.topStackingId);
 		this.#e.moveLayer(this.id, t);
 	}
 	remove() {
-		this.#e.getLayer(this.id) && this.#e.removeLayer(this.id), this.#e.getSource(this.id) && this.#e.removeSource(this.id), Iq.delete(this.id), this.#t?.(), this.#t = void 0;
+		this.#e.getLayer(this.id) && this.#e.removeLayer(this.id), this.#e.getSource(this.id) && this.#e.removeSource(this.id), jq.delete(this.id), this.#t?.(), this.#t = void 0;
 	}
-}, Jq = class {
+}, Uq = class {
 	id;
 	kind = "wms-tile";
 	topStackingId;
@@ -45620,11 +45549,11 @@ var qq = class {
 	#t;
 	constructor(e, t) {
 		this.#e = e, this.id = t.id, this.topStackingId = t.id;
-		let { templateUrl: n, cornerMap: r, unitsForCorners: i, tileSize: a = 256, scheme: o = "xyz", attribution: s, minzoom: c, maxzoom: l, bounds: u, visible: d = !0, projection: f = "OSMTILE", tileZoom: p } = t, m = dU(f) ?? 0, h = gG(e, f, {
+		let { templateUrl: n, cornerMap: r, unitsForCorners: i, tileSize: a = 256, scheme: o = "xyz", attribution: s, minzoom: c, maxzoom: l, bounds: u, visible: d = !0, projection: f = "OSMTILE", tileZoom: p } = t, m = oU(f) ?? 0, h = dG(e, f, {
 			tileSize: a,
-			...Gq(p)
+			...Bq(p)
 		}), g = m === 0 && h === null ? o : "xyz";
-		qG(), GG.set(this.id, {
+		HG(), BG.set(this.id, {
 			templateUrl: n,
 			cornerMap: r,
 			unitsForCorners: i,
@@ -45634,8 +45563,8 @@ var qq = class {
 			zoomOffset: m,
 			...h ? { regrid: h } : {}
 		});
-		let _ = [`${WG}://${encodeURIComponent(this.id)}/{z}/{x}/{y}`];
-		h && (this.#t = Kq(e, h, () => [[this.id, _]]));
+		let _ = [`${zG}://${encodeURIComponent(this.id)}/{z}/{x}/{y}`];
+		h && (this.#t = Vq(e, h, () => [[this.id, _]]));
 		let v = {
 			type: "raster",
 			tiles: _,
@@ -45661,13 +45590,13 @@ var qq = class {
 	}
 	moveAbove(e) {
 		if (!this.#e.getLayer(this.id)) return;
-		let t = e === void 0 ? void 0 : Wq(this.#e, this.id, e.topStackingId);
+		let t = e === void 0 ? void 0 : zq(this.#e, this.id, e.topStackingId);
 		this.#e.moveLayer(this.id, t);
 	}
 	remove() {
-		this.#e.getLayer(this.id) && this.#e.removeLayer(this.id), this.#e.getSource(this.id) && this.#e.removeSource(this.id), GG.delete(this.id), this.#t?.(), this.#t = void 0;
+		this.#e.getLayer(this.id) && this.#e.removeLayer(this.id), this.#e.getSource(this.id) && this.#e.removeSource(this.id), BG.delete(this.id), this.#t?.(), this.#t = void 0;
 	}
-}, Yq = class {
+}, Wq = class {
 	id;
 	kind = "map-tile-run";
 	topStackingId;
@@ -45677,15 +45606,15 @@ var qq = class {
 	constructor(e, t) {
 		this.#e = e, this.id = t.id, this.topStackingId = t.id;
 		let { tiles: n, tileSize: r = 256, attribution: i, minzoom: a, maxzoom: o, bounds: s, visible: c = !0, projection: l = "OSMTILE" } = t;
-		this.#t = dU(l) ?? 0;
-		let u = gG(e, l, {
+		this.#t = oU(l) ?? 0;
+		let u = dG(e, l, {
 			tileSize: r,
 			roundZoom: !1
 		});
-		VG(), u && (xG.set(this.id, u), this.#n = Kq(e, u, () => [[this.id, [`${yG}://${encodeURIComponent(this.id)}/{z}/{x}/{y}`]]])), bG.set(this.id, this.#r(n)), zG(n.values());
+		IG(), u && (gG.set(this.id, u), this.#n = Vq(e, u, () => [[this.id, [`${mG}://${encodeURIComponent(this.id)}/{z}/{x}/{y}`]]])), hG.set(this.id, this.#r(n)), PG(n.values());
 		let d = {
 			type: "raster",
-			tiles: [`${yG}://${encodeURIComponent(this.id)}/{z}/{x}/{y}`],
+			tiles: [`${mG}://${encodeURIComponent(this.id)}/{z}/{x}/{y}`],
 			tileSize: r,
 			scheme: "xyz",
 			...i === void 0 ? {} : { attribution: i },
@@ -45707,12 +45636,12 @@ var qq = class {
 		let t = /* @__PURE__ */ new Map();
 		for (let [n, r] of e) {
 			let [e, i, a] = n.split("/").map(Number);
-			t.set(SG(e + this.#t, i, a), r);
+			t.set(_G(e + this.#t, i, a), r);
 		}
 		return t;
 	}
 	setTiles(e) {
-		bG.set(this.id, this.#r(e)), zG(e.values()), this.#e.getSource(this.id)?.setTiles?.([`${yG}://${encodeURIComponent(this.id)}/{z}/{x}/{y}`]);
+		hG.set(this.id, this.#r(e)), PG(e.values()), this.#e.getSource(this.id)?.setTiles?.([`${mG}://${encodeURIComponent(this.id)}/{z}/{x}/{y}`]);
 	}
 	setVisible(e) {
 		this.#e.getLayer(this.id) && this.#e.setLayoutProperty(this.id, "visibility", e ? "visible" : "none");
@@ -45722,13 +45651,13 @@ var qq = class {
 	}
 	moveAbove(e) {
 		if (!this.#e.getLayer(this.id)) return;
-		let t = e === void 0 ? void 0 : Wq(this.#e, this.id, e.topStackingId);
+		let t = e === void 0 ? void 0 : zq(this.#e, this.id, e.topStackingId);
 		this.#e.moveLayer(this.id, t);
 	}
 	remove() {
-		this.#e.getLayer(this.id) && this.#e.removeLayer(this.id), this.#e.getSource(this.id) && this.#e.removeSource(this.id), bG.delete(this.id), xG.delete(this.id), this.#n?.(), this.#n = void 0;
+		this.#e.getLayer(this.id) && this.#e.removeLayer(this.id), this.#e.getSource(this.id) && this.#e.removeSource(this.id), hG.delete(this.id), gG.delete(this.id), this.#n?.(), this.#n = void 0;
 	}
-}, Xq = class {
+}, Gq = class {
 	id;
 	kind = "mapml-tile";
 	topStackingId;
@@ -45749,27 +45678,27 @@ var qq = class {
 		this.#e = e, this.id = t.id, this.topStackingId = t.id;
 		let { template: n, runCount: r = 1, tileSize: i = 256, attribution: a, minzoom: o, maxzoom: s, bounds: c, visible: l = !0, onTileParsed: u, cornerMap: d, unitsForCorners: f, scheme: p, projection: m = "OSMTILE", tileZoom: h } = t;
 		this.#t = i, this.#n = a, this.#r = o, this.#i = s, this.#a = c, this.#o = l;
-		let g = gG(e, m, {
+		let g = dG(e, m, {
 			tileSize: i,
 			roundZoom: !1,
-			...Gq(h)
+			...Bq(h)
 		});
-		oK(), ZG.set(this.id, {
+		tK(), KG.set(this.id, {
 			template: n,
 			...d ? { cornerMap: d } : {},
 			...f ? { unitsForCorners: f } : {},
 			...p ? { scheme: p } : {},
 			...u ? { onTileParsed: u } : {},
 			projection: m,
-			zoomOffset: dU(m) ?? 0,
+			zoomOffset: oU(m) ?? 0,
 			...g ? { regrid: g } : {}
-		}), g && (this.#f = Kq(e, g, () => Array.from({ length: this.#c }, (e, t) => [this.#p(t), [this.#m(t)]]))), this.setRunCount(Math.max(1, r));
+		}), g && (this.#f = Vq(e, g, () => Array.from({ length: this.#c }, (e, t) => [this.#p(t), [this.#m(t)]]))), this.setRunCount(Math.max(1, r));
 	}
 	#p(e) {
 		return `${this.id}::run${e}`;
 	}
 	#m(e) {
-		return `${XG}://${encodeURIComponent(this.id)}/${e}/{z}/{x}/{y}`;
+		return `${GG}://${encodeURIComponent(this.id)}/${e}/{z}/{x}/{y}`;
 	}
 	#h(e, t) {
 		let n = this.#p(e), r = {
@@ -45795,7 +45724,7 @@ var qq = class {
 	setRunCount(e) {
 		if (!(e <= this.#c)) {
 			for (let t = this.#c; t < e; t++) {
-				let e = t === 0 ? void 0 : Wq(this.#e, this.#p(t), this.#p(t - 1));
+				let e = t === 0 ? void 0 : zq(this.#e, this.#p(t), this.#p(t - 1));
 				this.#h(t, e);
 			}
 			this.#c = e, this.topStackingId = this.#p(e - 1), this.#l.length > 0 && this.#g(this.#u, this.#d);
@@ -45816,7 +45745,7 @@ var qq = class {
 		for (let t of this.#l) t?.setVisible(e);
 	}
 	setOpacity(e) {
-		this.#s = iJ(e);
+		this.#s = $q(e);
 		for (let e = 0; e < this.#c; e++) {
 			let t = this.#p(e);
 			this.#e.getLayer(t) && this.#e.setPaintProperty(t, "raster-opacity", this.#s);
@@ -45833,7 +45762,7 @@ var qq = class {
 				id: t,
 				kind: "mapml-tile",
 				topStackingId: t,
-				moveAbove: (e) => n.moveLayer(t, e === void 0 ? void 0 : Wq(n, t, e.topStackingId)),
+				moveAbove: (e) => n.moveLayer(t, e === void 0 ? void 0 : zq(n, t, e.topStackingId)),
 				setVisible: () => {},
 				setOpacity: () => {},
 				remove: () => {}
@@ -45849,9 +45778,9 @@ var qq = class {
 			let t = this.#p(e);
 			this.#e.getLayer(t) && this.#e.removeLayer(t), this.#e.getSource(t) && this.#e.removeSource(t);
 		}
-		this.#c = 0, ZG.delete(this.id), tK(this.id), this.#f?.(), this.#f = void 0;
+		this.#c = 0, KG.delete(this.id), XG(this.id), this.#f?.(), this.#f = void 0;
 	}
-}, Zq = class {
+}, Kq = class {
 	id;
 	kind = "image";
 	topStackingId;
@@ -45881,7 +45810,7 @@ var qq = class {
 	}
 	moveAbove(e) {
 		if (!this.#e.getLayer(this.id)) return;
-		let t = e === void 0 ? void 0 : Wq(this.#e, this.id, e.topStackingId);
+		let t = e === void 0 ? void 0 : zq(this.#e, this.id, e.topStackingId);
 		this.#e.moveLayer(this.id, t);
 	}
 	update(e) {
@@ -45894,14 +45823,14 @@ var qq = class {
 	remove() {
 		this.#e.getLayer(this.id) && this.#e.removeLayer(this.id), this.#e.getSource(this.id) && this.#e.removeSource(this.id);
 	}
-}, Qq = {
+}, qq = {
 	fill: ["fill-opacity"],
 	line: ["line-opacity"],
 	circle: ["circle-opacity", "circle-stroke-opacity"],
 	symbol: ["text-opacity", "icon-opacity"],
 	"fill-extrusion": ["fill-extrusion-opacity"],
 	raster: ["raster-opacity"]
-}, $q = class {
+}, Jq = class {
 	id;
 	kind = "vector-tile";
 	topStackingId;
@@ -45912,7 +45841,7 @@ var qq = class {
 	constructor(e, t) {
 		this.#e = e, this.id = t.id;
 		let { styleLayers: n, glyphs: r, sprite: i, attribution: a, minzoom: o, maxzoom: s, bounds: c, visible: l = !0 } = t, u;
-		t.source === "pmtiles" ? (Pq(), u = {
+		t.source === "pmtiles" ? (kq(), u = {
 			type: "vector",
 			url: t.tileUrl.startsWith("pmtiles://") ? t.tileUrl : `pmtiles://${t.tileUrl}`,
 			...a === void 0 ? {} : { attribution: a },
@@ -45939,7 +45868,7 @@ var qq = class {
 				...t.layout ?? {},
 				visibility: l ? "visible" : "none"
 			};
-			let o = t.paint ?? {}, s = Qq[i] ?? [];
+			let o = t.paint ?? {}, s = qq[i] ?? [];
 			for (let e of s) {
 				let t = o[e], n = typeof t == "number" && Number.isFinite(t) ? t : 1;
 				this.#n.set(`${r}::${e}`, n);
@@ -45953,10 +45882,10 @@ var qq = class {
 		for (let e of this.#t) this.#e.getLayer(e) && this.#e.setLayoutProperty(e, "visibility", t);
 	}
 	setOpacity(e) {
-		let t = iJ(e);
+		let t = $q(e);
 		for (let e of this.#t) {
 			if (!this.#e.getLayer(e)) continue;
-			let n = Qq[this.#r.get(e) ?? ""] ?? [];
+			let n = qq[this.#r.get(e) ?? ""] ?? [];
 			for (let r of n) {
 				let n = this.#n.get(`${e}::${r}`) ?? 1;
 				this.#e.setPaintProperty(e, r, n * t);
@@ -45968,7 +45897,7 @@ var qq = class {
 		let t = e?.topStackingId, n;
 		for (let e of this.#t) {
 			if (!this.#e.getLayer(e)) continue;
-			let r = n === void 0 ? t === void 0 ? void 0 : Wq(this.#e, e, t) : Wq(this.#e, e, n);
+			let r = n === void 0 ? t === void 0 ? void 0 : zq(this.#e, e, t) : zq(this.#e, e, n);
 			this.#e.moveLayer(e, r), n = e;
 		}
 	}
@@ -45977,50 +45906,50 @@ var qq = class {
 		this.#e.getSource(this.id) && this.#e.removeSource(this.id);
 	}
 };
-function eJ(e) {
+function Yq(e) {
 	return {
 		fill: `${e}:fill`,
 		line: `${e}:line`,
 		circle: `${e}:circle`
 	};
 }
-var tJ = "mapmlZoom";
-function nJ(e) {
+var Xq = "mapmlZoom";
+function Zq(e) {
 	return [
 		"all",
 		e,
 		[
 			">=",
-			["global-state", tJ],
+			["global-state", Xq],
 			["get", "min"]
 		],
 		[
 			"<=",
-			["global-state", tJ],
+			["global-state", Xq],
 			["get", "max"]
 		]
 	];
 }
-var rJ = {
+var Qq = {
 	fill: {},
 	line: {},
 	circle: {}
 };
-function iJ(e) {
+function $q(e) {
 	return Number.isFinite(e) ? e < 0 ? 0 : e > 1 ? 1 : e : 1;
 }
-var aJ = class {
+var eJ = class {
 	id;
 	kind = "feature-collection";
 	topStackingId;
 	#e;
 	#t;
 	#n;
-	#r = rJ;
+	#r = Qq;
 	#i = 1;
 	#a = [];
 	constructor(e, t, n) {
-		this.#e = e, this.#t = t, this.id = n.id, this.#n = eJ(this.id), this.topStackingId = this.#n.circle;
+		this.#e = e, this.#t = t, this.id = n.id, this.#n = Yq(this.id), this.topStackingId = this.#n.circle;
 		let { data: r, visible: i = !0, attribution: a } = n, o = {
 			type: "geojson",
 			data: r,
@@ -46032,7 +45961,7 @@ var aJ = class {
 			id: this.#n.fill,
 			source: this.id,
 			type: "fill",
-			filter: nJ([
+			filter: Zq([
 				"in",
 				["geometry-type"],
 				["literal", ["Polygon", "MultiPolygon"]]
@@ -46046,7 +45975,7 @@ var aJ = class {
 			id: this.#n.line,
 			source: this.id,
 			type: "line",
-			filter: nJ([
+			filter: Zq([
 				"any",
 				[
 					"in",
@@ -46068,8 +45997,8 @@ var aJ = class {
 				]
 			]),
 			paint: {
-				"line-color": $W("line-color", YW["line-color"]),
-				"line-width": $W("line-width", YW["line-width"]),
+				"line-color": JW("line-color", WW["line-color"]),
+				"line-width": JW("line-width", WW["line-width"]),
 				"line-opacity": 1
 			},
 			layout: {
@@ -46081,7 +46010,7 @@ var aJ = class {
 			id: this.#n.circle,
 			source: this.id,
 			type: "circle",
-			filter: nJ([
+			filter: Zq([
 				"in",
 				["geometry-type"],
 				["literal", ["Point", "MultiPoint"]]
@@ -46089,8 +46018,8 @@ var aJ = class {
 			paint: {
 				"circle-color": "#3388ff",
 				"circle-radius": 5,
-				"circle-stroke-color": YW["circle-stroke-color"],
-				"circle-stroke-width": YW["circle-stroke-width"]
+				"circle-stroke-color": WW["circle-stroke-color"],
+				"circle-stroke-width": WW["circle-stroke-width"]
 			},
 			layout: s
 		});
@@ -46107,7 +46036,7 @@ var aJ = class {
 	setStyle(e) {
 		this.#r = e;
 		let { fill: t, line: n, circle: r } = this.#n, i = this.#e;
-		i.getLayer(t) && i.setPaintProperty(t, "fill-color", e.fill["fill-color"] ?? YW["fill-color"]), i.getLayer(n) && (i.setPaintProperty(n, "line-color", $W("line-color", e.line["line-color"] ?? YW["line-color"])), i.setPaintProperty(n, "line-width", $W("line-width", e.line["line-width"] ?? YW["line-width"])), e.line["line-dasharray"] !== void 0 && i.setPaintProperty(n, "line-dasharray", e.line["line-dasharray"])), i.getLayer(r) && (i.setPaintProperty(r, "circle-color", e.circle["circle-color"] ?? YW["circle-color"]), i.setPaintProperty(r, "circle-radius", e.circle["circle-radius"] ?? YW["circle-radius"]), i.setPaintProperty(r, "circle-stroke-color", e.circle["circle-stroke-color"] ?? YW["circle-stroke-color"]), i.setPaintProperty(r, "circle-stroke-width", e.circle["circle-stroke-width"] ?? YW["circle-stroke-width"])), this.#o();
+		i.getLayer(t) && i.setPaintProperty(t, "fill-color", e.fill["fill-color"] ?? WW["fill-color"]), i.getLayer(n) && (i.setPaintProperty(n, "line-color", JW("line-color", e.line["line-color"] ?? WW["line-color"])), i.setPaintProperty(n, "line-width", JW("line-width", e.line["line-width"] ?? WW["line-width"])), e.line["line-dasharray"] !== void 0 && i.setPaintProperty(n, "line-dasharray", e.line["line-dasharray"])), i.getLayer(r) && (i.setPaintProperty(r, "circle-color", e.circle["circle-color"] ?? WW["circle-color"]), i.setPaintProperty(r, "circle-radius", e.circle["circle-radius"] ?? WW["circle-radius"]), i.setPaintProperty(r, "circle-stroke-color", e.circle["circle-stroke-color"] ?? WW["circle-stroke-color"]), i.setPaintProperty(r, "circle-stroke-width", e.circle["circle-stroke-width"] ?? WW["circle-stroke-width"])), this.#o();
 	}
 	setFocusItems(e) {
 		this.#t.publishFocusItems?.(this.id, e);
@@ -46123,7 +46052,7 @@ var aJ = class {
 		e || this.#t.onCompositeHidden?.(this.id);
 	}
 	setOpacity(e) {
-		this.#i = iJ(e), this.#o();
+		this.#i = $q(e), this.#o();
 	}
 	#o() {
 		let { fill: e, line: t, circle: n } = this.#n, r = this.#e, i = this.#r, a = this.#i, o = (e) => a === 1 ? e : typeof e == "number" ? e * a : [
@@ -46131,18 +46060,18 @@ var aJ = class {
 			a,
 			e
 		];
-		r.getLayer(e) && r.setPaintProperty(e, "fill-opacity", o(i.fill["fill-opacity"] ?? YW["fill-opacity"])), r.getLayer(t) && r.setPaintProperty(t, "line-opacity", o(i.line["line-opacity"] ?? YW["line-opacity"])), r.getLayer(n) && (r.setPaintProperty(n, "circle-opacity", a), r.setPaintProperty(n, "circle-stroke-opacity", o(i.circle["circle-stroke-opacity"] ?? YW["circle-stroke-opacity"])));
+		r.getLayer(e) && r.setPaintProperty(e, "fill-opacity", o(i.fill["fill-opacity"] ?? WW["fill-opacity"])), r.getLayer(t) && r.setPaintProperty(t, "line-opacity", o(i.line["line-opacity"] ?? WW["line-opacity"])), r.getLayer(n) && (r.setPaintProperty(n, "circle-opacity", a), r.setPaintProperty(n, "circle-stroke-opacity", o(i.circle["circle-stroke-opacity"] ?? WW["circle-stroke-opacity"])));
 	}
 	moveAbove(e) {
 		let { fill: t, line: n, circle: r } = this.#n;
 		if (!this.#e.getLayer(t)) return;
-		let i = e === void 0 ? void 0 : Wq(this.#e, t, e.topStackingId);
+		let i = e === void 0 ? void 0 : zq(this.#e, t, e.topStackingId);
 		if (this.#e.moveLayer(t, i), this.#e.getLayer(n)) {
-			let e = Wq(this.#e, n, t);
+			let e = zq(this.#e, n, t);
 			this.#e.moveLayer(n, e);
 		}
 		if (this.#e.getLayer(r)) {
-			let e = Wq(this.#e, r, n);
+			let e = zq(this.#e, r, n);
 			this.#e.moveLayer(r, e);
 		}
 	}
@@ -46166,12 +46095,12 @@ var aJ = class {
 };
 //#endregion
 //#region src/renderer/mapLibreMap.ts
-function oJ(e) {
+function tJ(e) {
 	return e.getPitch() === 0 && e.getBearing() === 0 && e.getProjection()?.type !== "globe";
 }
 //#endregion
 //#region src/renderer/MapLibreCustomTiles.ts
-var sJ = 2, cJ = 400, lJ = class {
+var nJ = 2, rJ = 400, iJ = class {
 	id;
 	kind = "custom-tile";
 	topStackingId;
@@ -46212,23 +46141,23 @@ var sJ = 2, cJ = 400, lJ = class {
 	}
 	#c() {
 		let e = this.#e, { projection: t, minNativeZoom: n, maxNativeZoom: r, step: i = 1 } = this.#n;
-		if (!this.#r || !oJ(e) || !this.#n.inView()) {
+		if (!this.#r || !tJ(e) || !this.#n.inView()) {
 			this.#s();
 			return;
 		}
 		let a = this.#t.getViewPcrsBounds({ round: !1 });
 		if (a === null) return;
-		let o = Vq(Math.round(this.#t.getZoom()), {
+		let o = Iq(Math.round(this.#t.getZoom()), {
 			minNativeZoom: n,
 			maxNativeZoom: r,
 			step: i
-		}), s = jV(t), c = OV(t, a.min[0], a.max[1], o), l = OV(t, a.max[0], a.min[1], o), u = Math.floor(c.horizontal / s), d = Math.ceil(l.horizontal / s) - 1, f = Math.floor(c.vertical / s), p = Math.ceil(l.vertical / s) - 1, m = OV(t, ...LV(t).max, o), h = Math.ceil(m.horizontal / s), g = RV(t, o), _ = WH(t), v = /* @__PURE__ */ new Set();
-		for (let e = u; e <= d && v.size < cJ; e++) if (!(!_ && (e < 0 || e >= h))) for (let t = Math.max(0, f); t <= Math.min(g - 1, p); t++) {
+		}), s = jV(t), c = OV(t, a.min[0], a.max[1], o), l = OV(t, a.max[0], a.min[1], o), u = Math.floor(c.horizontal / s), d = Math.ceil(l.horizontal / s) - 1, f = Math.floor(c.vertical / s), p = Math.ceil(l.vertical / s) - 1, m = OV(t, ...LV(t).max, o), h = Math.ceil(m.horizontal / s), g = RV(t, o), _ = zH(t), v = /* @__PURE__ */ new Set();
+		for (let e = u; e <= d && v.size < rJ; e++) if (!(!_ && (e < 0 || e >= h))) for (let t = Math.max(0, f); t <= Math.min(g - 1, p); t++) {
 			let n = `${o}/${e}/${t}`;
 			v.add(n), this.#a.has(n) || this.#l(n, o, e, t, _ ? h : 0);
 		}
 		for (let [e, t] of this.#a) {
-			if (!(t.zoom === o && t.col >= u - sJ && t.col <= d + sJ && t.row >= f - sJ && t.row <= p + sJ)) {
+			if (!(t.zoom === o && t.col >= u - nJ && t.col <= d + nJ && t.row >= f - nJ && t.row <= p + nJ)) {
 				t.element.remove(), this.#a.delete(e);
 				continue;
 			}
@@ -46256,11 +46185,11 @@ var sJ = 2, cJ = 400, lJ = class {
 		let { projection: r } = this.#n, [i, a] = AV(r, e, t, n), [o, s] = DV(r, i, a);
 		return this.#e.project([o, s]);
 	}
-}, uJ = (e) => Math.abs(e - Math.round(e)) < 1e-6, dJ = {
+}, aJ = (e) => Math.abs(e - Math.round(e)) < 1e-6, oJ = {
 	version: 8,
 	sources: {},
 	layers: []
-}, fJ = 85.0511287798, pJ = class e {
+}, sJ = 85.0511287798, cJ = class e {
 	#e;
 	#t = "OSMTILE";
 	#n;
@@ -46271,7 +46200,7 @@ var sJ = 2, cJ = 400, lJ = class {
 	#s;
 	#c;
 	#l = /* @__PURE__ */ new Map();
-	root = new KU("mapml-root");
+	root = new VU("mapml-root");
 	#u = /* @__PURE__ */ new Map();
 	#d;
 	#f = null;
@@ -46295,9 +46224,9 @@ var sJ = 2, cJ = 400, lJ = class {
 		let h = {
 			container: e,
 			style: {
-				...dJ,
+				...oJ,
 				projection: { type: m.projection },
-				state: { [tJ]: { default: pU(i) } }
+				state: { [Xq]: { default: cU(i) } }
 			},
 			center: r,
 			zoom: this.toNativeZoom(i, r[1]),
@@ -46309,11 +46238,11 @@ var sJ = 2, cJ = 400, lJ = class {
 		};
 		a !== void 0 && (h.bearing = a), o !== void 0 && (h.pitch = o), u && (h.locale = u);
 		let g = new gN(h);
-		g.keyboard.disable(), this.#e = g, this.#r = MU(g, this.#D), this.#O(g), this.#P(m);
+		g.keyboard.disable(), this.#e = g, this.#r = DU(g, this.#D), this.#O(g), this.#P(m);
 		let _ = new Promise((e) => {
 			g.loaded() ? e() : g.once("load", () => e());
 		});
-		this.#n = Promise.all([_, HU(t)]).then(() => {}), this.#c = new CU(g, this.#S, (e, t, n) => {
+		this.#n = Promise.all([_, LU(t)]).then(() => {}), this.#c = new vU(g, this.#S, (e, t, n) => {
 			this.#U(n, [e.properties], 0, {
 				sourceProxy: t,
 				sourceItem: e
@@ -46362,24 +46291,24 @@ var sJ = 2, cJ = 400, lJ = class {
 		return this.#e ? this.toMapmlZoom(this.#e.getZoom()) : 0;
 	}
 	toNativeZoom(e, t) {
-		let n = fU(this.#t, e);
-		return this.#i ? SU(n, t ?? this.#T()) : n;
+		let n = sU(this.#t, e);
+		return this.#i ? _U(n, t ?? this.#T()) : n;
 	}
 	toMapmlZoom(e, t) {
-		let n = this.#i ? xU(e, t ?? this.#T()) : e;
-		return gU(this.#t, n);
+		let n = this.#i ? gU(e, t ?? this.#T()) : e;
+		return dU(this.#t, n);
 	}
 	#T() {
 		return this.#e?.getCenter().lat ?? 0;
 	}
 	#E(e) {
-		return fU(this.#t, e);
+		return sU(this.#t, e);
 	}
 	getZoomRange() {
 		let e = this.#e;
 		return e ? {
-			minZoom: gU(this.#t, e.getMinZoom()),
-			maxZoom: gU(this.#t, e.getMaxZoom())
+			minZoom: dU(this.#t, e.getMinZoom()),
+			maxZoom: dU(this.#t, e.getMaxZoom())
 		} : {
 			minZoom: 0,
 			maxZoom: VV(this.#t)
@@ -46403,15 +46332,15 @@ var sJ = 2, cJ = 400, lJ = class {
 		},
 		minNative: () => {
 			let e = this.#e;
-			return e ? this.#i ? SU(e.getMinZoom(), this.#T()) : e.getMinZoom(!0) : -Infinity;
+			return e ? this.#i ? _U(e.getMinZoom(), this.#T()) : e.getMinZoom(!0) : -Infinity;
 		},
-		uniform: () => !this.#i && hU(this.#t) === 1
+		uniform: () => !this.#i && uU(this.#t) === 1
 	};
 	#O(e) {
 		let t = !1, n = () => {
 			if (!t) return;
-			let n = pU(this.toMapmlZoom(e.getZoom()));
-			e.getGlobalState().mapmlZoom !== n && e.setGlobalStateProperty(tJ, n);
+			let n = cU(this.toMapmlZoom(e.getZoom()));
+			e.getGlobalState().mapmlZoom !== n && e.setGlobalStateProperty(Xq, n);
 		};
 		e.once("style.load", () => {
 			t = !0, n();
@@ -46423,7 +46352,7 @@ var sJ = 2, cJ = 400, lJ = class {
 	getViewPcrsBounds({ round: e = !0, zoom: t } = {}) {
 		let n = this.#e;
 		if (!n) return null;
-		let r = this.#t, i = gU(r, n.getZoom()), a = t ?? (uJ(i) ? Math.round(i) : i), o = n.getCenter(), [s, c] = EV(r, o.lng, o.lat), l = OV(r, s, c, a), { clientWidth: u, clientHeight: d } = n.getContainer(), f = e ? Math.round : (e) => e, p = f(l.horizontal - u / 2), m = f(l.vertical - d / 2), [h, g] = kV(r, p, m, a), [_, v] = kV(r, p + u, m + d, a);
+		let r = this.#t, i = dU(r, n.getZoom()), a = t ?? (aJ(i) ? Math.round(i) : i), o = n.getCenter(), [s, c] = EV(r, o.lng, o.lat), l = OV(r, s, c, a), { clientWidth: u, clientHeight: d } = n.getContainer(), f = e ? Math.round : (e) => e, p = f(l.horizontal - u / 2), m = f(l.vertical - d / 2), [h, g] = kV(r, p, m, a), [_, v] = kV(r, p + u, m + d, a);
 		return {
 			min: [h, v],
 			max: [_, g]
@@ -46448,23 +46377,23 @@ var sJ = 2, cJ = 400, lJ = class {
 		if (!t) return 0;
 		let n = e.max[0] - e.min[0], r = e.max[1] - e.min[1], { clientWidth: i, clientHeight: a } = t.getContainer(), o = Math.max(n / i, r / a);
 		if (!(o > 0 && Number.isFinite(o))) return this.getZoom();
-		let s = Math.log2(mU(this.#t, 0) / o);
+		let s = Math.log2(lU(this.#t, 0) / o);
 		return Math.floor(this.toMapmlZoom(s, this.#k(e)[1]) + 1e-6);
 	}
 	getMaxZoom(e, t, n) {
 		let r = this.#e;
 		if (!r) return this.getZoom();
 		let i = this.#t, { clientWidth: a, clientHeight: o } = r.getContainer(), s = (e.min[0] + e.max[0]) / 2, c = (e.min[1] + e.max[1]) / 2, l = this.#k(e)[1], u = (t) => {
-			let n = gU(i, this.toNativeZoom(t, l)), r = OV(i, s, c, n), [u, d] = kV(i, Math.round(r.horizontal - a / 2), Math.round(r.vertical - o / 2), n), [f, p] = kV(i, Math.round(r.horizontal + a / 2), Math.round(r.vertical + o / 2), n);
+			let n = dU(i, this.toNativeZoom(t, l)), r = OV(i, s, c, n), [u, d] = kV(i, Math.round(r.horizontal - a / 2), Math.round(r.vertical - o / 2), n), [f, p] = kV(i, Math.round(r.horizontal + a / 2), Math.round(r.vertical + o / 2), n);
 			return u <= e.min[0] && p <= e.min[1] && f >= e.max[0] && d >= e.max[1];
 		}, d = Math.round(this.getZoom()), f = u(d), p = f;
 		for (; !p && !f && d - 1 >= t || p && f && d + 1 <= n;) d += p ? 1 : -1, f = u(d);
 		return p && d - 1 >= 0 && !(d === n && f) && d--, d;
 	}
 	#A(e) {
-		let t = VU(this.#t);
-		return t === "mercator" ? qH(e) : {
-			...qH(e === "globe" ? "map" : e),
+		let t = IU(this.#t);
+		return t === "mercator" ? HH(e) : {
+			...HH(e === "globe" ? "map" : e),
 			projection: t
 		};
 	}
@@ -46484,7 +46413,7 @@ var sJ = 2, cJ = 400, lJ = class {
 		return this.#i = a.projection === "globe", this.#r?.update(), i.setMinZoom(-2), i.setMaxZoom(this.#E(VV(e))), i.setMinZoom(this.#E(0)), i.setTransformConstrain(this.#j(a)), i.setProjection({ type: a.projection }), i.jumpTo({
 			center: n,
 			zoom: this.toNativeZoom(r, n[1])
-		}), this.#P(a), i.setGlobalStateProperty(tJ, pU(this.getZoom())), HU(e);
+		}), this.#P(a), i.setGlobalStateProperty(Xq, cU(this.getZoom())), LU(e);
 	}
 	#j(e) {
 		return e.projection === "globe" ? this.#M : e.projection === "mercator" && !e.allowTilt ? this.#N : null;
@@ -46495,7 +46424,7 @@ var sJ = 2, cJ = 400, lJ = class {
 			center: i,
 			zoom: t
 		};
-		let a = SU(n.getMinZoom(), i.lat), o = SU(n.getMaxZoom(), i.lat);
+		let a = _U(n.getMinZoom(), i.lat), o = _U(n.getMaxZoom(), i.lat);
 		return {
 			center: i,
 			zoom: Math.min(Math.max(t, a), o)
@@ -46507,7 +46436,7 @@ var sJ = 2, cJ = 400, lJ = class {
 			center: new Z(e.lng, 0),
 			zoom: r
 		};
-		let o = Math.min(Math.max(e.lat, -85.0511287798), fJ);
+		let o = Math.min(Math.max(e.lat, -85.0511287798), sJ);
 		return {
 			center: new Z(e.lng, o),
 			zoom: r
@@ -46524,30 +46453,30 @@ var sJ = 2, cJ = 400, lJ = class {
 		return this.#n ?? Promise.reject(/* @__PURE__ */ Error("Renderer not initialised"));
 	}
 	createRasterTileLayer(e) {
-		return new qq(this.#ae(), e);
+		return new Hq(this.#ae(), e);
 	}
 	createWmsTileLayer(e) {
-		return new Jq(this.#ae(), e);
+		return new Uq(this.#ae(), e);
 	}
 	createMapTileRunLayer(e) {
-		return new Yq(this.#ae(), e);
+		return new Wq(this.#ae(), e);
 	}
 	createMapmlTileLayer(e) {
-		return new Xq(this.#ae(), e);
+		return new Gq(this.#ae(), e);
 	}
 	createCustomTileLayer(e) {
-		return new lJ(this.#ae(), this, e);
+		return new iJ(this.#ae(), this, e);
 	}
 	createImageLayer(e) {
-		return new Zq(this.#ae(), e);
+		return new Kq(this.#ae(), e);
 	}
 	createVectorTileLayer(e) {
-		return new $q(this.#ae(), e);
+		return new Jq(this.#ae(), e);
 	}
 	createFeatureCollectionLayer(e) {
 		let t = this.#ae();
 		if (!this.#d) throw Error("createFeatureCollectionLayer called before init()");
-		let n = new aJ(t, this.#d, e), r = this.#l.get(e.id);
+		let n = new eJ(t, this.#d, e), r = this.#l.get(e.id);
 		return r && n.setStyle(r), n;
 	}
 	getHandle(e) {
@@ -46747,7 +46676,7 @@ var sJ = 2, cJ = 400, lJ = class {
 			});
 		}
 		let r = t === null ? this.#re(e, ["propertiesHtml", "linkHref"]) : null, i = t?.featureEl ?? (r === null ? void 0 : this.#c?.getFeatureEl(String(r.source ?? ""), Number(r.id ?? -1)));
-		if (i !== void 0 && mJ(i, e.originalEvent), t !== null || n !== null || e.originalEvent.cancelBubble) return;
+		if (i !== void 0 && lJ(i, e.originalEvent), t !== null || n !== null || e.originalEvent.cancelBubble) return;
 		let a = this.#re(e, "propertiesHtml");
 		a !== null && (this.#U(e.lngLat, [a.properties ?? {}], 0, null, this.#c?.getFeatureEl(String(a.source ?? ""), Number(a.id ?? -1)) ?? null), this.#v = typeof a.source == "string" ? a.source : null, this.#te(e));
 	};
@@ -46768,7 +46697,7 @@ var sJ = 2, cJ = 400, lJ = class {
 			clientY: i,
 			button: 0
 		});
-		if (n?.hasLink && this.#C?.(n), mJ(e, a), !t || !n?.hasPopup || !e.isConnected) return;
+		if (n?.hasLink && this.#C?.(n), lJ(e, a), !t || !n?.hasPopup || !e.isConnected) return;
 		let o = this.#s;
 		o?.isOpen() && this.#y === e ? o.remove() : a.cancelBubble || (this.#U([n.centerLng, n.centerLat], [n.properties], 0, null, e), this.#v = n.sourceId);
 	}
@@ -46991,12 +46920,12 @@ var sJ = 2, cJ = 400, lJ = class {
 		return this.#e;
 	}
 };
-function mJ(e, t) {
+function lJ(e, t) {
 	e.dispatchEvent(Object.assign(new PointerEvent("click", { cancelable: !0 }), { originalEvent: t }));
 }
 //#endregion
 //#region src/controls/LayerControl.ts
-var hJ = class {
+var uJ = class {
 	#e;
 	#t;
 	#n;
@@ -47071,7 +47000,7 @@ var hJ = class {
 		let e = this.#r;
 		e && e.querySelector("fieldset.mapml-layer-item input.leaflet-control-layers-selector")?.focus();
 	}
-}, gJ = "\n.mapml-layer-control {\n  color: #333;\n  background-color: #fff;\n  border: 1px solid #e3e3e3;\n  border-radius: 4px;\n  box-shadow: rgb(0 0 0 / 30%) 0px 1px 4px -1px;\n}\n\n/* The viewer hides a control by setting hidden on it and on its children\n   (MapML.js _setControlsVisibility). Adding a layer clears hidden on this\n   container alone, even while controls are off, leaving it with no visible\n   children. MapML.js's layer control is then a 0x0 box; this one has a border\n   and shadow, so it would show as a dot. Take it out of the layout instead. */\n.mapml-layer-control:not(:has(> :not([hidden]))) {\n  display: none;\n}\n\n.mapml-layer-control:not(.leaflet-control-layers-expanded)\n  .leaflet-control-layers-list {\n  display: none;\n}\n\n.mapml-layer-control.leaflet-control-layers-expanded\n  .leaflet-control-layers-toggle {\n  display: none;\n}\n\n.mapml-layer-control .leaflet-control-layers-toggle {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  color: #333;\n  text-decoration: none;\n  /* MapML.js-parity icon: stacked-layers SVG data URI, verbatim from\n     MapML.js/src/mapml.css (line 303). Scaled proportionally for our\n     40 x 40 button (MapML.js uses 34px inside a 44px button). */\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='24' width='24'%3E%3Cpath d='M0 0h24v24H0V0z' fill='none'/%3E%3Cpath d='m11.99 18.54-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16zm0-11.47L17.74 9 12 13.47 6.26 9 12 4.53z'/%3E%3C/svg%3E\");\n  background-repeat: no-repeat;\n  background-position: center;\n  background-size: 30px;\n}\n\n.mapml-layer-control.leaflet-control-layers-expanded {\n  padding: 0;\n}\n\n.mapml-layer-control .leaflet-control-layers-list {\n  padding: 0;\n  min-width: 180px;\n}\n\n/* Neutralise the browser default <fieldset> border, padding, margin and\n * min-inline-size for every fieldset inside the layer control. MapML.js\n * gets this for free from leaflet.css; we don't ship leaflet.css so the\n * outer .leaflet-control-layers-overlays wrapper and inner items would\n * otherwise render with the UA's groove border and ~0.75em padding. */\n.mapml-layer-control fieldset {\n  border: none;\n  margin: 0;\n  padding: 0;\n  min-inline-size: 0;\n}\n\n.mapml-layer-control .leaflet-control-layers-overlays {\n  min-height: 0;\n}\n\n/* MapLibre's default '.maplibregl-ctrl-group' rules assume each control is\n * a stack of single 29x29 buttons. Our layer control places multiple\n * buttons side-by-side inside each layer row, so we have to neutralise\n * the rules that would otherwise paint a hairline border above every\n * adjacent button, force 'display: block', and shrink them to 29x29. */\n.mapml-layer-control button + button {\n  border-top: 0;\n}\n\n.mapml-layer-control button.mapml-button {\n  display: flex;\n  width: auto;\n  height: auto;\n}\n\n.mapml-layer-control button.mapml-button:focus {\n  box-shadow: none;\n}\n\n/* Restore a visible keyboard focus ring on the remove / settings buttons\n * inside each layer & extent fieldset. MapLibre's control CSS resets\n * outline and paints its own focus box-shadow; the .mapml-button reset\n * above then removes that box-shadow. Without this rule, tabbing from\n * the checkbox to the ✕ or the settings gear leaves no visible focus\n * marker. Uses :focus-visible so mouse clicks don't leave a persistent\n * ring, matching browser conventions. */\n.mapml-layer-control button.mapml-button:focus-visible {\n  outline: 2px solid -webkit-focus-ring-color;\n  outline: 2px solid Highlight;\n  outline-offset: -2px;\n}\n\n/* Draw the checkbox's keyboard focus ring around the whole\n * layer/sub-layer name label instead of just the tiny checkbox glyph.\n * The checkbox is nested inside label.mapml-layer-item-toggle, so\n * :has(:focus-visible) lifts the outline up to the label. The nested\n * checkbox's own outline is suppressed to avoid a doubled ring. */\nlabel.mapml-layer-item-toggle:has(:focus-visible) {\n  outline: 2px solid -webkit-focus-ring-color;\n  outline: 2px solid Highlight;\n  outline-offset: -2px;\n  border-radius: 2px;\n}\nlabel.mapml-layer-item-toggle:has(:focus-visible)\n  input[type='checkbox']:focus-visible {\n  outline: none;\n}\n\n/* Per-layer / per-extent fieldsets */\n\n.mapml-layer-item,\n.mapml-layer-item * {\n  box-sizing: border-box;\n}\n\n.mapml-layer-item,\n.mapml-layer-grouped-extents,\n.mapml-layer-extent {\n  background-color: #fff;\n  border: 1px solid #fff;\n  margin: 0;\n  padding: 0;\n  /* 40px matches the collapsed toggle + standalone controls, so a single-layer\n     control doesn't grow (shifting controls below) when expanded on hover. */\n  min-height: 40px;\n}\n\n.mapml-layer-item:first-of-type,\n.mapml-layer-extent:first-of-type {\n  border-top-left-radius: 4px;\n  border-top-right-radius: 4px;\n}\n\n.mapml-layer-item:last-of-type,\n.mapml-layer-extent:last-of-type {\n  border-bottom-left-radius: 4px;\n  border-bottom-right-radius: 4px;\n}\n\n.mapml-layer-item:not(:last-of-type) {\n  border-bottom: 1px solid #e3e3e3;\n}\n\n.mapml-layer-item-properties {\n  align-items: center;\n  display: flex;\n  justify-content: space-between;\n  padding-inline-start: 0.5rem;\n}\n\n.mapml-layer-item-controls {\n  margin-inline-start: auto;\n  align-items: center;\n  display: flex;\n  justify-content: center;\n}\n\n.mapml-layer-item-remove-control,\n.mapml-layer-item-settings-control {\n  align-items: center;\n  display: flex;\n  justify-content: center;\n  min-height: 40px;\n  min-width: 40px;\n  height: 40px;\n  width: 40px;\n}\n\n.mapml-layer-item-controls button span {\n  font-size: large;\n  font-weight: 900;\n  vertical-align: middle;\n}\n\n.mapml-layer-item-controls button svg {\n  vertical-align: text-bottom;\n}\n\nlabel.mapml-layer-item-toggle {\n  display: inline-flex;\n  align-items: center;\n  width: 100%;\n  min-height: 40px;\n  cursor: pointer;\n}\n\n.mapml-layer-item-name,\n.mapml-extent-item-name {\n  word-break: break-word;\n  padding-block-start: 0.25rem;\n  padding-block-end: 0.25rem;\n  padding-inline-start: 0.25rem;\n  padding-inline-end: 1rem;\n}\n\n.mapml-layer-item-name a {\n  color: revert;\n}\n\n/* Generic seamless button */\n.mapml-button {\n  background-color: transparent;\n  border: none;\n  border-radius: 0;\n  color: inherit;\n  font: inherit;\n  line-height: inherit;\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n  text-align: inherit;\n  text-transform: none;\n  -webkit-appearance: none;\n  -moz-appearance: none;\n  appearance: none;\n  cursor: pointer;\n}\n\nbutton.mapml-button:disabled,\n.mapml-button[aria-disabled='true'] {\n  color: #bbb;\n}\n\n.mapml-button-icon {\n  pointer-events: none;\n}\n\n.mapml-button-icon svg {\n  fill: currentColor;\n}\n\n/* Collapsible settings panel */\n\n.mapml-layer-item-settings > * {\n  display: block;\n  padding-block-start: 0.25rem;\n  padding-block-end: 0.25rem;\n  padding-inline-start: 2rem;\n  padding-inline-end: 1rem;\n}\n\n.mapml-control-layers > :not(summary) {\n  display: block;\n  margin-block-start: 5px;\n  margin-inline-start: 15px;\n  width: calc(100% - 15px);\n}\n\n.mapml-layer-item-settings summary {\n  cursor: pointer;\n  -webkit-user-select: none;\n  -moz-user-select: none;\n  -ms-user-select: none;\n  user-select: none;\n}\n\n.mapml-layer-item-settings .mapml-control-layers summary label {\n  pointer-events: none !important;\n}\n\n/* Extents inside settings */\n\n.mapml-layer-item-settings .mapml-layer-extent {\n  padding-inline-start: 1.8rem;\n}\n\n.mapml-layer-item-settings .mapml-layer-extent .mapml-layer-item-properties {\n  padding-inline-start: 0;\n}\n\n.mapml-layer-item-settings .mapml-layer-extent .mapml-layer-item-details {\n  padding-inline-start: 1.6rem;\n}\n\n/* Drag-reorder visual cue: while the user is dragging a layer or\n * extent fieldset, the parent container gets mapml-draggable so\n * every child (and its descendants) shows the row-resize cursor.\n * Matches MapML.js's mapml.css rule of the same name. */\n.mapml-draggable,\n.mapml-draggable * {\n  cursor: row-resize;\n}\n\n/* Disabled layer/extent fieldsets show their name in italic. Matches\n * MapML.js's mapml.css rule but also targets .mapml-layer-item-disabled\n * (added by MapLayer/MapExtent.getLayerControlHTML) because we don't\n * put aria-disabled on the outer fieldset — that would cascade the\n * disabled state to descendants including the remove/settings buttons,\n * breaking the context-menu contract MapML.js preserves for disabled\n * layers. */\n.leaflet-control-layers-overlays fieldset:disabled span.mapml-layer-item-name,\n.leaflet-control-layers-overlays fieldset.mapml-layer-item-disabled span.mapml-layer-item-name,\n.leaflet-control-layers-overlays fieldset.mapml-layer-item-disabled span.mapml-extent-item-name {\n  font-style: italic;\n}\n\n/* Visually-hidden ARIA live region used by MapmlScaleControl to\n * announce the current scale to screen readers. Same rules as\n * MapML.js's mapml.css. */\n.mapml-screen-reader-output-scale {\n  clip: rect(0 0 0 0);\n  clip-path: inset(50%);\n  height: 1px;\n  overflow: hidden;\n  position: absolute;\n  white-space: nowrap;\n  width: 1px;\n}\n\n/* Visually-hidden ARIA live region used by the announceMovement\n * feature (M.options.announceMovement) to spell out zoom / pan /\n * bounds events. Same rules as MapML.js's .mapml-screen-reader-output\n * in mapml.css. Mounted directly under the viewer's shadow root\n * ahead of the container so shadowRoot.querySelector('output')\n * finds this one before the scale-control output. */\n.mapml-screen-reader-output {\n  clip: rect(0 0 0 0);\n  clip-path: inset(50%);\n  height: 1px;\n  overflow: hidden;\n  position: absolute;\n  white-space: nowrap;\n  width: 1px;\n}\n\n/* Scale control: keyboard focus ring. MapLibre's control CSS doesn't\n * paint a visible focus indicator; matches the pattern used by the\n * mapml-button rule above. */\n.mapml-control-scale:focus-visible {\n  outline: 2px solid -webkit-focus-ring-color;\n  outline: 2px solid Highlight;\n  outline-offset: 2px;\n}\n\n[hidden] {\n  display: none !important;\n}\n", _J = class {
+}, dJ = "\n.mapml-layer-control {\n  color: #333;\n  background-color: #fff;\n  border: 1px solid #e3e3e3;\n  border-radius: 4px;\n  box-shadow: rgb(0 0 0 / 30%) 0px 1px 4px -1px;\n}\n\n/* The viewer hides a control by setting hidden on it and on its children\n   (MapML.js _setControlsVisibility). Adding a layer clears hidden on this\n   container alone, even while controls are off, leaving it with no visible\n   children. MapML.js's layer control is then a 0x0 box; this one has a border\n   and shadow, so it would show as a dot. Take it out of the layout instead. */\n.mapml-layer-control:not(:has(> :not([hidden]))) {\n  display: none;\n}\n\n.mapml-layer-control:not(.leaflet-control-layers-expanded)\n  .leaflet-control-layers-list {\n  display: none;\n}\n\n.mapml-layer-control.leaflet-control-layers-expanded\n  .leaflet-control-layers-toggle {\n  display: none;\n}\n\n.mapml-layer-control .leaflet-control-layers-toggle {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  color: #333;\n  text-decoration: none;\n  /* MapML.js-parity icon: stacked-layers SVG data URI, verbatim from\n     MapML.js/src/mapml.css (line 303). Scaled proportionally for our\n     40 x 40 button (MapML.js uses 34px inside a 44px button). */\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='24' width='24'%3E%3Cpath d='M0 0h24v24H0V0z' fill='none'/%3E%3Cpath d='m11.99 18.54-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16zm0-11.47L17.74 9 12 13.47 6.26 9 12 4.53z'/%3E%3C/svg%3E\");\n  background-repeat: no-repeat;\n  background-position: center;\n  background-size: 30px;\n}\n\n.mapml-layer-control.leaflet-control-layers-expanded {\n  padding: 0;\n}\n\n.mapml-layer-control .leaflet-control-layers-list {\n  padding: 0;\n  min-width: 180px;\n}\n\n/* Neutralise the browser default <fieldset> border, padding, margin and\n * min-inline-size for every fieldset inside the layer control. MapML.js\n * gets this for free from leaflet.css; we don't ship leaflet.css so the\n * outer .leaflet-control-layers-overlays wrapper and inner items would\n * otherwise render with the UA's groove border and ~0.75em padding. */\n.mapml-layer-control fieldset {\n  border: none;\n  margin: 0;\n  padding: 0;\n  min-inline-size: 0;\n}\n\n.mapml-layer-control .leaflet-control-layers-overlays {\n  min-height: 0;\n}\n\n/* MapLibre's default '.maplibregl-ctrl-group' rules assume each control is\n * a stack of single 29x29 buttons. Our layer control places multiple\n * buttons side-by-side inside each layer row, so we have to neutralise\n * the rules that would otherwise paint a hairline border above every\n * adjacent button, force 'display: block', and shrink them to 29x29. */\n.mapml-layer-control button + button {\n  border-top: 0;\n}\n\n.mapml-layer-control button.mapml-button {\n  display: flex;\n  width: auto;\n  height: auto;\n}\n\n.mapml-layer-control button.mapml-button:focus {\n  box-shadow: none;\n}\n\n/* Restore a visible keyboard focus ring on the remove / settings buttons\n * inside each layer & extent fieldset. MapLibre's control CSS resets\n * outline and paints its own focus box-shadow; the .mapml-button reset\n * above then removes that box-shadow. Without this rule, tabbing from\n * the checkbox to the ✕ or the settings gear leaves no visible focus\n * marker. Uses :focus-visible so mouse clicks don't leave a persistent\n * ring, matching browser conventions. */\n.mapml-layer-control button.mapml-button:focus-visible {\n  outline: 2px solid -webkit-focus-ring-color;\n  outline: 2px solid Highlight;\n  outline-offset: -2px;\n}\n\n/* Draw the checkbox's keyboard focus ring around the whole\n * layer/sub-layer name label instead of just the tiny checkbox glyph.\n * The checkbox is nested inside label.mapml-layer-item-toggle, so\n * :has(:focus-visible) lifts the outline up to the label. The nested\n * checkbox's own outline is suppressed to avoid a doubled ring. */\nlabel.mapml-layer-item-toggle:has(:focus-visible) {\n  outline: 2px solid -webkit-focus-ring-color;\n  outline: 2px solid Highlight;\n  outline-offset: -2px;\n  border-radius: 2px;\n}\nlabel.mapml-layer-item-toggle:has(:focus-visible)\n  input[type='checkbox']:focus-visible {\n  outline: none;\n}\n\n/* Per-layer / per-extent fieldsets */\n\n.mapml-layer-item,\n.mapml-layer-item * {\n  box-sizing: border-box;\n}\n\n.mapml-layer-item,\n.mapml-layer-grouped-extents,\n.mapml-layer-extent {\n  background-color: #fff;\n  border: 1px solid #fff;\n  margin: 0;\n  padding: 0;\n  /* 40px matches the collapsed toggle + standalone controls, so a single-layer\n     control doesn't grow (shifting controls below) when expanded on hover. */\n  min-height: 40px;\n}\n\n.mapml-layer-item:first-of-type,\n.mapml-layer-extent:first-of-type {\n  border-top-left-radius: 4px;\n  border-top-right-radius: 4px;\n}\n\n.mapml-layer-item:last-of-type,\n.mapml-layer-extent:last-of-type {\n  border-bottom-left-radius: 4px;\n  border-bottom-right-radius: 4px;\n}\n\n.mapml-layer-item:not(:last-of-type) {\n  border-bottom: 1px solid #e3e3e3;\n}\n\n.mapml-layer-item-properties {\n  align-items: center;\n  display: flex;\n  justify-content: space-between;\n  padding-inline-start: 0.5rem;\n}\n\n.mapml-layer-item-controls {\n  margin-inline-start: auto;\n  align-items: center;\n  display: flex;\n  justify-content: center;\n}\n\n.mapml-layer-item-remove-control,\n.mapml-layer-item-settings-control {\n  align-items: center;\n  display: flex;\n  justify-content: center;\n  min-height: 40px;\n  min-width: 40px;\n  height: 40px;\n  width: 40px;\n}\n\n.mapml-layer-item-controls button span {\n  font-size: large;\n  font-weight: 900;\n  vertical-align: middle;\n}\n\n.mapml-layer-item-controls button svg {\n  vertical-align: text-bottom;\n}\n\nlabel.mapml-layer-item-toggle {\n  display: inline-flex;\n  align-items: center;\n  width: 100%;\n  min-height: 40px;\n  cursor: pointer;\n}\n\n.mapml-layer-item-name,\n.mapml-extent-item-name {\n  word-break: break-word;\n  padding-block-start: 0.25rem;\n  padding-block-end: 0.25rem;\n  padding-inline-start: 0.25rem;\n  padding-inline-end: 1rem;\n}\n\n.mapml-layer-item-name a {\n  color: revert;\n}\n\n/* Generic seamless button */\n.mapml-button {\n  background-color: transparent;\n  border: none;\n  border-radius: 0;\n  color: inherit;\n  font: inherit;\n  line-height: inherit;\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n  text-align: inherit;\n  text-transform: none;\n  -webkit-appearance: none;\n  -moz-appearance: none;\n  appearance: none;\n  cursor: pointer;\n}\n\nbutton.mapml-button:disabled,\n.mapml-button[aria-disabled='true'] {\n  color: #bbb;\n}\n\n.mapml-button-icon {\n  pointer-events: none;\n}\n\n.mapml-button-icon svg {\n  fill: currentColor;\n}\n\n/* Collapsible settings panel */\n\n.mapml-layer-item-settings > * {\n  display: block;\n  padding-block-start: 0.25rem;\n  padding-block-end: 0.25rem;\n  padding-inline-start: 2rem;\n  padding-inline-end: 1rem;\n}\n\n.mapml-control-layers > :not(summary) {\n  display: block;\n  margin-block-start: 5px;\n  margin-inline-start: 15px;\n  width: calc(100% - 15px);\n}\n\n.mapml-layer-item-settings summary {\n  cursor: pointer;\n  -webkit-user-select: none;\n  -moz-user-select: none;\n  -ms-user-select: none;\n  user-select: none;\n}\n\n.mapml-layer-item-settings .mapml-control-layers summary label {\n  pointer-events: none !important;\n}\n\n/* Extents inside settings */\n\n.mapml-layer-item-settings .mapml-layer-extent {\n  padding-inline-start: 1.8rem;\n}\n\n.mapml-layer-item-settings .mapml-layer-extent .mapml-layer-item-properties {\n  padding-inline-start: 0;\n}\n\n.mapml-layer-item-settings .mapml-layer-extent .mapml-layer-item-details {\n  padding-inline-start: 1.6rem;\n}\n\n/* Drag-reorder visual cue: while the user is dragging a layer or\n * extent fieldset, the parent container gets mapml-draggable so\n * every child (and its descendants) shows the row-resize cursor.\n * Matches MapML.js's mapml.css rule of the same name. */\n.mapml-draggable,\n.mapml-draggable * {\n  cursor: row-resize;\n}\n\n/* Disabled layer/extent fieldsets show their name in italic. Matches\n * MapML.js's mapml.css rule but also targets .mapml-layer-item-disabled\n * (added by MapLayer/MapExtent.getLayerControlHTML) because we don't\n * put aria-disabled on the outer fieldset — that would cascade the\n * disabled state to descendants including the remove/settings buttons,\n * breaking the context-menu contract MapML.js preserves for disabled\n * layers. */\n.leaflet-control-layers-overlays fieldset:disabled span.mapml-layer-item-name,\n.leaflet-control-layers-overlays fieldset.mapml-layer-item-disabled span.mapml-layer-item-name,\n.leaflet-control-layers-overlays fieldset.mapml-layer-item-disabled span.mapml-extent-item-name {\n  font-style: italic;\n}\n\n/* Visually-hidden ARIA live region used by MapmlScaleControl to\n * announce the current scale to screen readers. Same rules as\n * MapML.js's mapml.css. */\n.mapml-screen-reader-output-scale {\n  clip: rect(0 0 0 0);\n  clip-path: inset(50%);\n  height: 1px;\n  overflow: hidden;\n  position: absolute;\n  white-space: nowrap;\n  width: 1px;\n}\n\n/* Visually-hidden ARIA live region used by the announceMovement\n * feature (M.options.announceMovement) to spell out zoom / pan /\n * bounds events. Same rules as MapML.js's .mapml-screen-reader-output\n * in mapml.css. Mounted directly under the viewer's shadow root\n * ahead of the container so shadowRoot.querySelector('output')\n * finds this one before the scale-control output. */\n.mapml-screen-reader-output {\n  clip: rect(0 0 0 0);\n  clip-path: inset(50%);\n  height: 1px;\n  overflow: hidden;\n  position: absolute;\n  white-space: nowrap;\n  width: 1px;\n}\n\n/* Scale control: keyboard focus ring. MapLibre's control CSS doesn't\n * paint a visible focus indicator; matches the pattern used by the\n * mapml-button rule above. */\n.mapml-control-scale:focus-visible {\n  outline: 2px solid -webkit-focus-ring-color;\n  outline: 2px solid Highlight;\n  outline-offset: 2px;\n}\n\n[hidden] {\n  display: none !important;\n}\n", fJ = class {
 	#e;
 	#t;
 	#n;
@@ -47106,7 +47035,7 @@ var hJ = class {
 		let e = this.#n.historyIndex > 0;
 		this.#t.setAttribute("aria-disabled", e ? "false" : "true");
 	}
-}, vJ = "\n.mapml-reload-button button.mapml-button {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  color: #333;\n}\n\n.mapml-reload-button .mapml-reload-button-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  font-size: 30px;\n  font-weight: 700;\n  line-height: 1;\n}\n\n.mapml-reload-button button.mapml-button[aria-disabled='true'],\n.mapml-reload-button button.mapml-button:disabled {\n  color: #bbb;\n  cursor: default;\n}\n", yJ = class {
+}, pJ = "\n.mapml-reload-button button.mapml-button {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  color: #333;\n}\n\n.mapml-reload-button .mapml-reload-button-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  font-size: 30px;\n  font-weight: 700;\n  line-height: 1;\n}\n\n.mapml-reload-button button.mapml-button[aria-disabled='true'],\n.mapml-reload-button button.mapml-button:disabled {\n  color: #bbb;\n  cursor: default;\n}\n", mJ = class {
 	#e;
 	#t;
 	#n;
@@ -47135,24 +47064,24 @@ var hJ = class {
 		this.#i &&= (this.#r.removeEventListener("mapml:viewchanged", this.#i), void 0), this.#t?.removeEventListener("click", this.#a), this.#e?.remove(), this.#e = void 0, this.#t = void 0, this.#n = void 0;
 	}
 	#a = (e) => {
-		e.stopPropagation(), this.#r.view = YH(this.#r.view, this.#r.projection);
+		e.stopPropagation(), this.#r.view = WH(this.#r.view, this.#r.projection);
 	};
 	#o() {
 		if (!this.#t || !this.#n) return;
 		let e = this.#r.view, t = this.#r.locale;
-		this.#n.className = `mapml-view-button-icon mapml-view-icon-${e}`, this.#n.textContent = bJ[e];
-		let n = xJ[e](t), r = xJ[YH(e, this.#r.projection)](t), i = `${t.btnView}: ${n} (${r})`;
+		this.#n.className = `mapml-view-button-icon mapml-view-icon-${e}`, this.#n.textContent = hJ[e];
+		let n = gJ[e](t), r = gJ[WH(e, this.#r.projection)](t), i = `${t.btnView}: ${n} (${r})`;
 		this.#t.title = i, this.#t.setAttribute("aria-label", i);
 	}
-}, bJ = {
+}, hJ = {
 	map: "",
 	globe: "",
 	perspective: ""
-}, xJ = {
+}, gJ = {
 	map: (e) => e.viewMap,
 	globe: (e) => e.viewGlobe,
 	perspective: (e) => e.viewPerspective
-}, SJ = "\n.mapml-view-button button.mapml-button {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  color: #333;\n}\n\n.mapml-view-button .mapml-view-button-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  font-size: 24px;\n  line-height: 1;\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: 24px 24px;\n}\n\n.mapml-view-button .mapml-view-icon-map {\n  /* Real icon via background-image; hide any residual text node. */\n  font-size: 0;\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%231f1f1f'%3E%3Cpath d='m600-120-240-84-186 72q-20 8-37-4.5T120-170v-560q0-13 7.5-23t20.5-15l212-72 240 84 186-72q20-8 37 4.5t17 33.5v560q0 13-7.5 23T812-192l-212 72Zm-40-98v-468l-160-56v468l160 56Zm80 0 120-40v-474l-120 46v468Zm-440-10 120-46v-468l-120 40v474Zm440-458v468-468Zm-320-56v468-468Z'/%3E%3C/svg%3E\");\n}\n\n.mapml-view-button .mapml-view-icon-globe {\n  font-size: 0;\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%231f1f1f'%3E%3Cpath d='M325-111.5q-73-31.5-127.5-86t-86-127.5Q80-398 80-480.5t31.5-155q31.5-72.5 86-127t127.5-86Q398-880 480.5-880t155 31.5q72.5 31.5 127 86t86 127Q880-563 880-480.5T848.5-325q-31.5 73-86 127.5t-127 86Q563-80 480.5-80T325-111.5ZM480-162q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z'/%3E%3C/svg%3E\");\n}\n\n.mapml-view-button .mapml-view-icon-perspective {\n  font-size: 0;\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%231f1f1f'%3E%3Cpath d='m360-160-56-56 70-72q-128-17-211-70T80-480q0-83 115.5-141.5T480-680q169 0 284.5 58.5T880-480q0 62-66.5 111T640-296v-82q77-20 118.5-49.5T800-480q0-32-85.5-76T480-600q-149 0-234.5 44T160-480q0 24 51 57.5T356-372l-52-52 56-56 160 160-160 160Z'/%3E%3C/svg%3E\");\n}\n", CJ = class {
+}, _J = "\n.mapml-view-button button.mapml-button {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  color: #333;\n}\n\n.mapml-view-button .mapml-view-button-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  font-size: 24px;\n  line-height: 1;\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: 24px 24px;\n}\n\n.mapml-view-button .mapml-view-icon-map {\n  /* Real icon via background-image; hide any residual text node. */\n  font-size: 0;\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%231f1f1f'%3E%3Cpath d='m600-120-240-84-186 72q-20 8-37-4.5T120-170v-560q0-13 7.5-23t20.5-15l212-72 240 84 186-72q20-8 37 4.5t17 33.5v560q0 13-7.5 23T812-192l-212 72Zm-40-98v-468l-160-56v468l160 56Zm80 0 120-40v-474l-120 46v468Zm-440-10 120-46v-468l-120 40v474Zm440-458v468-468Zm-320-56v468-468Z'/%3E%3C/svg%3E\");\n}\n\n.mapml-view-button .mapml-view-icon-globe {\n  font-size: 0;\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%231f1f1f'%3E%3Cpath d='M325-111.5q-73-31.5-127.5-86t-86-127.5Q80-398 80-480.5t31.5-155q31.5-72.5 86-127t127.5-86Q398-880 480.5-880t155 31.5q72.5 31.5 127 86t86 127Q880-563 880-480.5T848.5-325q-31.5 73-86 127.5t-127 86Q563-80 480.5-80T325-111.5ZM480-162q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z'/%3E%3C/svg%3E\");\n}\n\n.mapml-view-button .mapml-view-icon-perspective {\n  font-size: 0;\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%231f1f1f'%3E%3Cpath d='m360-160-56-56 70-72q-128-17-211-70T80-480q0-83 115.5-141.5T480-680q169 0 284.5 58.5T880-480q0 62-66.5 111T640-296v-82q77-20 118.5-49.5T800-480q0-32-85.5-76T480-600q-149 0-234.5 44T160-480q0 24 51 57.5T356-372l-52-52 56-56 160 160-160 160Z'/%3E%3C/svg%3E\");\n}\n", vJ = class {
 	#e;
 	#t;
 	#n;
@@ -47190,7 +47119,7 @@ var hJ = class {
 		let t = this.#r.locale.btnStatic;
 		this.#t.title = t, this.#t.setAttribute("aria-label", t), this.#t.setAttribute("aria-pressed", String(e));
 	}
-}, wJ = "\n.mapml-static-button button.mapml-button {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  color: #333;\n}\n\n.mapml-static-button .mapml-static-button-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  /* Real icons come from background-image; hide any residual text node. */\n  font-size: 0;\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: 24px 24px;\n}\n\n.mapml-static-button .mapml-static-icon-off {\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%231f1f1f'%3E%3Cpath d='M240-160h480v-400H240v400Zm296.5-143.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM240-160v-400 400Zm0 80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h280v-80q0-83 58.5-141.5T720-920q83 0 141.5 58.5T920-720h-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80h120q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Z'/%3E%3C/svg%3E\");\n}\n\n.mapml-static-button .mapml-static-icon-on {\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%231f1f1f'%3E%3Cpath d='M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm296.5-143.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z'/%3E%3C/svg%3E\");\n}\n", TJ = class {
+}, yJ = "\n.mapml-static-button button.mapml-button {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  color: #333;\n}\n\n.mapml-static-button .mapml-static-button-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  /* Real icons come from background-image; hide any residual text node. */\n  font-size: 0;\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: 24px 24px;\n}\n\n.mapml-static-button .mapml-static-icon-off {\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%231f1f1f'%3E%3Cpath d='M240-160h480v-400H240v400Zm296.5-143.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM240-160v-400 400Zm0 80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h280v-80q0-83 58.5-141.5T720-920q83 0 141.5 58.5T920-720h-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80h120q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Z'/%3E%3C/svg%3E\");\n}\n\n.mapml-static-button .mapml-static-icon-on {\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%231f1f1f'%3E%3Cpath d='M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm296.5-143.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z'/%3E%3C/svg%3E\");\n}\n", bJ = class {
 	#e;
 	#t;
 	#n;
@@ -47231,7 +47160,7 @@ var hJ = class {
 		let t = this.#i.locale.btnCompass;
 		this.#t.title = t, this.#t.setAttribute("aria-label", t);
 	}
-}, EJ = "\n.mapml-compass-button button.mapml-button {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  color: #333;\n}\n\n.mapml-compass-button .mapml-compass-button-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  /* Real icon comes from background-image; hide any residual text node. */\n  font-size: 0;\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: 36px 36px;\n  background-image: url(\"data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201280%201280'%20fill%3D'%231f1f1f'%3E%3Cpath%20d%3D'm%20586.19677%2C460.99232%20-66.96301%2C200.88904%2067.10443%2C201.45472%20c%2036.91098%2C110.73292%2067.5287%2C201.31332%2067.95296%2C201.31332%200.49498%2C0.071%2031.04199%2C-90.5804%2067.88225%2C-201.24261%20l%2066.96302%2C-201.3133%20-67.17515%2C-201.9497%20C%20684.97959%2C349.19874%20654.36186%2C258.75978%20654.00831%2C259.25476%20c%20-0.49497%2C0.49497%20-31.04199%2C91.28748%20-67.81154%2C201.73756%20z%20m%2067.81154%2C242.46692%20c%2046.95189%2C0%2085.70134%2C0.42426%2086.12561%2C0.84852%201.13137%2C1.13137%20-84.56997%2C258.51824%20-86.0549%2C258.58895%20-1.48492%2C-0.0707%20-87.18626%2C-257.45758%20-86.1256%2C-258.51824%200.49497%2C-0.49497%2039.24442%2C-0.91923%2086.05489%2C-0.91923%20z'%2F%3E%3C%2Fsvg%3E\");\n  transform-origin: center;\n}\n", DJ = "M720-440v-80h160v80H720Zm48 280-128-96 48-64 128 96-48 64Zm-80-480-48-64 128-96 48 64-128 96ZM200-200v-160h-40q-33 0-56.5-23.5T80-440v-80q0-33 23.5-56.5T160-600h160l200-120v480L320-360h-40v160h-80Zm240-182v-196l-98 58H160v80h182l98 58Zm120 36v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z", OJ = "M792-56 56-792l56-56 736 736-56 56Z", kJ = `<svg class="mapml-feature-index-button-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 -960 960 960" fill="currentColor"><path d="${DJ}"/></svg>`, AJ = `<svg class="mapml-feature-index-button-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 -960 960 960" fill="currentColor"><mask id="mapml-feature-index-off" maskUnits="userSpaceOnUse" x="0" y="-960" width="960" height="960"><rect x="0" y="-960" width="960" height="960" fill="#fff"/><path d="${OJ}" stroke="#000" stroke-width="80"/></mask><path d="${DJ}" mask="url(#mapml-feature-index-off)"/><path d="${OJ}"/></svg>`, jJ = class {
+}, xJ = "\n.mapml-compass-button button.mapml-button {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  color: #333;\n}\n\n.mapml-compass-button .mapml-compass-button-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  /* Real icon comes from background-image; hide any residual text node. */\n  font-size: 0;\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: 36px 36px;\n  background-image: url(\"data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201280%201280'%20fill%3D'%231f1f1f'%3E%3Cpath%20d%3D'm%20586.19677%2C460.99232%20-66.96301%2C200.88904%2067.10443%2C201.45472%20c%2036.91098%2C110.73292%2067.5287%2C201.31332%2067.95296%2C201.31332%200.49498%2C0.071%2031.04199%2C-90.5804%2067.88225%2C-201.24261%20l%2066.96302%2C-201.3133%20-67.17515%2C-201.9497%20C%20684.97959%2C349.19874%20654.36186%2C258.75978%20654.00831%2C259.25476%20c%20-0.49497%2C0.49497%20-31.04199%2C91.28748%20-67.81154%2C201.73756%20z%20m%2067.81154%2C242.46692%20c%2046.95189%2C0%2085.70134%2C0.42426%2086.12561%2C0.84852%201.13137%2C1.13137%20-84.56997%2C258.51824%20-86.0549%2C258.58895%20-1.48492%2C-0.0707%20-87.18626%2C-257.45758%20-86.1256%2C-258.51824%200.49497%2C-0.49497%2039.24442%2C-0.91923%2086.05489%2C-0.91923%20z'%2F%3E%3C%2Fsvg%3E\");\n  transform-origin: center;\n}\n", SJ = "M720-440v-80h160v80H720Zm48 280-128-96 48-64 128 96-48 64Zm-80-480-48-64 128-96 48 64-128 96ZM200-200v-160h-40q-33 0-56.5-23.5T80-440v-80q0-33 23.5-56.5T160-600h160l200-120v480L320-360h-40v160h-80Zm240-182v-196l-98 58H160v80h182l98 58Zm120 36v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z", CJ = "M792-56 56-792l56-56 736 736-56 56Z", wJ = `<svg class="mapml-feature-index-button-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 -960 960 960" fill="currentColor"><path d="${SJ}"/></svg>`, TJ = `<svg class="mapml-feature-index-button-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 -960 960 960" fill="currentColor"><mask id="mapml-feature-index-off" maskUnits="userSpaceOnUse" x="0" y="-960" width="960" height="960"><rect x="0" y="-960" width="960" height="960" fill="#fff"/><path d="${CJ}" stroke="#000" stroke-width="80"/></mask><path d="${SJ}" mask="url(#mapml-feature-index-off)"/><path d="${CJ}"/></svg>`, EJ = class {
 	#e;
 	#t;
 	#n;
@@ -47262,16 +47191,16 @@ var hJ = class {
 	#a() {
 		if (!this.#t) return;
 		let e = nH.options.featureIndexOverlayOption !== void 0, t = this.#n.featureIndex, n = this.#n.locale.btnFeatureIndex;
-		this.#t.title = n, this.#t.setAttribute("aria-label", n), this.#t.setAttribute("aria-pressed", String(t)), this.#t.innerHTML = t ? kJ : AJ, e ? this.#t.setAttribute("aria-disabled", "true") : this.#t.removeAttribute("aria-disabled");
+		this.#t.title = n, this.#t.setAttribute("aria-label", n), this.#t.setAttribute("aria-pressed", String(t)), this.#t.innerHTML = t ? wJ : TJ, e ? this.#t.setAttribute("aria-disabled", "true") : this.#t.removeAttribute("aria-disabled");
 	}
-}, MJ = "\n.mapml-feature-index-button button.mapml-button {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  color: #333;\n}\n\n/* MapML.js's disabled button: a #bbb glyph on #f4f4f4 (mapml.css). Disabled\n   only when the user's preference sets the index, which the map can't\n   change. */\n.mapml-feature-index-button button.mapml-button[aria-disabled='true'],\n.mapml-feature-index-button button.mapml-button[aria-disabled='true']:hover {\n  cursor: not-allowed;\n  color: #bbb;\n  background-color: #f4f4f4;\n}\n\n.mapml-feature-index-button .mapml-feature-index-button-icon {\n  display: block;\n  width: 24px;\n  height: 24px;\n}\n";
+}, DJ = "\n.mapml-feature-index-button button.mapml-button {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  color: #333;\n}\n\n/* MapML.js's disabled button: a #bbb glyph on #f4f4f4 (mapml.css). Disabled\n   only when the user's preference sets the index, which the map can't\n   change. */\n.mapml-feature-index-button button.mapml-button[aria-disabled='true'],\n.mapml-feature-index-button button.mapml-button[aria-disabled='true']:hover {\n  cursor: not-allowed;\n  color: #bbb;\n  background-color: #f4f4f4;\n}\n\n.mapml-feature-index-button .mapml-feature-index-button-icon {\n  display: block;\n  width: 24px;\n  height: 24px;\n}\n";
 //#endregion
 //#region src/controls/contextMenuCopyPaste.ts
-function NJ(e) {
+function OJ(e) {
 	let t = new DOMParser().parseFromString(e.outerHTML, "text/html").body.firstElementChild;
 	return t.querySelectorAll(":scope > div.mapml-web-map").forEach((e) => e.remove()), t.outerHTML;
 }
-function PJ(e, t) {
+function kJ(e, t) {
 	let n = e.extent;
 	if (!n) return "";
 	let r = t.toLowerCase(), i = n.topLeft, a = n.bottomRight;
@@ -47286,10 +47215,10 @@ function PJ(e, t) {
 			return `<map-meta name="extent" content="top-left-column=${e.horizontal}, top-left-row=${e.vertical}, bottom-right-column=${t.horizontal}, bottom-right-row=${t.vertical}"></map-meta>`;
 		}
 		case "pcrs": return `<map-meta name="extent" content="top-left-easting=${Math.round(i.pcrs.horizontal)}, top-left-northing=${Math.round(i.pcrs.vertical)}, bottom-right-easting=${Math.round(a.pcrs.horizontal)}, bottom-right-northing=${Math.round(a.pcrs.vertical)}"></map-meta>`;
-		default: return console.warn(`MapML: copy extent CS "${t}" is not supported; falling back to pcrs.`), PJ(e, "pcrs");
+		default: return console.warn(`MapML: copy extent CS "${t}" is not supported; falling back to pcrs.`), kJ(e, "pcrs");
 	}
 }
-function FJ(e, t, n) {
+function AJ(e, t, n) {
 	let r = n.toLowerCase(), i = e.projection, a = jV(i), o = e.renderer.map ? e.renderer.getZoom() : 0, s = Math.round(o), c = t.lng.toFixed(6), l = t.lat.toFixed(6), u = (e, t, n, r) => `<map-feature zoom="${s}">
         <map-featurecaption>${e}</map-featurecaption>
         <map-properties>
@@ -47327,14 +47256,14 @@ function FJ(e, t, n) {
 		default: return console.warn(`MapML: copy location CS "${n}" is not supported; falling back to gcrs.`), d();
 	}
 }
-async function IJ(e) {
+async function jJ(e) {
 	try {
 		await navigator.clipboard.writeText(e);
 	} catch {
 		console.warn("MapML: clipboard write failed; copy is a no-op.");
 	}
 }
-async function LJ(e, t, n) {
+async function MJ(e, t, n) {
 	let r = t.replace(/(<!--.*?-->)|(<!--[\S\s]+?-->)|(<!--[\S\s]*?$)/g, "").trim();
 	if (r.startsWith("<map-layer") && r.endsWith("</map-layer>")) {
 		e.insertAdjacentHTML("beforeend", r);
@@ -47350,32 +47279,32 @@ async function LJ(e, t, n) {
 		i = new URL(r);
 	} catch {}
 	if (i) {
-		await RJ(e, r, i, n);
+		await NJ(e, r, i, n);
 		return;
 	}
 	try {
 		let t = JSON.parse(r);
-		if (VJ(t)) {
+		if (IJ(t)) {
 			e.geojson2mapml(t);
 			return;
 		}
 	} catch {}
 	console.log("MapML: paste ignored — unrecognised clipboard content.");
 }
-async function RJ(e, t, n, r) {
+async function NJ(e, t, n, r) {
 	let i = "", a;
 	try {
 		let e = await fetch(t);
-		i = (e.headers.get("Content-Type") ?? "").split(";")[0].trim().toLowerCase(), (zJ(i) || BJ(n)) && (a = await e.text());
+		i = (e.headers.get("Content-Type") ?? "").split(";")[0].trim().toLowerCase(), (PJ(i) || FJ(n)) && (a = await e.text());
 	} catch {}
 	if (a !== void 0) try {
 		let t = JSON.parse(a);
-		if (VJ(t)) {
+		if (IJ(t)) {
 			e.geojson2mapml(t);
 			return;
 		}
 	} catch {}
-	let o = r.dfLayer, s = HJ(t);
+	let o = r.dfLayer, s = LJ(t);
 	if (!s) {
 		console.warn(`MapML: ignoring paste of URL with disallowed scheme: ${t}`);
 		return;
@@ -47385,19 +47314,19 @@ async function RJ(e, t, n, r) {
 		c.parentNode === e && e.removeChild(c);
 	});
 }
-function zJ(e) {
+function PJ(e) {
 	return e === "application/json" || e === "application/geo+json";
 }
-function BJ(e) {
+function FJ(e) {
 	let t = e.pathname.split(".").pop()?.toLowerCase() ?? "";
 	return t === "json" || t === "geojson";
 }
-function VJ(e) {
+function IJ(e) {
 	if (typeof e != "object" || !e) return !1;
 	let t = e.type;
 	return typeof t == "string" ? t === "Feature" || t === "FeatureCollection" || t === "Point" || t === "MultiPoint" || t === "LineString" || t === "MultiLineString" || t === "Polygon" || t === "MultiPolygon" || t === "GeometryCollection" : !1;
 }
-function HJ(e) {
+function LJ(e) {
 	if (!e) return "";
 	try {
 		let t = new URL(e, document.baseURI);
@@ -47407,7 +47336,7 @@ function HJ(e) {
 }
 //#endregion
 //#region src/controls/ContextMenu.ts
-var UJ = (e, t) => `${e} (<kbd>${t}</kbd>)`, WJ = /* @__PURE__ */ new Set([
+var RJ = (e, t) => `${e} (<kbd>${t}</kbd>)`, zJ = /* @__PURE__ */ new Set([
 	"ArrowUp",
 	"ArrowDown",
 	"ArrowLeft",
@@ -47417,7 +47346,7 @@ var UJ = (e, t) => `${e} (<kbd>${t}</kbd>)`, WJ = /* @__PURE__ */ new Set([
 	"Enter",
 	"Space",
 	"Tab"
-]), GJ = class {
+]), BJ = class {
 	#e;
 	#t;
 	#n;
@@ -47525,7 +47454,7 @@ var UJ = (e, t) => `${e} (<kbd>${t}</kbd>)`, WJ = /* @__PURE__ */ new Set([
 				};
 			}
 			let t = document.createElement("button");
-			return t.type = "button", t.className = "mapml-contextmenu-item", t.setAttribute("role", "menuitem"), t.dataset.id = e.id, t.tabIndex = -1, t.innerHTML = (e.kbd ? UJ(e.label, e.kbd) : e.label) + (e.submenuIndicator ? "<span></span>" : ""), e.submenuIndicator && (t.setAttribute("aria-haspopup", "true"), t.setAttribute("aria-expanded", "false"), t.setAttribute("aria-controls", "mapml-copy-submenu")), t.addEventListener("click", () => {
+			return t.type = "button", t.className = "mapml-contextmenu-item", t.setAttribute("role", "menuitem"), t.dataset.id = e.id, t.tabIndex = -1, t.innerHTML = (e.kbd ? RJ(e.label, e.kbd) : e.label) + (e.submenuIndicator ? "<span></span>" : ""), e.submenuIndicator && (t.setAttribute("aria-haspopup", "true"), t.setAttribute("aria-expanded", "false"), t.setAttribute("aria-controls", "mapml-copy-submenu")), t.addEventListener("click", () => {
 				if (!t.disabled) {
 					if (e.openSubmenu) {
 						this.#k(!0);
@@ -47623,19 +47552,19 @@ var UJ = (e, t) => `${e} (<kbd>${t}</kbd>)`, WJ = /* @__PURE__ */ new Set([
 			{
 				id: "copy-map",
 				label: e.cmCopyMapML,
-				run: () => void IJ(NJ(this.#e))
+				run: () => void jJ(OJ(this.#e))
 			},
 			{
 				id: "copy-extent",
 				label: e.cmCopyExtent,
-				run: () => void IJ(PJ(this.#e, nH.options.defaultExtCoor))
+				run: () => void jJ(kJ(this.#e, nH.options.defaultExtCoor))
 			},
 			{
 				id: "copy-location",
 				label: e.cmCopyLocation,
 				run: () => {
 					let e = this.#l ?? this.#O();
-					e && IJ(FJ(this.#e, e, nH.options.defaultLocCoor));
+					e && jJ(AJ(this.#e, e, nH.options.defaultLocCoor));
 				}
 			}
 		];
@@ -47693,7 +47622,7 @@ var UJ = (e, t) => `${e} (<kbd>${t}</kbd>)`, WJ = /* @__PURE__ */ new Set([
 			console.warn("MapML: clipboard read failed; paste is a no-op.");
 			return;
 		}
-		e && await LJ(this.#e, e, this.#t);
+		e && await MJ(this.#e, e, this.#t);
 	}
 	#N() {
 		for (let e of this.#i) {
@@ -47707,7 +47636,7 @@ var UJ = (e, t) => `${e} (<kbd>${t}</kbd>)`, WJ = /* @__PURE__ */ new Set([
 		let e = this.#i.find((e) => e.kind === "item" && e.id === "fullscreen");
 		if (!e || e.kind !== "item") return;
 		let t = this.#I() ? this.#t.btnExitFullScreen : this.#t.btnFullScreen;
-		e.el.innerHTML = UJ(t, "F");
+		e.el.innerHTML = RJ(t, "F");
 	}
 	#F() {
 		return this.#e;
@@ -47752,7 +47681,7 @@ var UJ = (e, t) => `${e} (<kbd>${t}</kbd>)`, WJ = /* @__PURE__ */ new Set([
 				e.preventDefault(), this.close();
 				return;
 			}
-			!this.#n.hidden && !e.defaultPrevented && (WJ.has(e.code) && (this.#r.hidden ? this.#U(e) : this.#W(e), e.defaultPrevented) || this.#z(e)) || this.#n.hidden && this.#B(e);
+			!this.#n.hidden && !e.defaultPrevented && (zJ.has(e.code) && (this.#r.hidden ? this.#U(e) : this.#W(e), e.defaultPrevented) || this.#z(e)) || this.#n.hidden && this.#B(e);
 		}
 	}
 	#z(e) {
@@ -47934,7 +47863,7 @@ var UJ = (e, t) => `${e} (<kbd>${t}</kbd>)`, WJ = /* @__PURE__ */ new Set([
 		}
 		this.#e.renderer.map?.getCanvas().focus({ preventScroll: !0 });
 	}
-}, KJ = "\n.mapml-contextmenu {\n  border-radius: 4px;\n  padding: 4px 0;\n  background-color: #fff;\n  cursor: default;\n  position: absolute;\n  width: fit-content;\n  display: inline-block;\n  z-index: 10001;\n  box-shadow: rgb(0 0 0 / 30%) 0px 1px 4px -1px;\n  font-family: \"Helvetica Neue\", Arial, Helvetica, sans-serif;\n  font-size: 12px;\n  line-height: 1.5;\n  user-select: none;\n}\n.mapml-contextmenu[hidden] {\n  display: none;\n}\n.mapml-contextmenu button.mapml-contextmenu-item {\n  background-color: transparent;\n  border: none;\n  border-radius: 0;\n  margin: 0;\n  overflow: hidden;\n  text-align: inherit;\n  text-transform: none;\n  appearance: none;\n  font: inherit;\n  color: #222;\n  font-size: 12px;\n  line-height: 20px;\n  text-decoration: none;\n  padding: 0 12px;\n  border-top: 1px solid transparent;\n  border-bottom: 1px solid transparent;\n  cursor: default;\n  width: 100%;\n  display: block;\n}\n.mapml-contextmenu button.mapml-contextmenu-item:hover {\n  background-color: #f4f4f4;\n  border-top: 1px solid #f0f0f0;\n  border-bottom: 1px solid #f0f0f0;\n}\n.mapml-contextmenu button.mapml-contextmenu-item:disabled {\n  color: #bbb;\n  opacity: 0.3;\n}\n.mapml-contextmenu-item > * {\n  pointer-events: none;\n}\n.mapml-contextmenu-separator {\n  border-bottom: 1px solid #e3e3e3;\n  margin: 5px 0;\n}\n.mapml-contextmenu-item[aria-controls] span::after {\n  content: \">\";\n}\n@supports (list-style-type: disclosure-open) {\n  .mapml-contextmenu-item[aria-controls] span {\n    display: inline-block;\n  }\n  .mapml-contextmenu-item[aria-controls] span::after {\n    content: \"\";\n    display: list-item;\n    list-style-type: disclosure-closed;\n    margin-inline-start: 20px;\n  }\n}\n", qJ = "url(\"data:image/svg+xml,%0A%3Csvg width='26' height='52' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Cg transform='translate(0 -1000.4)'%3E%3Cuse transform='translate(0 26)' width='100%25' height='100%25' xlink:href='%23a'/%3E%3Cuse transform='translate(0 26)' width='100%25' height='100%25' xlink:href='%23b'/%3E%3Cuse transform='translate(0 26)' width='100%25' height='100%25' xlink:href='%23c'/%3E%3Cuse transform='translate(0 26)' width='100%25' height='100%25' xlink:href='%23d'/%3E%3Cpath id='a' transform='translate(0 1000.4)' d='M5 15v6h6v-2H7v-4z' color='%23000' fill='%23000'/%3E%3Cpath id='b' transform='translate(0 1000.4)' d='M21 15v6h-6v-2h4v-4z' color='%23000' fill='%23000'/%3E%3Cpath d='M10 1037.4v4l1 1h4l1-1v-4l-1-1h-4z' color='%23000' fill='%23000'/%3E%3Cpath id='d' d='M5 1011.4v-6h6v2H7v4z' color='%23000' fill='%23000'/%3E%3Cpath id='c' d='M21 1011.4v-6h-6v2h4v4z' color='%23000' fill='%23000'/%3E%3C/g%3E%3C/svg%3E\")", JJ = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M0 0h24v24H0V0z' fill='none'/%3E%3Cpath d='M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z'/%3E%3C/svg%3E\")", YJ = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z'/%3E%3C/svg%3E\")", XJ = `
+}, VJ = "\n.mapml-contextmenu {\n  border-radius: 4px;\n  padding: 4px 0;\n  background-color: #fff;\n  cursor: default;\n  position: absolute;\n  width: fit-content;\n  display: inline-block;\n  z-index: 10001;\n  box-shadow: rgb(0 0 0 / 30%) 0px 1px 4px -1px;\n  font-family: \"Helvetica Neue\", Arial, Helvetica, sans-serif;\n  font-size: 12px;\n  line-height: 1.5;\n  user-select: none;\n}\n.mapml-contextmenu[hidden] {\n  display: none;\n}\n.mapml-contextmenu button.mapml-contextmenu-item {\n  background-color: transparent;\n  border: none;\n  border-radius: 0;\n  margin: 0;\n  overflow: hidden;\n  text-align: inherit;\n  text-transform: none;\n  appearance: none;\n  font: inherit;\n  color: #222;\n  font-size: 12px;\n  line-height: 20px;\n  text-decoration: none;\n  padding: 0 12px;\n  border-top: 1px solid transparent;\n  border-bottom: 1px solid transparent;\n  cursor: default;\n  width: 100%;\n  display: block;\n}\n.mapml-contextmenu button.mapml-contextmenu-item:hover {\n  background-color: #f4f4f4;\n  border-top: 1px solid #f0f0f0;\n  border-bottom: 1px solid #f0f0f0;\n}\n.mapml-contextmenu button.mapml-contextmenu-item:disabled {\n  color: #bbb;\n  opacity: 0.3;\n}\n.mapml-contextmenu-item > * {\n  pointer-events: none;\n}\n.mapml-contextmenu-separator {\n  border-bottom: 1px solid #e3e3e3;\n  margin: 5px 0;\n}\n.mapml-contextmenu-item[aria-controls] span::after {\n  content: \">\";\n}\n@supports (list-style-type: disclosure-open) {\n  .mapml-contextmenu-item[aria-controls] span {\n    display: inline-block;\n  }\n  .mapml-contextmenu-item[aria-controls] span::after {\n    content: \"\";\n    display: list-item;\n    list-style-type: disclosure-closed;\n    margin-inline-start: 20px;\n  }\n}\n", HJ = "url(\"data:image/svg+xml,%0A%3Csvg width='26' height='52' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Cg transform='translate(0 -1000.4)'%3E%3Cuse transform='translate(0 26)' width='100%25' height='100%25' xlink:href='%23a'/%3E%3Cuse transform='translate(0 26)' width='100%25' height='100%25' xlink:href='%23b'/%3E%3Cuse transform='translate(0 26)' width='100%25' height='100%25' xlink:href='%23c'/%3E%3Cuse transform='translate(0 26)' width='100%25' height='100%25' xlink:href='%23d'/%3E%3Cpath id='a' transform='translate(0 1000.4)' d='M5 15v6h6v-2H7v-4z' color='%23000' fill='%23000'/%3E%3Cpath id='b' transform='translate(0 1000.4)' d='M21 15v6h-6v-2h4v-4z' color='%23000' fill='%23000'/%3E%3Cpath d='M10 1037.4v4l1 1h4l1-1v-4l-1-1h-4z' color='%23000' fill='%23000'/%3E%3Cpath id='d' d='M5 1011.4v-6h6v2H7v4z' color='%23000' fill='%23000'/%3E%3Cpath id='c' d='M21 1011.4v-6h-6v2h4v4z' color='%23000' fill='%23000'/%3E%3C/g%3E%3C/svg%3E\")", UJ = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M0 0h24v24H0V0z' fill='none'/%3E%3Cpath d='M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z'/%3E%3C/svg%3E\")", WJ = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z'/%3E%3C/svg%3E\")", GJ = `
 /* MapML.js sizes its control buttons at 39 x 40 with a 1px border
    (Leaflet default), and MapLibre defaults to 29 x 29 with a 2px
    box-shadow ring. Split the difference at a uniform 40 x 40 and
@@ -47983,7 +47912,7 @@ var UJ = (e, t) => `${e} (<kbd>${t}</kbd>)`, WJ = /* @__PURE__ */ new Set([
    34 x 68 sprite, position 3px 3px (enter) / 3px -31px (exit). */
 .maplibregl-ctrl-group button.maplibregl-ctrl-fullscreen .maplibregl-ctrl-icon,
 .maplibregl-ctrl-group button.maplibregl-ctrl-shrink .maplibregl-ctrl-icon {
-  background-image: ${qJ};
+  background-image: ${HJ};
   background-repeat: no-repeat;
   background-size: 34px 68px;
 }
@@ -48000,7 +47929,7 @@ var UJ = (e, t) => `${e} (<kbd>${t}</kbd>)`, WJ = /* @__PURE__ */ new Set([
    its own filled 'i' icon. Override to match MapML.js visually. */
 .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
   background-color: #fff;
-  background-image: ${JJ};
+  background-image: ${UJ};
   background-repeat: no-repeat;
   background-position: center;
   background-size: 30px 30px;
@@ -48047,7 +47976,7 @@ var UJ = (e, t) => `${e} (<kbd>${t}</kbd>)`, WJ = /* @__PURE__ */ new Set([
    shape. The OFF-state rule only needs (0,3,1) because MapLibre's
    corresponding rule is also (0,3,1) and ours comes later. */
 .maplibregl-ctrl-group button.maplibregl-ctrl-geolocate .maplibregl-ctrl-icon {
-  background-image: ${YJ};
+  background-image: ${WJ};
   background-repeat: no-repeat;
   background-position: center;
   background-size: 24px 24px;
@@ -48055,7 +47984,7 @@ var UJ = (e, t) => `${e} (<kbd>${t}</kbd>)`, WJ = /* @__PURE__ */ new Set([
 .maplibregl-ctrl-group button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-waiting .maplibregl-ctrl-icon,
 .maplibregl-ctrl-group button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active-error .maplibregl-ctrl-icon,
 .maplibregl-ctrl-group button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-background-error .maplibregl-ctrl-icon {
-  background-image: ${YJ};
+  background-image: ${WJ};
   background-repeat: no-repeat;
   background-position: center;
   background-size: 24px 24px;
@@ -48075,7 +48004,7 @@ var UJ = (e, t) => `${e} (<kbd>${t}</kbd>)`, WJ = /* @__PURE__ */ new Set([
 `;
 //#endregion
 //#region src/core/outerHTML.ts
-function ZJ(e, t) {
+function KJ(e, t) {
 	let n = document.implementation.createHTMLDocument("").importNode(e, !0), r = n.getAttribute("src");
 	r !== null && n.setAttribute("src", new URL(r, t).href);
 	for (let e of n.querySelectorAll("map-link")) {
@@ -48086,7 +48015,7 @@ function ZJ(e, t) {
 }
 //#endregion
 //#region src/core/inputBounds.ts
-function QJ(e, t) {
+function qJ(e, t) {
 	let n = null, r, i, a, o;
 	for (let t of e) {
 		if (t.type !== "location" || t.axis === void 0 || t.min === void 0 || t.max === void 0) continue;
@@ -48114,11 +48043,85 @@ function QJ(e, t) {
 		vMax: o
 	}, t, s);
 }
-function $J(e) {
+function JJ(e) {
 	let t = e.find((e) => e.type === "zoom");
 	return t === void 0 || t.min === void 0 || t.max === void 0 ? null : {
 		minZoom: t.min,
 		maxZoom: t.max
+	};
+}
+//#endregion
+//#region src/core/mapMeta.ts
+var YJ = [
+	"projection",
+	"extent",
+	"cs",
+	"zoom"
+];
+function XJ(e) {
+	return YJ.includes(e);
+}
+function ZJ(e) {
+	let t = {};
+	if (e === null) return t;
+	for (let n of e.split(",")) {
+		let e = n.indexOf("=");
+		if (e <= 0) continue;
+		let r = n.slice(0, e).trim(), i = n.slice(e + 1).trim();
+		r !== "" && (t[r] = i);
+	}
+	return t;
+}
+function QJ(e, t) {
+	let n = ZJ(e), r = null;
+	for (let e of Object.keys(n)) {
+		if (e === "zoom") continue;
+		let t = null;
+		if (e.startsWith("top-left-") ? t = e.slice(9) : e.startsWith("bottom-right-") && (t = e.slice(13)), t === null) continue;
+		let n = NV(t);
+		if (n !== null) {
+			r = n;
+			break;
+		}
+	}
+	if (r === null) return null;
+	let [i, a] = PV(r), o = n[`top-left-${i}`], s = n[`top-left-${a}`], c = n[`bottom-right-${i}`], l = n[`bottom-right-${a}`];
+	if (o === void 0 || s === void 0 || c === void 0 || l === void 0) return null;
+	let u = Number(o), d = Number(s), f = Number(c), p = Number(l);
+	if ([
+		u,
+		d,
+		f,
+		p
+	].some((e) => !Number.isFinite(e))) return null;
+	let m, h = n.zoom;
+	if (h !== void 0) {
+		let e = Number(h);
+		Number.isFinite(e) && (m = e);
+	}
+	if ((r === "TCRS" || r === "TILEMATRIX") && m === void 0) return null;
+	let g = IV({
+		cs: r,
+		hMin: u,
+		hMax: f,
+		vMin: d,
+		vMax: p
+	}, t, m ?? 0);
+	if (g === null) return null;
+	let _ = { bounds: g };
+	return m !== void 0 && (_.zoom = m), _;
+}
+function $J(e) {
+	let t = ZJ(e), n = Number(t.min), r = Number(t.max);
+	if (!Number.isFinite(n) || !Number.isFinite(r)) return null;
+	let i = t.value === void 0 || t.value === "" ? NaN : Number(t.value);
+	return Number.isFinite(i) ? {
+		min: n,
+		max: r,
+		value: i
+	} : {
+		min: n,
+		max: r
 	};
 }
 //#endregion
@@ -48156,7 +48159,7 @@ var eY = class extends HTMLElement {
 		if (this.type !== "zoom") return;
 		if (this.hasAttribute(e)) return this.getAttribute(e) ?? void 0;
 		let t = this.parentElement?.querySelector("map-meta[name=zoom]");
-		if (t) return kH(t.getAttribute("content"))[e];
+		if (t) return ZJ(t.getAttribute("content"))[e];
 		let n = this.getLayerEl()?.extent?.zoom;
 		return (e === "min" ? n?.minZoom : n?.maxZoom)?.toString();
 	}
@@ -48180,10 +48183,10 @@ var eY = class extends HTMLElement {
 		return s !== null && (e.value = s), e;
 	}
 	getMapEl() {
-		return rU(this);
+		return QH(this);
 	}
 	getLayerEl() {
-		return QH(this, "map-layer");
+		return qH(this, "map-layer");
 	}
 };
 function tY(e, t) {
@@ -48690,15 +48693,15 @@ function BY(e) {
 	return t === null ? null : rY(t.getAttribute("content"));
 }
 function VY(e) {
-	let t = e.closest($H)?.getAttribute("projection");
-	return t != null && HH(t) ? t : "OSMTILE";
+	let t = e.closest(JH)?.getAttribute("projection");
+	return t != null && LH(t) ? t : "OSMTILE";
 }
 function HY(e) {
 	let t = e.querySelector(":scope > map-meta[name=\"extent\"]");
 	if (t === null) return null;
 	let n = t.getAttribute("content");
 	if (n === null) return null;
-	let r = VY(e), i = AH(n, r);
+	let r = VY(e), i = QJ(n, r);
 	if (i === null) return null;
 	let [a, o] = i.bounds.min, [s, c] = i.bounds.max;
 	if (UY(n)) {
@@ -48838,10 +48841,10 @@ var ZY = class extends HTMLElement {
 	#r;
 	#i = null;
 	get viewer() {
-		return this.#e ?? rU(this);
+		return this.#e ?? QH(this);
 	}
 	get parentLayer() {
-		return this.#t ?? ZH(this, (e) => e instanceof N7);
+		return this.#t ?? KH(this, (e) => e instanceof N7);
 	}
 	get zoom() {
 		let e = this.getAttribute("zoom");
@@ -48850,7 +48853,7 @@ var ZY = class extends HTMLElement {
 			if (Number.isFinite(t)) return t;
 		}
 		if ((this.parentNode instanceof ShadowRoot ? this.parentNode.host : this.parentNode)?.nodeName === "MAP-LINK") {
-			let e = kH(aU(this, "zoom")?.getAttribute("content") ?? null);
+			let e = ZJ(eU(this, "zoom")?.getAttribute("content") ?? null);
 			for (let t of [e.value, e.max]) if (t !== void 0 && t !== "" && Number.isFinite(Number(t))) return Number(t);
 		}
 		return this.#r ?? this.viewer?.zoom ?? 0;
@@ -48865,9 +48868,9 @@ var ZY = class extends HTMLElement {
 			let t = Number(e);
 			if (Number.isFinite(t)) return t;
 		}
-		let t = aU(this, "zoom");
+		let t = eU(this, "zoom");
 		if (t !== null) {
-			let e = jH(t.getAttribute("content"));
+			let e = $J(t.getAttribute("content"));
 			if (e !== null) return e.min;
 		}
 		return 0;
@@ -48882,9 +48885,9 @@ var ZY = class extends HTMLElement {
 			let t = Number(e);
 			if (Number.isFinite(t)) return t;
 		}
-		let t = aU(this, "zoom");
+		let t = eU(this, "zoom");
 		if (t !== null) {
-			let e = jH(t.getAttribute("content"));
+			let e = $J(t.getAttribute("content"));
 			if (e !== null) return e.max;
 		}
 		return VV(this.viewer?.projection ?? "OSMTILE");
@@ -48909,7 +48912,7 @@ var ZY = class extends HTMLElement {
 	get cs() {
 		let e = this.geometryEl, t = rY(e?.getAttribute("cs"));
 		if (t !== null) return t;
-		let n = aU(this, "cs");
+		let n = eU(this, "cs");
 		if (n !== null) {
 			let e = rY(n.getAttribute("content"));
 			if (e !== null) return e;
@@ -48953,7 +48956,7 @@ var ZY = class extends HTMLElement {
 				for (let e of hY(t, this.cs, r, l, i)) {
 					let t = {
 						...n,
-						...QW(e.style ?? null)
+						...qW(e.style ?? null)
 					};
 					if (e.className !== null) {
 						let n = e.className.trim().split(/\s+/).filter((e) => e !== "");
@@ -49029,7 +49032,7 @@ var ZY = class extends HTMLElement {
 		this.viewer?.renderer.blurFeature(this);
 	}
 	connectedCallback() {
-		this.closest("[data-moving]") || (this.#e = rU(this), this.#r = this.#e?.zoom, this.#t = QH(this, "map-layer"), this.#n = !0, this.#t?.registerFeature(this), this.#i || (this.#i = new MutationObserver(() => {
+		this.closest("[data-moving]") || (this.#e = QH(this), this.#r = this.#e?.zoom, this.#t = qH(this, "map-layer"), this.#n = !0, this.#t?.registerFeature(this), this.#i || (this.#i = new MutationObserver(() => {
 			this.#t?.notifyFeaturesChanged();
 		}), this.#i.observe(this, {
 			subtree: !0,
@@ -49355,7 +49358,7 @@ function yX(e, t, n, r, i, a) {
 		return null;
 	}
 	if (o.querySelector("parsererror") || o.querySelector("mapml-, map-body") === null) return null;
-	let s = rY(o.querySelector("map-meta[name=\"cs\"]")?.getAttribute("content") ?? null) ?? a ?? "gcrs", c = jH(o.querySelector("map-meta[name=\"zoom\"]")?.getAttribute("content") ?? null);
+	let s = rY(o.querySelector("map-meta[name=\"cs\"]")?.getAttribute("content") ?? null) ?? a ?? "gcrs", c = $J(o.querySelector("map-meta[name=\"zoom\"]")?.getAttribute("content") ?? null);
 	return Array.from(o.querySelectorAll("map-feature")).map((e) => bX(e, t, n, s, r, i, c));
 }
 function bX(e, t, n, r, i, a, o = null) {
@@ -49520,14 +49523,14 @@ var AX = /* @__PURE__ */ new WeakMap(), jX = class extends HTMLElement {
 		return `${this.zoom}/${this.col}/${this.row}`;
 	}
 	get gcrsBounds() {
-		let e = rU(this)?.projection ?? "OSMTILE", [t, n] = AV(e, this.col, this.row, this.zoom), [r, i] = AV(e, this.col + 1, this.row + 1, this.zoom);
+		let e = QH(this)?.projection ?? "OSMTILE", [t, n] = AV(e, this.col, this.row, this.zoom), [r, i] = AV(e, this.col + 1, this.row + 1, this.zoom);
 		return BV(e, {
 			min: [t, i],
 			max: [r, n]
 		});
 	}
 	get extent() {
-		let e = rU(this);
+		let e = QH(this);
 		if (!this.isConnected || !e) return null;
 		let t = e.projection ?? "OSMTILE", n = this.zoom, [r, i] = AV(t, this.col, this.row, n), [a, o] = AV(t, this.col + 1, this.row + 1, n);
 		return HV({
@@ -49557,8 +49560,8 @@ var AX = /* @__PURE__ */ new WeakMap(), jX = class extends HTMLElement {
 		super.setAttribute(e, t);
 	}
 	connectedCallback() {
-		let e = Number(rU(this)?.zoom);
-		this.#r = MX(super.getAttribute("zoom"), Number.isFinite(e) ? e : 0), this.#t = MX(super.getAttribute("row"), 0), this.#n = MX(super.getAttribute("col"), 0), this.#e = !0, this.#i = ZH(this, kX), this.#i?.registerMapTile(this);
+		let e = Number(QH(this)?.zoom);
+		this.#r = MX(super.getAttribute("zoom"), Number.isFinite(e) ? e : 0), this.#t = MX(super.getAttribute("row"), 0), this.#n = MX(super.getAttribute("col"), 0), this.#e = !0, this.#i = KH(this, kX), this.#i?.registerMapTile(this);
 	}
 	disconnectedCallback() {
 		let e = this.#i;
@@ -56558,7 +56561,7 @@ function Mre(e) {
 var u7 = 0, Nre = 0;
 function d7(e, t) {
 	let n = t.find((e) => e.type === "zoom") ?? e.find((e) => e.type === "zoom");
-	return n === void 0 ? null : $J([n]);
+	return n === void 0 ? null : JJ([n]);
 }
 function f7(e, t, n) {
 	let r = 2 ** n, i = Math.floor((e + 180) / 360 * r), a = t * Math.PI / 180;
@@ -56651,13 +56654,13 @@ var b7 = `map-link[rel="stylesheet"][type="${g7}"]:not([disabled])`, x7 = class 
 		e === "" || e == null ? this.removeAttribute("media") : this.setAttribute("media", e);
 	}
 	get viewer() {
-		return this.#A ?? rU(this);
+		return this.#A ?? QH(this);
 	}
 	get parentExtent() {
-		return this.#j ?? ZH(this, (e) => e instanceof F7);
+		return this.#j ?? KH(this, (e) => e instanceof F7);
 	}
 	get parentLayer() {
-		return ZH(this, (e) => e instanceof N7);
+		return KH(this, (e) => e instanceof N7);
 	}
 	getMapEl() {
 		return this.viewer;
@@ -56684,7 +56687,7 @@ var b7 = `map-link[rel="stylesheet"][type="${g7}"]:not([disabled])`, x7 = class 
 		if (t === null) return null;
 		let n = t.units, r = this.parentLayer, i = t.getInputs(), a = rX(this.tref);
 		if (a.some((e) => !i.some((t) => t.name === e))) return null;
-		let o = a.length === 0 ? i : i.filter((e) => a.includes(e.name)), s = QJ(o, n);
+		let o = a.length === 0 ? i : i.filter((e) => a.includes(e.name)), s = qJ(o, n);
 		if (s === null) {
 			let e = t.extentMeta;
 			if (e !== null) s = e.bounds;
@@ -56717,7 +56720,7 @@ var b7 = `map-link[rel="stylesheet"][type="${g7}"]:not([disabled])`, x7 = class 
 		if (t === null) return !1;
 		let n = this.viewer, r = n?.extent;
 		if (r == null || !n.renderer.map) return !1;
-		let i = pU(n.renderer.getZoom());
+		let i = cU(n.renderer.getZoom());
 		return i < t.zoom.minZoom || i > t.zoom.maxZoom ? !1 : KV({
 			min: [t.topLeft.pcrs.horizontal, t.bottomRight.pcrs.vertical],
 			max: [t.bottomRight.pcrs.horizontal, t.topLeft.pcrs.vertical]
@@ -56730,7 +56733,7 @@ var b7 = `map-link[rel="stylesheet"][type="${g7}"]:not([disabled])`, x7 = class 
 		if (this.disabled) return !1;
 		let n = this.viewer, r = this.extent;
 		if (!n || r === null) return !1;
-		let i = pU(n.renderer.getZoom());
+		let i = cU(n.renderer.getZoom());
 		if (i < r.zoom.minZoom || i > r.zoom.maxZoom) return !1;
 		let [a, o] = EV(n.projection, e, t), s = WV(r);
 		return s.min[0] <= a && a <= s.max[0] && s.min[1] <= o && o <= s.max[1];
@@ -56747,7 +56750,7 @@ var b7 = `map-link[rel="stylesheet"][type="${g7}"]:not([disabled])`, x7 = class 
 		});
 	}
 	connectedCallback() {
-		this.closest("[data-moving]") || (this.#A = rU(this), this.#j = QH(this, "map-extent"), this.#n = !0, this.#R(), this.media !== "" && this.#ge(this.media));
+		this.closest("[data-moving]") || (this.#A = QH(this), this.#j = qH(this, "map-extent"), this.#n = !0, this.#R(), this.media !== "" && this.#ge(this.media));
 	}
 	disconnectedCallback() {
 		this.closest("[data-moving]") || (this.#n = !1, this.#_e(), this.#ve(), this.#A = null, this.#j = null);
@@ -56808,7 +56811,7 @@ var b7 = `map-link[rel="stylesheet"][type="${g7}"]:not([disabled])`, x7 = class 
 	}
 	#z() {
 		let e = this.parentExtent?.getInputs().find((e) => e.type === "zoom");
-		return Uq(e?.step);
+		return Rq(e?.step);
 	}
 	#B(e) {
 		let t = this.#z();
@@ -56826,7 +56829,7 @@ var b7 = `map-link[rel="stylesheet"][type="${g7}"]:not([disabled])`, x7 = class 
 			maxNativeZoom: e.maxNativeZoom ?? e.maxZoom,
 			step: this.#z()
 		};
-		return Hq(t, e.minZoom, e.maxZoom) ? {} : { tileZoom: t };
+		return Lq(t, e.minZoom, e.maxZoom) ? {} : { tileZoom: t };
 	}
 	get #U() {
 		return this.rel === "tile" && !this.hasAttribute("tref");
@@ -57028,7 +57031,7 @@ var b7 = `map-link[rel="stylesheet"][type="${g7}"]:not([disabled])`, x7 = class 
 		for (let e of this.#m.values()) e.forEach((e, t) => {
 			e && (n[t] ??= []).push(...e);
 		});
-		let r = !1, i = this.parentLayer, a = i ? ZW([...i.featureStyleRules(), ...this.#Y()]) : void 0, o = this.#f;
+		let r = !1, i = this.parentLayer, a = i ? KW([...i.featureStyleRules(), ...this.#Y()]) : void 0, o = this.#f;
 		for (let e = 0; e < Math.max(n.length, o.length); e++) {
 			let i = n[e] ?? [], s = o[e];
 			if (s === void 0) {
@@ -57057,13 +57060,13 @@ var b7 = `map-link[rel="stylesheet"][type="${g7}"]:not([disabled])`, x7 = class 
 		let r = this.#te(e, n);
 		if (r === null) return;
 		let [i, a, o, s] = r;
-		for (let e = i; e <= o; e++) for (let r = a; r <= s; r++) iK(t, n, e, r);
+		for (let e = i; e <= o; e++) for (let r = a; r <= s; r++) $G(t, n, e, r);
 	}
 	#ee(e) {
 		let t = Math.floor(this.viewer?.renderer.toMapmlZoom(e.getZoom(), 0) ?? NaN);
 		if (!Number.isFinite(t) || t < 0) return null;
 		let { tileZoom: n } = this.#H();
-		return n ? Vq(t, n) : t;
+		return n ? Iq(t, n) : t;
 	}
 	#te(e, t) {
 		let [n, r, i, a] = this.#ne(e, t), o = this.extent, s = o?.topLeft.tilematrix[t], c = o?.bottomRight.tilematrix[t];
@@ -57083,7 +57086,7 @@ var b7 = `map-link[rel="stylesheet"][type="${g7}"]:not([disabled])`, x7 = class 
 	}
 	#ne(e, t) {
 		let n = this.viewer, r = n.projection;
-		if (WH(r)) {
+		if (zH(r)) {
 			let n = e.getBounds(), [r, i] = f7(n.getWest(), n.getNorth(), t), [a, o] = f7(n.getEast(), n.getSouth(), t);
 			return [
 				r,
@@ -57566,13 +57569,13 @@ var b7 = `map-link[rel="stylesheet"][type="${g7}"]:not([disabled])`, x7 = class 
 		if (e === null) return {};
 		let t = e.getInputs(), n = rX(this.tref), r = n.length === 0 ? t : t.filter((e) => n.includes(e.name)), i = {}, a = e.zoomMeta, o = this.parentLayer?.zoomMeta ?? null, s = d7(t, r);
 		a === null ? o === null ? s !== null && (i.minzoom = s.minZoom, i.maxzoom = s.maxZoom) : (i.minzoom = o.min, i.maxzoom = o.max) : (i.minzoom = a.min, i.maxzoom = a.max);
-		let c = dU(e.units);
+		let c = oU(e.units);
 		if (c !== null) i.minzoom !== void 0 && (i.minzoom += c), i.maxzoom !== void 0 && (i.maxzoom += c);
 		else {
 			let t = gV(e.units).resolutions.length - 1, n = (e) => Math.min(t, Math.max(0, e));
-			i.minzoom !== void 0 && (i.minzoom = sG(e.units, n(i.minzoom), 256, !1)), i.maxzoom !== void 0 && (i.maxzoom = sG(e.units, n(i.maxzoom), 256, !0));
+			i.minzoom !== void 0 && (i.minzoom = nG(e.units, n(i.minzoom), 256, !1)), i.maxzoom !== void 0 && (i.maxzoom = nG(e.units, n(i.maxzoom), 256, !0));
 		}
-		let l = QJ(r, e.units) ?? e.extentMeta?.bounds ?? this.parentLayer?.extentMeta?.bounds ?? (WH(e.units) ? null : LV(e.units));
+		let l = qJ(r, e.units) ?? e.extentMeta?.bounds ?? this.parentLayer?.extentMeta?.bounds ?? (zH(e.units) ? null : LV(e.units));
 		return l !== null && (i.bounds = BV(e.units, l)), i;
 	}
 	#be(e, t) {
@@ -57611,8 +57614,8 @@ function C7(e) {
 }
 function w7(e, t, n) {
 	let r = n ?? e.renderer.getZoom(), i = t.getContainer(), a = e.projection;
-	if (!WH(a) || n !== void 0) {
-		let t = e.renderer.getViewPcrsBounds(n === void 0 ? {} : { zoom: n }), o = WH(a), s = (e, t) => {
+	if (!zH(a) || n !== void 0) {
+		let t = e.renderer.getViewPcrsBounds(n === void 0 ? {} : { zoom: n }), o = zH(a), s = (e, t) => {
 			let [n, r] = DV(a, e, t);
 			return o ? [n, Math.max(-aV, Math.min(aV, r))] : [n, r];
 		}, [c, l] = s(t.min[0], t.min[1]), [u, d] = s(t.max[0], t.max[1]);
@@ -57764,7 +57767,7 @@ function j7(e, t) {
 }
 //#endregion
 //#region src/core/mapml/MapmlLayerGroup.ts
-var M7 = class extends KU {
+var M7 = class extends VU {
 	#e;
 	#t;
 	#n;
@@ -57843,7 +57846,7 @@ var M7 = class extends KU {
 		return this.shadowRoot ?? this.attachShadow({ mode: "open" });
 	}
 	get viewer() {
-		return this.#s ?? rU(this);
+		return this.#s ?? QH(this);
 	}
 	get contentRoot() {
 		return this.hasAttribute("src") && this.shadowRoot ? this.shadowRoot : this;
@@ -57903,12 +57906,12 @@ var M7 = class extends KU {
 		return this.baseURI;
 	}
 	get extentMeta() {
-		let e = iU(this.contentRoot, "extent");
-		return e === null ? null : AH(e.content, this.viewer?.projection ?? "OSMTILE");
+		let e = $H(this.contentRoot, "extent");
+		return e === null ? null : QJ(e.content, this.viewer?.projection ?? "OSMTILE");
 	}
 	get zoomMeta() {
-		let e = iU(this.contentRoot, "zoom");
-		return e === null ? null : jH(e.content);
+		let e = $H(this.contentRoot, "zoom");
+		return e === null ? null : $J(e.content);
 	}
 	get extent() {
 		let e = this.viewer?.projection;
@@ -58066,7 +58069,7 @@ var M7 = class extends KU {
 	async #F() {
 		let e = this.viewer;
 		if (!e || (await e.whenReady(), !this.isConnected || this.viewer !== e) || this.#t.length === 0) return;
-		let t = ZW(this.featureStyleRules({ warn: !0 }));
+		let t = KW(this.featureStyleRules({ warn: !0 }));
 		for (let { handle: e } of this.#t) e.setStyle(t);
 	}
 	featureStyleRules({ warn: e = !1 } = {}) {
@@ -58076,7 +58079,7 @@ var M7 = class extends KU {
 			let r = e instanceof Node ? e : e.node;
 			r?.isConnected ? t.push([e, r]) : n.push(e);
 		}
-		t.sort(([, e], [, t]) => tU(e, t));
+		t.sort(([, e], [, t]) => XH(e, t));
 		let r = [];
 		for (let i of [...t.map(([e]) => e), ...n]) {
 			let t = l7(i.cssText);
@@ -58264,14 +58267,14 @@ var M7 = class extends KU {
 		});
 	}
 	getOuterHTML() {
-		return ZJ(this, this.baseURI);
+		return KJ(this, this.baseURI);
 	}
 	mapml2geojson(e = {}) {
 		return EY(this, e);
 	}
 	connectedCallback() {
 		if (this.hasAttribute("data-moving")) return;
-		this.#g = !0, this.#s = this.closest($H), this.#s?.registerLayer(this), this.addEventListener("changestyle", this.#o);
+		this.#g = !0, this.#s = this.closest(JH), this.#s?.registerLayer(this), this.addEventListener("changestyle", this.#o);
 		let e = this.#s?.renderer.root;
 		if (e && !e.hasLayer(this.#e) && e.addLayer(this.#e), this.#e.setChecked(this.checked), this.validateDisabled(), this.hasAttribute("src")) this.#V();
 		else {
@@ -58327,7 +58330,7 @@ var M7 = class extends KU {
 	*#R() {
 		let e = this.viewer, t = e?.viewPcrsBounds() ?? null;
 		if (!e || t === null) return;
-		let n = pU(e.renderer.getZoom());
+		let n = cU(e.renderer.getZoom());
 		for (let r of this.#z(e.projection)) yield r.pcrs !== null && n >= r.minZoom && n <= r.maxZoom && KV(r.pcrs, t);
 	}
 	drawnPcrsBounds() {
@@ -58589,7 +58592,7 @@ var M7 = class extends KU {
 		}
 		if (i === null) {
 			let e = this.viewer;
-			return e && e.layers.length === 1 && HH(r) ? (console.log(`Changing map projection to match layer: ${r}`), e.projection = r, !0) : (t !== null && console.warn(`<map-layer src>: projection mismatch (map=${n}, layer=${r}) with no matching <map-link rel="alternate" projection="${n}">; rendering in the native projection may produce garbage`), !1);
+			return e && e.layers.length === 1 && LH(r) ? (console.log(`Changing map projection to match layer: ${r}`), e.projection = r, !0) : (t !== null && console.warn(`<map-layer src>: projection mismatch (map=${n}, layer=${r}) with no matching <map-link rel="alternate" projection="${n}">; rendering in the native projection may produce garbage`), !1);
 		}
 		if (this.#T += 1, this.#T > e.#E) return console.warn(`<map-layer src>: alternate re-fetch loop aborted after ${e.#E} redirects starting from ${t}`), this.#T = 0, !1;
 		let o = i.getAttribute("href"), s = t === null ? this.baseURI : new URL(t, this.baseURI).href, c = new URL(o, s).href;
@@ -58683,14 +58686,14 @@ var P7 = class extends HTMLElement {
 		return this.#e;
 	}
 	get viewer() {
-		return this.#r ?? rU(this);
+		return this.#r ?? QH(this);
 	}
 	get parentLayer() {
-		return this.#i ?? ZH(this, (e) => e instanceof N7);
+		return this.#i ?? KH(this, (e) => e instanceof N7);
 	}
 	get units() {
 		let e = this.getAttribute("units") ?? "OSMTILE";
-		return HH(e) ? e : "OSMTILE";
+		return LH(e) ? e : "OSMTILE";
 	}
 	get checked() {
 		return this.hasAttribute("checked");
@@ -58728,18 +58731,18 @@ var P7 = class extends HTMLElement {
 	}
 	get extentMeta() {
 		let e = this.querySelector(":scope > map-meta[name=\"extent\"]");
-		return e === null ? null : AH(e.content, this.units);
+		return e === null ? null : QJ(e.content, this.units);
 	}
 	get zoomMeta() {
 		let e = this.querySelector(":scope > map-meta[name=\"zoom\"]");
-		return e === null ? null : jH(e.content);
+		return e === null ? null : $J(e.content);
 	}
 	get pcrsBounds() {
-		let e = QJ(this.getInputs(), this.units), t = this.extentMeta?.bounds ?? null;
+		let e = qJ(this.getInputs(), this.units), t = this.extentMeta?.bounds ?? null;
 		return e !== null && t !== null ? GV(t, e) : e ?? t;
 	}
 	get zoomRange() {
-		let e = $J(this.getInputs()), t = this.zoomMeta ?? this.parentLayer?.zoomMeta ?? null, n = t === null ? e : {
+		let e = JJ(this.getInputs()), t = this.zoomMeta ?? this.parentLayer?.zoomMeta ?? null, n = t === null ? e : {
 			minZoom: t.min,
 			maxZoom: t.max
 		};
@@ -58799,7 +58802,7 @@ var P7 = class extends HTMLElement {
 		});
 	}
 	getOuterHTML() {
-		return ZJ(this, this.baseURI);
+		return KJ(this, this.baseURI);
 	}
 	getMapEl() {
 		return this.viewer;
@@ -58810,19 +58813,19 @@ var P7 = class extends HTMLElement {
 	getMeta(e) {
 		let t = e.toLowerCase();
 		if (t !== "zoom" && t !== "extent" && t !== "cs") return null;
-		let n = iU(this, t);
+		let n = $H(this, t);
 		if (n !== null) return n;
 		let r = this.parentLayer;
-		return r === null ? null : iU(r.contentRoot, t);
+		return r === null ? null : $H(r.contentRoot, t);
 	}
 	connectedCallback() {
 		if (this.closest("[data-moving]")) return;
 		let e = this.getAttribute("units") || "OSMTILE";
-		HH(e) || UH(e).then(() => {
+		LH(e) || RH(e).then(() => {
 			this.isConnected && (this.#s(), this.#i?.validateDisabled(), this.#e.setDisabled(this.disabled));
 		}, () => {
 			this.isConnected && reportError(/* @__PURE__ */ Error(`Undefined projection:${e}`));
-		}), this.#r = rU(this), this.#i = QH(this, "map-layer");
+		}), this.#r = QH(this), this.#i = qH(this, "map-layer");
 		let t = this.#i?.group ?? this.#r?.renderer.root;
 		t && !t.hasLayer(this.#e) && t.addLayer(this.#e), this.#i?.notifyContentChanged(), this.#s(), this.#i?.validateDisabled(), this.#e.setChecked(this.checked), this.#e.setDisabled(this.disabled);
 	}
@@ -59001,7 +59004,7 @@ var P7 = class extends HTMLElement {
 	}
 	#v(e, t) {
 		let n = document.createElement("button");
-		return n.type = "button", n.className = "mapml-contextmenu-item", n.setAttribute("role", "menuitem"), n.dataset.id = t.id, n.tabIndex = -1, n.innerHTML = UJ(t.label, t.kbd), n.addEventListener("click", () => {
+		return n.type = "button", n.className = "mapml-contextmenu-item", n.setAttribute("role", "menuitem"), n.dataset.id = t.id, n.tabIndex = -1, n.innerHTML = RJ(t.label, t.kbd), n.addEventListener("click", () => {
 			t.run(), this.close();
 		}), e.appendChild(n), {
 			el: n,
@@ -59303,7 +59306,7 @@ var P7 = class extends HTMLElement {
 			[r, n],
 			[t, n]
 		], s = [];
-		if (WH(e)) for (let [t, n] of o) s.push(DV(e, t, n));
+		if (zH(e)) for (let [t, n] of o) s.push(DV(e, t, n));
 		else o.forEach(([t, n], r) => {
 			let [i, a] = o[(r + 1) % o.length];
 			for (let r = 0; r < 32; r++) {
@@ -59362,7 +59365,7 @@ var P7 = class extends HTMLElement {
 			return;
 		}
 		let n = this.#_(t), r = this.#e.projection, i, a, o, s, c, l;
-		if (WH(r)) {
+		if (zH(r)) {
 			let e = (e, t) => {
 				let [r, i] = xV(e, t), a = CV(r, i, n);
 				return [Math.floor(a.horizontal / 256), Math.floor(a.vertical / 256)];
@@ -59389,7 +59392,7 @@ var P7 = class extends HTMLElement {
 	}
 	#x(e) {
 		if (!this.#t || this.#e.contextMenuOpen) return;
-		let { lng: t, lat: n } = e.lngLat, r = this.#e.projection, i = jV(r), a = this.#_(e.target), [o, s] = EV(r, t, n), c = WH(r) ? null : this.#e.renderer.getViewPcrsBounds();
+		let { lng: t, lat: n } = e.lngLat, r = this.#e.projection, i = jV(r), a = this.#_(e.target), [o, s] = EV(r, t, n), c = zH(r) ? null : this.#e.renderer.getViewPcrsBounds();
 		if (c !== null) {
 			let { clientWidth: i, clientHeight: a } = e.target.getContainer();
 			o = c.min[0] + e.point.x / i * (c.max[0] - c.min[0]), s = c.max[1] - e.point.y / a * (c.max[1] - c.min[1]), [t, n] = DV(r, o, s);
@@ -61965,7 +61968,7 @@ var nae = `<img src="data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAA
 		"featureindex"
 	];
 	static HISTORY_LIMIT = 64;
-	#e = new pJ();
+	#e = new cJ();
 	#t = null;
 	#n = null;
 	#r = !1;
@@ -62032,18 +62035,18 @@ var nae = `<img src="data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAA
 :host(mapml-viewer[frameborder="0"]) { border-width: 0; }
 :host(mapml-viewer[hidden]) { display: none !important; }
 .container { position: absolute; inset: 0; }
-${gJ}
-${vJ}
-${SJ}
-${wJ}
-${EJ}
-${MJ}
-${KJ}
-${XJ}
+${dJ}
+${pJ}
+${_J}
+${yJ}
+${xJ}
+${DJ}
+${VJ}
+${GJ}
 ${pie}
 ${mie}
 ${hie}
-${TU}
+${bU}
 ${vie}
 ${eie}
 ${iie}
@@ -62058,7 +62061,7 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 	connectedCallback() {
 		if (this.#r || this.#s) return;
 		let e = this.getAttribute("projection");
-		if (e === null || HH(e)) {
+		if (e === null || LH(e)) {
 			this.#W();
 			return;
 		}
@@ -62069,9 +62072,9 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 		this.#r = !0, this.#F = this.outerHTML, this._initShadowRoot(), this.setAttribute("role", "application"), this.#_ = new tie(this.getAttribute("controlslist"), this, "controlslist", nie);
 		let e = this.getAttribute("projection");
 		e !== null && this.#Z(e);
-		let t = e !== null && HH(e) ? e : "OSMTILE", n = this.#ee();
+		let t = e !== null && LH(e) ? e : "OSMTILE", n = this.#ee();
 		this.#b = n;
-		let r = qH(n), i = this.getAttribute("pitch"), a = i === null ? r.defaultPitch : Number(i), o = this.getAttribute("bearing"), s = o === null ? 0 : Number(o);
+		let r = HH(n), i = this.getAttribute("pitch"), a = i === null ? r.defaultPitch : Number(i), o = this.getAttribute("bearing"), s = o === null ? 0 : Number(o);
 		this.#c = t;
 		let c = {
 			container: this.#n,
@@ -62089,15 +62092,15 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 				let n = e.featureEl instanceof ZY ? e.featureEl.parentLayer : null;
 				e.featureEl instanceof ZY && qY(e.featureEl, t.linkHref) && n?.notifyFeaturesChanged(), XY(this, n, t);
 			}
-		}, l = this.#xe();
-		l !== null && (c.minZoom = l.min, c.maxZoom = l.max), this.#e.init(c), this.#X("width"), this.#X("height"), this.#o = this.#ye(), this.#Oe(), this.#Fe(), this.#qe(), this.#ie(), this.#Ie(), this.#Le(), nH.options.announceMovement && this.#Be(), this.#ke(), this.#Xe(), this.hasAttribute("static") && this.#e.whenReady().then(() => this.#Xe()), this.#H = this.hasAttribute("featureindex"), this.#V = this.hasAttribute("featureindex"), this.#e.whenReady().then(() => this.#q());
+		};
+		this.#e.init(c), this.#X("width"), this.#X("height"), this.#o = this.#ye(), this.#Ee(), this.#Ne(), this.#Ge(), this.#ie(), this.#Pe(), this.#Fe(), nH.options.announceMovement && this.#Re(), this.#De(), this.#Je(), this.hasAttribute("static") && this.#e.whenReady().then(() => this.#Je()), this.#H = this.hasAttribute("featureindex"), this.#V = this.hasAttribute("featureindex"), this.#e.whenReady().then(() => this.#q());
 	}
 	disconnectedCallback() {
 		if (!this.#r) {
 			this.#s = null;
 			return;
 		}
-		this.#Ye(), this.#ne(), this.#C.clear(), this.#ae(), this.#ze(), this.#Re(), this.#Ve(), this.#B?.destroy(), this.#B = null, this.#h?.destroy(), this.#h = null, this.#g?.disable(), this.#g = null, this.#M?.disconnect(), this.#M = null, this.#N = null, this.#P = null, this.#e.destroy(), this.#o = null, this.#u = !1, this.#v = [], this.#y = -1, this.#x = 0, this.#b = "map", this.#a = !1, this.#r = !1;
+		this.#qe(), this.#ne(), this.#C.clear(), this.#ae(), this.#Le(), this.#Ie(), this.#ze(), this.#B?.destroy(), this.#B = null, this.#h?.destroy(), this.#h = null, this.#g?.disable(), this.#g = null, this.#M?.disconnect(), this.#M = null, this.#N = null, this.#P = null, this.#e.destroy(), this.#o = null, this.#u = !1, this.#v = [], this.#y = -1, this.#x = 0, this.#b = "map", this.#a = !1, this.#r = !1;
 	}
 	attributeChangedCallback(e, t, n) {
 		if (!this.#r) {
@@ -62105,18 +62108,18 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 			return;
 		}
 		if (!(e === "lat" || e === "lon" || e === "zoom" || e === "bearing" || e === "pitch")) {
-			if (e === "controls") t !== null && n === null ? this.#je() : t === null && n !== null && this.#Me();
-			else if (e === "controlslist") this.#_ && !this.#_.valueSet && (this.#_.value = n), this.#Ae();
+			if (e === "controls") t !== null && n === null ? this.#ke() : t === null && n !== null && this.#Ae();
+			else if (e === "controlslist") this.#_ && !this.#_.valueSet && (this.#_.value = n), this.#Oe();
 			else if (e === "projection") {
 				if (t !== n) {
 					let e = n === null ? Promise.resolve() : this.whenProjectionDefined(n).catch(() => this.#Z(n));
 					this.#l = this.#l.then(() => e).then(() => this.#Q()).catch((e) => console.error(e));
 				}
 			} else if (e === "view") {
-				let e = n !== null && KH(n) ? this.#$(n) : "map";
-				n !== null && !KH(n) && console.warn(`Undefined view: ${n}; falling back to "map".`), e !== this.#b && this.setView({ view: e });
+				let e = n !== null && VH(n) ? this.#$(n) : "map";
+				n !== null && !VH(n) && console.warn(`Undefined view: ${n}; falling back to "map".`), e !== this.#b && this.setView({ view: e });
 			} else if (e === "width" || e === "height") this.#X(e);
-			else if (e === "static") this.#Xe();
+			else if (e === "static") this.#Je();
 			else if (e === "featureindex") {
 				if (this.#U) return;
 				let e = n !== null;
@@ -62190,7 +62193,7 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 	}
 	get projection() {
 		let e = this.getAttribute("projection");
-		return e !== null && HH(e) ? e : "OSMTILE";
+		return e !== null && LH(e) ? e : "OSMTILE";
 	}
 	set projection(e) {
 		e && this.whenProjectionDefined(e).then(() => this.setAttribute("projection", e)).catch(() => {
@@ -62270,10 +62273,10 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 		if (!t) return;
 		let n = e.view !== void 0 && e.view !== this.#b, r = e.zoom ?? this.#e.getZoom();
 		if (e.view !== void 0) {
-			let t = KH(e.view) ? this.#$(e.view) : "map";
+			let t = VH(e.view) ? this.#$(e.view) : "map";
 			this.#_e(t);
 		}
-		let i = qH(this.#b), a = t.getCenter(), o = e.lat ?? a.lat, s = {
+		let i = HH(this.#b), a = t.getCenter(), o = e.lat ?? a.lat, s = {
 			center: [e.lon ?? a.lng, o],
 			zoom: this.#e.toNativeZoom(r, o)
 		};
@@ -62310,8 +62313,8 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 	viewSource() {
 		let e = this.#F ?? this.outerHTML, t;
 		try {
-			let n = new DOMParser().parseFromString(e, "text/html").querySelector($H);
-			t = n === null ? e : PH(n);
+			let n = new DOMParser().parseFromString(e, "text/html").querySelector(JH);
+			t = n === null ? e : kH(n);
 		} catch {
 			t = e;
 		}
@@ -62331,7 +62334,7 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 		return hV(e);
 	}
 	whenProjectionDefined(e) {
-		return UH(e);
+		return RH(e);
 	}
 	#X(e) {
 		let t = this.getAttribute(e);
@@ -62342,7 +62345,7 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 		n !== void 0 && (t === null ? n.style.removeProperty(e) : n.style.setProperty(e, `${t}px`));
 	}
 	#Z(e) {
-		HH(e) || console.warn(`Undefined projection: ${e}`);
+		LH(e) || console.warn(`Undefined projection: ${e}`);
 	}
 	async #Q() {
 		await this.whenReady();
@@ -62359,40 +62362,35 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 		} finally {
 			this.#u = !1;
 		}
-		this.#g?.enabled && (this.#g.disable(), this.#g.enable()), this.#v = [this.#Se()], this.#y = 0, this.#x = 0, this.#De(), setTimeout(() => this.dispatchEvent(new CustomEvent("map-projectionchange")), 0);
+		this.#g?.enabled && (this.#g.disable(), this.#g.enable()), this.#v = [this.#be()], this.#y = 0, this.#x = 0, this.#Te(), setTimeout(() => this.dispatchEvent(new CustomEvent("map-projectionchange")), 0);
 	}
 	#$(e) {
 		let t = this.projection;
-		return JH(e, t) ? e : (console.warn(`view="${e}" needs projection="OSMTILE"; drawing projection="${t}" as a flat "map" view.`), "map");
+		return UH(e, t) ? e : (console.warn(`view="${e}" needs projection="OSMTILE"; drawing projection="${t}" as a flat "map" view.`), "map");
 	}
 	#ee() {
 		let e = this.getAttribute("view");
-		return e === null ? (this.getAttribute("projection") ?? "").toUpperCase() === "GLOBE" ? (console.warn("projection=\"GLOBE\" is deprecated for selecting the globe camera; use view=\"globe\" instead."), "globe") : "map" : KH(e) ? this.#$(e) : (console.warn(`Undefined view: ${e}; falling back to "map".`), "map");
+		return e === null ? (this.getAttribute("projection") ?? "").toUpperCase() === "GLOBE" ? (console.warn("projection=\"GLOBE\" is deprecated for selecting the globe camera; use view=\"globe\" instead."), "globe") : "map" : VH(e) ? this.#$(e) : (console.warn(`Undefined view: ${e}; falling back to "map".`), "map");
 	}
 	get layers() {
 		return this.#d;
 	}
 	get extent() {
 		if (!this.#e.map) return null;
-		let e = this.projection, t = this.#We({ wrap: !1 });
+		let e = this.projection, t = this.#He({ wrap: !1 });
 		if (t === null) return null;
-		let n, r;
-		if (this.#xe() !== null) ({minZoom: n, maxZoom: r} = this.#e.getZoomRange());
-		else {
-			let t = null;
-			for (let e of this.#d) {
-				let n = e.extent?.zoom;
-				n != null && (t = t === null ? {
-					minZoom: n.minZoom,
-					maxZoom: n.maxZoom
-				} : {
-					minZoom: Math.min(t.minZoom, n.minZoom),
-					maxZoom: Math.max(t.maxZoom, n.maxZoom)
-				});
-			}
-			t === null ? (n = 0, r = VV(e)) : (n = t.minZoom, r = t.maxZoom);
+		let n, r, i = null;
+		for (let e of this.#d) {
+			let t = e.extent?.zoom;
+			t != null && (i = i === null ? {
+				minZoom: t.minZoom,
+				maxZoom: t.maxZoom
+			} : {
+				minZoom: Math.min(i.minZoom, t.minZoom),
+				maxZoom: Math.max(i.maxZoom, t.maxZoom)
+			});
 		}
-		return HV(t, e, {
+		return i === null ? (n = 0, r = VV(e)) : (n = i.minZoom, r = i.maxZoom), HV(t, e, {
 			minZoom: n,
 			maxZoom: r
 		});
@@ -62591,19 +62589,19 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 		let e = this.#e.map;
 		if (!e || this.#v.length === 0) return;
 		let t = this.#v[0];
-		this.#v = [t], this.#y = 0, this.#x = 1, this.#De(), this.#ve(t), e.getCanvas().focus();
+		this.#v = [t], this.#y = 0, this.#x = 1, this.#Te(), this.#ve(t), e.getCanvas().focus();
 	}
 	back() {
 		if (this.#y <= 0 || !this.#e.map) return;
 		this.#y--;
 		let e = this.#v[this.#y];
-		this.#x = 1, this.#De(), this.#ve(e);
+		this.#x = 1, this.#Te(), this.#ve(e);
 	}
 	forward() {
 		if (this.#y + 1 >= this.#v.length || !this.#e.map) return;
 		this.#y++;
 		let e = this.#v[this.#y];
-		this.#x = 1, this.#De(), this.#ve(e);
+		this.#x = 1, this.#Te(), this.#ve(e);
 	}
 	#_e(e) {
 		e !== this.#b && (this.#b = e, this.setAttribute("view", e), this.#e.applyViewMode(e), this.dispatchEvent(new CustomEvent("mapml:viewchanged", { detail: { view: e } })));
@@ -62620,30 +62618,15 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 	async #ye() {
 		if (await this.#e.whenReady(), !this.#r) return;
 		let e = this.#e.map;
-		if (e) {
-			if (this.hasAttribute("lat") || this.hasAttribute("lon") || this.hasAttribute("zoom")) e.jumpTo({
-				center: [this.lon, this.lat],
-				zoom: this.#e.toNativeZoom(this.zoom, this.lat)
-			});
-			else {
-				let t = this.#be();
-				t !== null && (this.#e.fitPcrsBounds(t.bounds), t.zoom !== void 0 && e.setZoom(this.#e.toNativeZoom(t.zoom)));
-			}
-			this.#v = [this.#Se()], this.#y = 0, e.on("moveend", this.#Te), e.on("zoomend", this.#we), e.on("moveend", this.#Ee), this.#Ee(), this.#De(), this.whenLayersReady().then(() => {
-				this.#r && (this.#J(), this.#a = !0);
-			});
-		}
+		e && ((this.hasAttribute("lat") || this.hasAttribute("lon") || this.hasAttribute("zoom")) && e.jumpTo({
+			center: [this.lon, this.lat],
+			zoom: this.#e.toNativeZoom(this.zoom, this.lat)
+		}), this.#v = [this.#be()], this.#y = 0, e.on("moveend", this.#Ce), e.on("zoomend", this.#Se), e.on("moveend", this.#we), this.#we(), this.#Te(), this.whenLayersReady().then(() => {
+			this.#r && (this.#J(), this.#a = !0);
+		}));
 	}
 	#be() {
-		let e = this.querySelector(":scope > map-meta[name=\"extent\"]");
-		return e === null ? null : AH(e.content, this.projection);
-	}
-	#xe() {
-		let e = this.querySelector(":scope > map-meta[name=\"zoom\"]");
-		return e === null ? null : jH(e.getAttribute("content"));
-	}
-	#Se() {
-		let e = this.#e.map, t = e.getCenter(), n = this.getAttribute("projection") ?? "OSMTILE", r = HH(n) ? n : "OSMTILE";
+		let e = this.#e.map, t = e.getCenter(), n = this.getAttribute("projection") ?? "OSMTILE", r = LH(n) ? n : "OSMTILE";
 		return {
 			center: [t.lng, t.lat],
 			zoom: this.#e.getZoom(),
@@ -62653,44 +62636,44 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 			projection: r
 		};
 	}
-	#Ce() {
+	#xe() {
 		let e = this.#e.map;
 		if (e === void 0) return;
 		let t = e.getCenter();
-		this.lat = t.lat, this.lon = t.lng, this.zoom = pU(this.#e.getZoom()), qH(this.#b).allowTilt ? (this.bearing = e.getBearing(), this.pitch = e.getPitch()) : (this.removeAttribute("bearing"), this.removeAttribute("pitch"));
+		this.lat = t.lat, this.lon = t.lng, this.zoom = cU(this.#e.getZoom()), HH(this.#b).allowTilt ? (this.bearing = e.getBearing(), this.pitch = e.getPitch()) : (this.removeAttribute("bearing"), this.removeAttribute("pitch"));
 	}
-	#we = () => {
-		this.#e.isSettlingZoom() || (this.#Ce(), this.dispatchEvent(new CustomEvent("zoomend", { detail: { target: this } })));
+	#Se = () => {
+		this.#e.isSettlingZoom() || (this.#xe(), this.dispatchEvent(new CustomEvent("zoomend", { detail: { target: this } })));
 	};
-	#Te = () => {
+	#Ce = () => {
 		if (this.#e.isSettlingZoom()) return;
-		if (this.#Ce(), this.dispatchEvent(new CustomEvent("map-moveend", { detail: { target: this } })), this.#x > 0) {
-			this.#x--, this.#x === 0 && this.#z && setTimeout(() => this.#Ke(!0), 0);
+		if (this.#xe(), this.dispatchEvent(new CustomEvent("map-moveend", { detail: { target: this } })), this.#x > 0) {
+			this.#x--, this.#x === 0 && this.#z && setTimeout(() => this.#We(!0), 0);
 			return;
 		}
-		let e = this.#Se(), t = this.#v[this.#y], n = t !== void 0 && t.zoom === e.zoom && t.center[0] === e.center[0] && t.center[1] === e.center[1] && t.bearing === e.bearing && t.pitch === e.pitch && t.view === e.view;
+		let e = this.#be(), t = this.#v[this.#y], n = t !== void 0 && t.zoom === e.zoom && t.center[0] === e.center[0] && t.center[1] === e.center[1] && t.bearing === e.bearing && t.pitch === e.pitch && t.view === e.view;
 		if (!n) {
 			if (this.#v.length = this.#y + 1, this.#v.push(e), this.#y++, this.#v.length > U9.HISTORY_LIMIT) {
 				let e = this.#v.length - U9.HISTORY_LIMIT;
 				this.#v.splice(0, e), this.#y -= e;
 			}
-			this.#De();
+			this.#Te();
 		}
-		this.#z && !this.#u && this.#Ke(n);
+		this.#z && !this.#u && this.#We(n);
 	};
-	#Ee = () => {
+	#we = () => {
 		for (let e of this.#d) {
 			for (let t of e.contentRoot.children) t.tagName.toLowerCase() === "map-extent" && t.validateDisabled?.();
 			e.validateDisabled();
 		}
 	};
-	#De() {
+	#Te() {
 		this.dispatchEvent(new CustomEvent("mapml:historychanged", { detail: {
 			length: this.#v.length,
 			index: this.#y
 		} }));
 	}
-	async #Oe() {
+	async #Ee() {
 		if (await this.#e.whenReady(), !this.#r || this.#m) return;
 		this.#m = new rie({
 			compact: !0,
@@ -62707,13 +62690,13 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 		};
 		e.loaded() && n(), e.on("idle", n);
 	}
-	async #ke() {
+	async #De() {
 		await this.#e.whenReady();
 		let e = this.#e.map;
 		if (!this.#r || !e || this.#p) return;
 		this.#p = !0;
 		let t = e.getContainer().clientHeight, n = 0, r = (e) => n + e > t ? !1 : (n += e, !0);
-		this.#f.layerControl = new hJ(this), this.#e.addControl(this.#f.layerControl, "top-right"), this.#f.layerContextMenu = new qre(this, this.renderRoot, this.locale), this.#f.compass = new TJ(this), this.#e.addControl(this.#f.compass, "top-right"), this.#f.viewControl = new yJ(this), this.#e.addControl(this.#f.viewControl, "top-right"), this.#f.staticControl = new CJ(this), this.#e.addControl(this.#f.staticControl, "top-right"), this.#f.featureIndexControl = new jJ(this), this.#e.addControl(this.#f.featureIndexControl, "top-right");
+		this.#f.layerControl = new uJ(this), this.#e.addControl(this.#f.layerControl, "top-right"), this.#f.layerContextMenu = new qre(this, this.renderRoot, this.locale), this.#f.compass = new bJ(this), this.#e.addControl(this.#f.compass, "top-right"), this.#f.viewControl = new mJ(this), this.#e.addControl(this.#f.viewControl, "top-right"), this.#f.staticControl = new vJ(this), this.#e.addControl(this.#f.staticControl, "top-right"), this.#f.featureIndexControl = new EJ(this), this.#e.addControl(this.#f.featureIndexControl, "top-right");
 		let i = nH.options.announceScale, a = i === "metric" || i !== "imperial" && i?.metric !== !1;
 		if (this.#f.scale = new lie({ unit: a ? "metric" : "imperial" }), this.#e.addControl(this.#f.scale, "bottom-left"), r(93)) {
 			let e = new vN({ showCompass: !1 }), t = e._updateZoomButtons;
@@ -62724,31 +62707,31 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 				e.detail > 0 && this.#e.map?.getCanvas().focus({ preventScroll: !0 });
 			});
 		}
-		this.#f.search = new Qre(this), this.#e.addControl(this.#f.search, "top-left"), r(49) && (this.#f.reload = new _J(this), this.#e.addControl(this.#f.reload, "top-left")), r(49) && (this.#f.fullscreen = new JN({ container: this }), this.#e.addControl(this.#f.fullscreen, "top-left"), this.#f.fullscreen._controlContainer.dataset.testid = "fullscreen-control", this.#f.fullscreen._controlContainer.addEventListener("click", () => this.#e.map?.getCanvas().focus({ preventScroll: !0 }))), this.#f.geolocate = new sie({
+		this.#f.search = new Qre(this), this.#e.addControl(this.#f.search, "top-left"), r(49) && (this.#f.reload = new fJ(this), this.#e.addControl(this.#f.reload, "top-left")), r(49) && (this.#f.fullscreen = new JN({ container: this }), this.#e.addControl(this.#f.fullscreen, "top-left"), this.#f.fullscreen._controlContainer.dataset.testid = "fullscreen-control", this.#f.fullscreen._controlContainer.addEventListener("click", () => this.#e.map?.getCanvas().focus({ preventScroll: !0 }))), this.#f.geolocate = new sie({
 			positionOptions: { enableHighAccuracy: !1 },
 			trackUserLocation: !0
-		}, this.locale, (e, t) => this.#e.toNativeZoom(e, t)), this.#e.addControl(this.#f.geolocate, "bottom-right"), this.#Ae();
+		}, this.locale, (e, t) => this.#e.toNativeZoom(e, t)), this.#e.addControl(this.#f.geolocate, "bottom-right"), this.#Oe();
+	}
+	#Oe() {
+		this.#p && (this.controls ? (this.#Ae(), this.#h?.toggleContextMenuItem("toggle-controls", "enabled")) : (this.#ke(), this.#h?.toggleContextMenuItem("toggle-controls", "disabled")));
+	}
+	#ke() {
+		for (let e of V9) this.#je(e, !0);
 	}
 	#Ae() {
-		this.#p && (this.controls ? (this.#Me(), this.#h?.toggleContextMenuItem("toggle-controls", "enabled")) : (this.#je(), this.#h?.toggleContextMenuItem("toggle-controls", "disabled")));
-	}
-	#je() {
-		for (let e of V9) this.#Ne(e, !0);
-	}
-	#Me() {
-		for (let e of V9) this.#Ne(e, rae.has(e));
+		for (let e of V9) this.#je(e, rae.has(e));
 		this.#_?.forEach((e) => {
 			let t = iae[e.toLowerCase()];
-			t && this.#Ne(t[0], t[1]);
+			t && this.#je(t[0], t[1]);
 		});
 		let e = this.#f.layerControl;
 		e?.isEmpty() && e.container?.setAttribute("hidden", "");
 	}
-	#Ne(e, t) {
-		let n = this.#Pe(e);
+	#je(e, t) {
+		let n = this.#Me(e);
 		if (n) for (let e of [n, ...n.children]) t ? e.setAttribute("hidden", "") : e.removeAttribute("hidden");
 	}
-	#Pe(e) {
+	#Me(e) {
 		let t = this.#f;
 		switch (e) {
 			case "nav": return t.nav?._container;
@@ -62758,42 +62741,42 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 			default: return t[e]?.container;
 		}
 	}
-	#Fe() {
-		this.#h ||= new GJ(this, this.renderRoot, this.locale);
+	#Ne() {
+		this.#h ||= new BJ(this, this.renderRoot, this.locale);
 	}
-	#Ie() {
+	#Pe() {
 		this.#I === null && (this.#I = (e) => {
 			e.preventDefault();
 			let t = e.dataTransfer?.getData("text") ?? "";
-			t && LJ(this, t, this.locale);
+			t && MJ(this, t, this.locale);
 		}, this.#L = (e) => {
 			e.preventDefault(), e.dataTransfer && (e.dataTransfer.dropEffect = "copy");
 		}, this.addEventListener("drop", this.#I), this.addEventListener("dragover", this.#L));
 	}
-	#Le() {
+	#Fe() {
 		this.#R === null && (this.#R = (e) => {
 			if (e.keyCode !== 86 || !e.ctrlKey) return;
 			let t = e.composedPath()[0];
-			t instanceof HTMLElement && (t.isContentEditable || t.localName === "input" || t.localName === "textarea") || navigator.clipboard.readText().then((e) => LJ(this, e, this.locale)).catch(() => void 0);
+			t instanceof HTMLElement && (t.isContentEditable || t.localName === "input" || t.localName === "textarea") || navigator.clipboard.readText().then((e) => MJ(this, e, this.locale)).catch(() => void 0);
 		}, this.addEventListener("keydown", this.#R));
 	}
-	#Re() {
+	#Ie() {
 		this.#R !== null && (this.removeEventListener("keydown", this.#R), this.#R = null);
 	}
-	#ze() {
+	#Le() {
 		this.#I !== null && (this.removeEventListener("drop", this.#I), this.#I = null), this.#L !== null && (this.removeEventListener("dragover", this.#L), this.#L = null);
 	}
-	#Be() {
+	#Re() {
 		if (this.#z !== null) return;
 		let e = document.createElement("output");
 		e.className = "mapml-screen-reader-output", e.setAttribute("role", "status"), e.setAttribute("aria-live", "polite"), e.setAttribute("aria-atomic", "true");
 		let t = this.renderRoot;
 		t.insertBefore(e, t.firstChild), this.#z = e;
 	}
-	#Ve() {
+	#ze() {
 		this.#z?.remove(), this.#z = null;
 	}
-	#He() {
+	#Be() {
 		let e = null;
 		for (let t of this.#d) {
 			let n = t.extent;
@@ -62810,21 +62793,21 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 		return e;
 	}
 	viewPcrsBounds() {
-		return this.#We({ wrap: !1 });
+		return this.#He({ wrap: !1 });
 	}
-	#Ue() {
-		return this.#We({ wrap: !0 });
+	#Ve() {
+		return this.#He({ wrap: !0 });
 	}
-	#We({ wrap: e }) {
+	#He({ wrap: e }) {
 		let t = this.#e.map;
 		if (!t) return null;
-		if (!WH(this.projection)) return this.#e.getViewPcrsBounds();
-		if (!e && oJ(t)) return this.#e.getViewPcrsBounds({ round: !1 });
+		if (!zH(this.projection)) return this.#e.getViewPcrsBounds();
+		if (!e && tJ(t)) return this.#e.getViewPcrsBounds({ round: !1 });
 		let n = t.getBounds(), r = (t) => e ? t : Math.max(-180, Math.min(180, t)), i = Math.max(-90, Math.min(90, n.getSouth())), a = Math.max(-90, Math.min(90, n.getNorth()));
 		return UV([r(n.getWest()), i], [r(n.getEast()), a]);
 	}
-	#Ge(e, t) {
-		if (!WH(this.projection)) return KV(e, t);
+	#Ue(e, t) {
+		if (!zH(this.projection)) return KV(e, t);
 		let n = LV(this.projection), r = n.max[0] - n.min[0];
 		return [
 			-r,
@@ -62835,11 +62818,11 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 			max: [t.max[0] + n, t.max[1]]
 		}));
 	}
-	#Ke(e) {
+	#We(e) {
 		let t = this.#z;
 		if (!t || !this.#e.map) return;
-		let n = this.locale, r = pU(this.#e.getZoom()), i = this.#He(), a = this.#Ue(), { minZoom: o, maxZoom: s } = this.#e.getZoomRange(), c = !0;
-		if (i !== null && a !== null && (c = r >= o && r <= s && this.#Ge(a, i)), !c && !e) {
+		let n = this.locale, r = cU(this.#e.getZoom()), i = this.#Be(), a = this.#Ve(), { minZoom: o, maxZoom: s } = this.#e.getZoomRange(), c = !0;
+		if (i !== null && a !== null && (c = r >= o && r <= s && this.#Ue(a, i)), !c && !e) {
 			let e = this.#v[this.#y], i = this.#v[this.#y - 1];
 			if (e !== void 0 && i !== void 0) {
 				this.back(), this.#v.length = this.#y + 1;
@@ -62851,14 +62834,14 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 		let l = this.#v[this.#y - 1], u = l === void 0 ? r : l.zoom, d = `${n.amZoom} ${r}`;
 		r === s && r !== u ? t.textContent = `${n.amMaxZoom} ${d}` : r === o && r !== u ? t.textContent = `${n.amMinZoom} ${d}` : t.textContent = d;
 	}
-	#qe() {
-		this.#M || (this.#Je(), this.#M = new MutationObserver(() => this.#Je()), this.#M.observe(this, {
+	#Ge() {
+		this.#M || (this.#Ke(), this.#M = new MutationObserver(() => this.#Ke()), this.#M.observe(this, {
 			childList: !0,
 			subtree: !0,
 			characterData: !0
 		}));
 	}
-	#Je() {
+	#Ke() {
 		let e = this.getAttribute("aria-label");
 		if (this.#N !== null && e !== this.#P && (this.#N = null, this.#P = null), this.#N !== null) {
 			if (!this.contains(this.#N)) {
@@ -62875,14 +62858,14 @@ ${Yre}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 		let n = t.textContent ?? "";
 		this.setAttribute("aria-label", n), this.#N = t, this.#P = n;
 	}
-	#Ye() {
+	#qe() {
 		this.#p = !1;
 		for (let e of Object.keys(this.#f)) {
 			let t = this.#f[e];
 			t && (e === "layerContextMenu" ? t.destroy() : this.#e.removeControl(t), delete this.#f[e]);
 		}
 	}
-	#Xe() {
+	#Je() {
 		let e = this.#e.map;
 		if (!e) return;
 		let t = this.hasAttribute("static"), n = [
@@ -62976,8 +62959,14 @@ var W9 = "web-map-default-style", G9 = "mapml-web-map", oae = `
 	#t = null;
 	#n = !1;
 	#r = () => this.#a();
+	get shape() {
+		return this.getAttribute("shape") ?? "default";
+	}
+	set shape(e) {
+		this.setAttribute("shape", e);
+	}
 	connectedCallback() {
-		let e = rU(this);
+		let e = QH(this);
 		e !== null && (this.#n = !0, this.#e = e, e.addEventListener("mapml:layerschanged", this.#r), e.whenReady().then(() => {
 			this.#n && this.#i();
 		}));
@@ -63014,7 +63003,7 @@ var W9 = "web-map-default-style", G9 = "mapml-web-map", oae = `
 		this.#t === null ? this.#t = e.renderer.createFeatureCollectionLayer({
 			id: `map-area-${++sae}`,
 			data: a
-		}) : this.#t.setData(a), this.#t.setStyle(this.#c()), this.#t.setFocusItems([this.#l(this.#t.id, n, r)]), this.#a();
+		}) : this.#t.setData(a), this.#t.setStyle(this.#c()), this.#t.setFocusItems(i === "" ? [] : [this.#l(e, this.#t.id, n, r)]), this.#a();
 	}
 	#a() {
 		let e = this.#e?.renderer.map, t = this.#t?.id;
@@ -63033,14 +63022,13 @@ var W9 = "web-map-default-style", G9 = "mapml-web-map", oae = `
 			return t === void 0 ? null : [...e.map(n), n(t)];
 		}, i = (this.getAttribute("shape") ?? "default").toLowerCase();
 		if (i === "default") {
-			let t = e.getBounds(), n = t.getWest(), r = t.getSouth(), i = t.getEast(), a = t.getNorth();
-			return [
-				[n, a],
-				[i, a],
-				[i, r],
-				[n, r],
-				[n, a]
-			];
+			let { clientWidth: t, clientHeight: n } = e.getContainer();
+			return r([
+				[0, 0],
+				[t, 0],
+				[t, n],
+				[0, n]
+			]);
 		}
 		let a = this.#s(t);
 		if (a.length === 0) return null;
@@ -63095,26 +63083,34 @@ var W9 = "web-map-default-style", G9 = "mapml-web-map", oae = `
 			circle: {}
 		};
 	}
-	#l(e, t, n) {
-		let r = Infinity, i = Infinity, a = -Infinity, o = -Infinity;
-		for (let [e, n] of t) r = Math.min(r, e), a = Math.max(a, e), i = Math.min(i, n), o = Math.max(o, n);
+	#l(e, t, n, r) {
+		let i = e.projection, a = [Infinity, Infinity], o = [-Infinity, -Infinity];
+		for (let [e, t] of n) {
+			let [n, r] = EV(i, e, t);
+			a[0] = Math.min(a[0], n), a[1] = Math.min(a[1], r), o[0] = Math.max(o[0], n), o[1] = Math.max(o[1], r);
+		}
+		let [s, c] = DV(i, (a[0] + o[0]) / 2, (a[1] + o[1]) / 2), [l, u] = DV(i, a[0], o[1]), [d, f] = DV(i, o[0], a[1]);
 		return {
-			sourceId: e,
+			sourceId: t,
 			featureId: 0,
 			featureEl: this,
 			caption: this.alt,
 			hasPopup: !1,
-			hasLink: this.getAttribute("href") !== null,
-			centerLng: (r + a) / 2,
-			centerLat: (i + o) / 2,
-			bboxWest: r,
-			bboxSouth: i,
-			bboxEast: a,
-			bboxNorth: o,
+			hasLink: !0,
+			centerLng: s,
+			centerLat: c,
+			bboxWest: l,
+			bboxSouth: f,
+			bboxEast: d,
+			bboxNorth: u,
+			pcrsBounds: {
+				min: a,
+				max: o
+			},
 			zoom: 0,
 			min: 0,
 			max: J9,
-			properties: n
+			properties: r
 		};
 	}
 }, X9 = class extends HTMLElement {
@@ -63150,13 +63146,13 @@ var W9 = "web-map-default-style", G9 = "mapml-web-map", oae = `
 		e ? this.setAttribute("inplace", "") : this.removeAttribute("inplace");
 	}
 	getMapEl() {
-		return rU(this);
+		return QH(this);
 	}
 	getLayerEl() {
-		return ZH(this, (e) => e instanceof N7);
+		return KH(this, (e) => e instanceof N7);
 	}
 	getFeatureEl() {
-		return ZH(this, (e) => e instanceof ZY);
+		return KH(this, (e) => e instanceof ZY);
 	}
 	connectedCallback() {
 		this.closest("[data-moving]") || (this.#e = !0);
@@ -63183,7 +63179,7 @@ var W9 = "web-map-default-style", G9 = "mapml-web-map", oae = `
 		return this.getAttribute("name");
 	}
 	set name(e) {
-		OH(e) && this.setAttribute("name", e);
+		XJ(e) && this.setAttribute("name", e);
 	}
 	get content() {
 		return this.getAttribute("content");
@@ -63204,7 +63200,7 @@ var W9 = "web-map-default-style", G9 = "mapml-web-map", oae = `
 	#c = !0;
 	connectedCallback() {
 		if (this.#i) return;
-		this.#i = !0, this.#e = QH(this, "map-layer"), this.#t = rU(this), this.#e && this.#e.registerStyle(this), this.#l();
+		this.#i = !0, this.#e = qH(this, "map-layer"), this.#t = QH(this), this.#e && this.#e.registerStyle(this), this.#l();
 		let e = this.getAttribute("media") ?? "";
 		e === "" ? this.#u() : this.#f(e);
 	}
@@ -63277,6 +63273,6 @@ if (nH.geojson2mapml = aH, nH.mapml2geojson = EY, tP(rP), typeof customElements 
 	e("map-layer", N7), e("map-extent", F7), e("map-feature", ZY), e("map-a", X9), e("map-input", eY), e("map-meta", Z9), e("map-select", P7), e("map-style", Q9), e("map-title", T7), e("map-caption", $9), e("map-tile", jX), e("map-link", x7);
 }
 //#endregion
-export { nH as M, VH as MAPML_PROJECTIONS, DH as MAP_META_NAMES, X9 as MapA, Y9 as MapArea, $9 as MapCaption, F7 as MapExtent, ZY as MapFeature, eY as MapInput, N7 as MapLayer, pJ as MapLibreRenderer, x7 as MapLink, Z9 as MapMeta, P7 as MapSelect, Q9 as MapStyle, jX as MapTile, T7 as MapTitle, U9 as MapmlViewer, K9 as WebMap, iX as evaluateTileTemplate, aH as geojson2mapml, OH as isMapMetaName, HH as isMapmlProjection, WH as isWebMercatorProjection, EY as mapml2geojson, iY as parseCoordinatesText, AH as parseExtentMeta, nY as parseGeometryCS, kH as parseMetaContent, jH as parseZoomMeta, sY as shapesFromGeometry, pY as shapesToGeoJson, gY as shapesToPcrsBounds };
+export { nH as M, IH as MAPML_PROJECTIONS, YJ as MAP_META_NAMES, X9 as MapA, Y9 as MapArea, $9 as MapCaption, F7 as MapExtent, ZY as MapFeature, eY as MapInput, N7 as MapLayer, cJ as MapLibreRenderer, x7 as MapLink, Z9 as MapMeta, P7 as MapSelect, Q9 as MapStyle, jX as MapTile, T7 as MapTitle, U9 as MapmlViewer, K9 as WebMap, iX as evaluateTileTemplate, aH as geojson2mapml, XJ as isMapMetaName, LH as isMapmlProjection, zH as isWebMercatorProjection, EY as mapml2geojson, iY as parseCoordinatesText, QJ as parseExtentMeta, nY as parseGeometryCS, ZJ as parseMetaContent, $J as parseZoomMeta, sY as shapesFromGeometry, pY as shapesToGeoJson, gY as shapesToPcrsBounds };
 
 //# sourceMappingURL=mapml-maplibre.js.map
