@@ -98,7 +98,20 @@
     popupPropValue: "Значення властивості",
     fIndexNoFeatures: "Об'єктів не знайдено",
     fIndexMoreResults: "Більше результатів",
-    fIndexPreviousResults: "Попередні результати"
+    fIndexPreviousResults: "Попередні результати",
+    btnLayers: "Шари",
+    btnClosePopup: "Закрити спливне вікно",
+    btnClose: "Закрити",
+    altCGLogo: "Логотип спільнот і бізнес-груп W3C",
+    attrCG: "Група спільноти Maps for HTML",
+    lcSublayers: "Підшари",
+    dfMap: "Інтерактивна мапа",
+    scaleCentimetersTo: "сантиметрів відповідають",
+    scaleInchesTo: "дюймів відповідають",
+    scaleMeters: "метрам",
+    scaleKilometers: "кілометрам",
+    scaleFeet: "футам",
+    scaleMiles: "милям"
   };
 
   // Collapse every <map-options> in <head> into one whose locale is ours,
