@@ -13710,9 +13710,9 @@ var Dh = Hl([{
 	name: "a_split_index",
 	components: 1,
 	type: "Float32"
-}]), bee = Dh.members;
+}]), Oh = Dh.members;
 Dh.size, Dh.alignment;
-var Oh = Math.cos(75 / 2 * (Math.PI / 180)), kh = 1 / 2, Ah = 2 ** 14 / kh, jh = class {
+var kh = Math.cos(75 / 2 * (Math.PI / 180)), Ah = 1 / 2, jh = 2 ** 14 / Ah, Mh = class {
 	constructor(e) {
 		this.zoom = e.zoom, this.overscaling = e.overscaling, this.layers = e.layers, this.layerIds = this.layers.map((e) => e.id), this.index = e.index, this.hasDependencies = !1, this.patternFeatures = [], this.lineClipsArray = [], this.gradients = {};
 		for (let e of this.layers) this.gradients[e.id] = {};
@@ -13761,7 +13761,7 @@ var Oh = Math.cos(75 / 2 * (Math.PI / 180)), kh = 1 / 2, Ah = 2 ** 14 / kh, jh =
 		return !this.uploaded || this.programConfigurations.needsUpload;
 	}
 	upload(e) {
-		this.uploaded || (this.layoutVertexArray2.length !== 0 && (this.layoutVertexBuffer2 = e.createVertexBuffer(this.layoutVertexArray2, bee)), this.layoutVertexBuffer = e.createVertexBuffer(this.layoutVertexArray, Eh), this.indexBuffer = e.createIndexBuffer(this.indexArray)), this.programConfigurations.upload(e), this.uploaded = !0;
+		this.uploaded || (this.layoutVertexArray2.length !== 0 && (this.layoutVertexBuffer2 = e.createVertexBuffer(this.layoutVertexArray2, Oh)), this.layoutVertexBuffer = e.createVertexBuffer(this.layoutVertexArray, Eh), this.indexBuffer = e.createIndexBuffer(this.indexArray)), this.programConfigurations.upload(e), this.uploaded = !0;
 	}
 	destroy() {
 		this.layoutVertexBuffer && (this.layoutVertexBuffer.destroy(), this.indexBuffer.destroy(), this.programConfigurations.destroy(), this.segments.destroy());
@@ -13803,7 +13803,7 @@ var Oh = Math.cos(75 / 2 * (Math.PI / 180)), kh = 1 / 2, Ah = 2 ** 14 / kh, jh =
 			v && (_ = v), m && (h = m), m = e[t], v = g ? g.sub(m)._unit()._perp() : _, _ ||= v;
 			let o = _.add(v);
 			(o.x !== 0 || o.y !== 0) && o._unit();
-			let s = _.x * v.x + _.y * v.y, c = o.x * v.x + o.y * v.y, y = c === 0 ? Infinity : 1 / c, b = 2 * Math.sqrt(2 - 2 * c), x = c < Oh && h && g, S = _.x * v.y - _.y * v.x > 0, C = o.mult(Math.min(y, 2)), w = F((y - 3) / 5, 0, 1);
+			let s = _.x * v.x + _.y * v.y, c = o.x * v.x + o.y * v.y, y = c === 0 ? Infinity : 1 / c, b = 2 * Math.sqrt(2 - 2 * c), x = c < kh && h && g, S = _.x * v.y - _.y * v.x > 0, C = o.mult(Math.min(y, 2)), w = F((y - 3) / 5, 0, 1);
 			if (x && t > d) {
 				let e = m.dist(h);
 				if (e > 2 * f) {
@@ -13851,10 +13851,10 @@ var Oh = Math.cos(75 / 2 * (Math.PI / 180)), kh = 1 / 2, Ah = 2 ** 14 / kh, jh =
 	}
 	addCurrentVertex(e, t, n, r, i, a = !1, o = t, s = 0) {
 		let c = t.x + t.y * n, l = t.y - t.x * n, u = -t.x + t.y * r, d = -t.y - t.x * r, f = o.x + (t.x - o.x) * s, p = o.y + (t.y - o.y) * s;
-		this.addHalfVertex(e, c, l, f, p, a, !1, i), this.addHalfVertex(e, u, d, -f, -p, a, !0, i), this.distance > Ah / 2 && this.totalDistance === 0 && (this.distance = 0, this.updateScaledDistance(), this.addCurrentVertex(e, t, n, r, i, a, o, s));
+		this.addHalfVertex(e, c, l, f, p, a, !1, i), this.addHalfVertex(e, u, d, -f, -p, a, !0, i), this.distance > jh / 2 && this.totalDistance === 0 && (this.distance = 0, this.updateScaledDistance(), this.addCurrentVertex(e, t, n, r, i, a, o, s));
 	}
 	addHalfVertex({ x: e, y: t }, n, r, i, a, o, s, c) {
-		let l = (this.lineClips ? this.scaledDistance * (Ah - 1) : this.scaledDistance) * kh;
+		let l = (this.lineClips ? this.scaledDistance * (jh - 1) : this.scaledDistance) * Ah;
 		if (this.layoutVertexArray.emplaceBack((e << 1) + +!!o, (t << 1) + +!!s, Math.round(63 * n) + 128, Math.round(63 * r) + 128, (l & 63) << 2, l >> 6, Math.round(63 * i), Math.round(63 * a)), this.lineClips) {
 			let e = (this.scaledDistance - this.lineClips.start) / (this.lineClips.end - this.lineClips.start);
 			this.layoutVertexArray2.emplaceBack(e, this.lineClipsArray.length);
@@ -13897,14 +13897,14 @@ var Oh = Math.cos(75 / 2 * (Math.PI / 180)), kh = 1 / 2, Ah = 2 ** 14 / kh, jh =
 		}
 	}
 };
-G("LineBucket", jh, { omit: ["layers", "patternFeatures"] });
-var Mh, Nh = () => Mh ||= new Al({
+G("LineBucket", Mh, { omit: ["layers", "patternFeatures"] });
+var Nh, Ph = () => Nh ||= new Al({
 	"line-cap": new J(B.layout_line["line-cap"], "line-cap"),
 	"line-join": new J(B.layout_line["line-join"], "line-join"),
 	"line-miter-limit": new J(B.layout_line["line-miter-limit"], "line-miter-limit"),
 	"line-round-limit": new J(B.layout_line["line-round-limit"], "line-round-limit"),
 	"line-sort-key": new J(B.layout_line["line-sort-key"], "line-sort-key")
-}), Ph, Fh = () => Ph ||= new Al({
+}), Fh, Ih = () => Fh ||= new Al({
 	"line-opacity": new J(B.paint_line["line-opacity"], "line-opacity"),
 	"line-layer-opacity": new q(B.paint_line["line-layer-opacity"], "line-layer-opacity"),
 	"line-color": new J(B.paint_line["line-color"], "line-color"),
@@ -13917,14 +13917,14 @@ var Mh, Nh = () => Mh ||= new Al({
 	"line-dasharray": new Dl(B.paint_line["line-dasharray"], "line-dasharray"),
 	"line-pattern": new Dl(B.paint_line["line-pattern"], "line-pattern"),
 	"line-gradient": new kl(B.paint_line["line-gradient"], "line-gradient")
-}), Ih = {
+}), Lh = {
 	get paint() {
-		return Fh();
+		return Ih();
 	},
 	get layout() {
-		return Nh();
+		return Ph();
 	}
-}, Lh = class extends J {
+}, Rh = class extends J {
 	possiblyEvaluate(e, t) {
 		return t = new gl(Math.floor(t.zoom), {
 			now: t.now,
@@ -13936,9 +13936,9 @@ var Mh, Nh = () => Mh ||= new Al({
 	evaluate(e, t, n, r) {
 		return t = I({}, t, { zoom: Math.floor(t.zoom) }), super.evaluate(e, t, n, r);
 	}
-}, Rh, zh = (e) => e.type === "line", Bh = class extends Nl {
+}, zh, Bh = (e) => e.type === "line", Vh = class extends Nl {
 	constructor(e, t) {
-		super(e, Ih, t), this.gradientVersion = 0, Rh || (Rh = new Lh(Ih.paint.properties["line-width"].specification, "line-floorwidth"), Rh.useIntegerZoom = !0);
+		super(e, Lh, t), this.gradientVersion = 0, zh || (zh = new Rh(Lh.paint.properties["line-width"].specification, "line-floorwidth"), zh.useIntegerZoom = !0);
 	}
 	_handleSpecialPaintPropertyUpdate(e) {
 		if (e === "line-gradient") {
@@ -13950,27 +13950,27 @@ var Mh, Nh = () => Mh ||= new Al({
 		return this._transitionablePaint._values["line-gradient"].value.expression;
 	}
 	recalculate(e, t) {
-		super.recalculate(e, t), this.paint._values["line-floorwidth"] = Rh.possiblyEvaluate(this._transitioningPaint._values["line-width"].value, e);
+		super.recalculate(e, t), this.paint._values["line-floorwidth"] = zh.possiblyEvaluate(this._transitioningPaint._values["line-width"].value, e);
 	}
 	createBucket(e) {
-		return new jh(e);
+		return new Mh(e);
 	}
 	queryRadius(e) {
-		let t = e, n = Vh(Qd("line-width", this, t), Qd("line-gap-width", this, t)), r = Qd("line-offset", this, t);
+		let t = e, n = Hh(Qd("line-width", this, t), Qd("line-gap-width", this, t)), r = Qd("line-offset", this, t);
 		return n / 2 + Math.abs(r) + $d(this.paint.get("line-translate"));
 	}
 	queryIntersectsFeature({ queryGeometry: e, feature: t, featureState: n, geometry: r, transform: i, pixelsToTileUnits: a }) {
-		let o = ef(e, this.paint.get("line-translate"), this.paint.get("line-translate-anchor"), -i.bearingInRadians, a), s = a / 2 * Vh(this.paint.get("line-width").evaluate(t, n), this.paint.get("line-gap-width").evaluate(t, n)), c = this.paint.get("line-offset").evaluate(t, n);
+		let o = ef(e, this.paint.get("line-translate"), this.paint.get("line-translate-anchor"), -i.bearingInRadians, a), s = a / 2 * Hh(this.paint.get("line-width").evaluate(t, n), this.paint.get("line-gap-width").evaluate(t, n)), c = this.paint.get("line-offset").evaluate(t, n);
 		return c && (r = nf(r, c * a)), Hd(o, r, s);
 	}
 	isTileClipped() {
 		return !0;
 	}
 };
-function Vh(e, t) {
+function Hh(e, t) {
 	return t > 0 ? t + 2 * e : e;
 }
-var Hh = Hl([
+var Uh = Hl([
 	{
 		name: "a_pos_offset",
 		components: 4,
@@ -13991,7 +13991,7 @@ var Hh = Hl([
 		components: 1,
 		type: "Float32"
 	}
-], 4), Uh = Hl([{
+], 4), Wh = Hl([{
 	name: "a_projected_pos",
 	components: 3,
 	type: "Float32"
@@ -14001,7 +14001,7 @@ Hl([{
 	components: 1,
 	type: "Uint32"
 }], 4);
-var Wh = Hl([
+var Gh = Hl([
 	{
 		name: "a_placed",
 		components: 2,
@@ -14056,7 +14056,7 @@ Hl([
 		name: "bucketIndex"
 	}
 ]);
-var Gh = Hl([
+var Kh = Hl([
 	{
 		name: "a_pos",
 		components: 2,
@@ -14072,7 +14072,7 @@ var Gh = Hl([
 		components: 2,
 		type: "Int16"
 	}
-], 4), Kh = Hl([
+], 4), qh = Hl([
 	{
 		name: "a_pos",
 		components: 2,
@@ -14167,7 +14167,7 @@ Hl([{
 		name: "heightOffset"
 	}
 ]);
-var qh = Hl([
+var Jh = Hl([
 	{
 		type: "Int16",
 		name: "anchorX"
@@ -14309,7 +14309,7 @@ Hl([{
 	components: 2,
 	name: "textOffset"
 }]);
-var Jh = new class {
+var Yh = new class {
 	constructor() {
 		this.TIMEOUT = 5e3, this.applyArabicShaping = null, this.processBidirectionalText = null, this.processStyledBidirectionalText = null, this.pluginStatus = "unavailable", this.pluginURL = null, this.loadScriptResolve = () => {};
 	}
@@ -14323,7 +14323,7 @@ var Jh = new class {
 		};
 	}
 	setMethods(e) {
-		if (Jh.isParsed()) throw Error("RTL text plugin already registered.");
+		if (Yh.isParsed()) throw Error("RTL text plugin already registered.");
 		this.applyArabicShaping = e.applyArabicShaping, this.processBidirectionalText = e.processBidirectionalText, this.processStyledBidirectionalText = e.processStyledBidirectionalText, this.loadScriptResolve();
 	}
 	isParsed() {
@@ -14351,42 +14351,42 @@ var Jh = new class {
 		}), Error(`RTL Text Plugin failed to import scripts from ${n}`);
 	}
 }();
-function Yh(e) {
+function Xh(e) {
 	return /[\u0600-\u0604\u0606-\u060B\u060D-\u061A\u061C-\u061E\u0620-\u063F\u0641-\u064A\u0656-\u066F\u0671-\u06DC\u06DE-\u070D\u070F-\u074A\u074D-\u077F\u07C0-\u07FA\u07FD-\u07FF\u0840-\u085B\u085E\u0860-\u086A\u0870-\u0891\u0897-\u08E1\u08E3-\u08FF\u1800\u1801\u1804\u1806-\u1819\u1820-\u1878\u1880-\u18AA\uA840-\uA877\uFB50-\uFD3D\uFD40-\uFDCF\uFDF0-\uFDFF\uFE70-\uFE74\uFE76-\uFEFC]|\uD802[\uDEC0-\uDEE6\uDEEB-\uDEF6\uDF80-\uDF91\uDF99-\uDF9C\uDFA9-\uDFAF]|\uD803[\uDD00-\uDD27\uDD30-\uDD39\uDE60-\uDE7E\uDEC2-\uDEC7\uDED0-\uDED8\uDEFA-\uDEFF\uDF30-\uDF59\uDF70-\uDF89\uDFB0-\uDFCB]|\uD805[\uDE60-\uDE6C]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99\uDC9C-\uDC9F]|\uD83A[\uDD00-\uDD4B\uDD50-\uDD59\uDD5E\uDD5F]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB\uDEF0\uDEF1]/gim.test(String.fromCodePoint(e));
 }
-function Xh(e) {
+function Zh(e) {
 	return /[\u0591-\u05C7\u05D0-\u05EA\u05EF-\u05F4\u0600-\u0604\u0606-\u060B\u060D-\u061A\u061C-\u061E\u0620-\u063F\u0641-\u064A\u0656-\u066F\u0671-\u06DC\u06DE-\u070D\u070F-\u074A\u074D-\u07B1\u07C0-\u07FA\u07FD-\u082D\u0830-\u083E\u0840-\u085B\u085E\u0860-\u086A\u0870-\u0891\u0897-\u08E1\u08E3-\u08FF\uFB1D-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFD3D\uFD40-\uFDCF\uFDF0-\uFDFF\uFE70-\uFE74\uFE76-\uFEFC]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC57-\uDC9E\uDCA7-\uDCAF\uDCE0-\uDCF2\uDCF4\uDCF5\uDCFB-\uDD1B\uDD1F-\uDD39\uDD3F-\uDD59\uDD80-\uDDB7\uDDBC-\uDDCF\uDDD2-\uDE03\uDE05\uDE06\uDE0C-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE38-\uDE3A\uDE3F-\uDE48\uDE50-\uDE58\uDE60-\uDE9F\uDEC0-\uDEE6\uDEEB-\uDEF6\uDF00-\uDF35\uDF39-\uDF55\uDF58-\uDF72\uDF78-\uDF91\uDF99-\uDF9C\uDFA9-\uDFAF]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDCFA-\uDD27\uDD30-\uDD39\uDD40-\uDD65\uDD69-\uDD85\uDD8E\uDD8F\uDE60-\uDE7E\uDE80-\uDEA9\uDEAB-\uDEAD\uDEB0\uDEB1\uDEC2-\uDEC7\uDED0-\uDED8\uDEFA-\uDF27\uDF30-\uDF59\uDF70-\uDF89\uDFB0-\uDFCB\uDFE0-\uDFF6]|\uD83A[\uDC00-\uDCC4\uDCC7-\uDCD6\uDD00-\uDD4B\uDD50-\uDD59\uDD5E\uDD5F]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB\uDEF0\uDEF1]/gim.test(String.fromCodePoint(e));
 }
-function Zh(e) {
+function Qh(e) {
 	return /[\u0900-\u109F\u1700-\u17FF\u1900-\u194F\u19E0-\u1AAF\u1B00-\u1C4F\u1CC0-\u1CCF\uA800-\uA82F\uA880-\uA8FF\uA930-\uA95F\uA980-\uAAFF\uABC0-\uABFF]|\uD802[\uDE00-\uDE5F]|\uD804[\uDC00-\uDCCF\uDD00-\uDD4F\uDD80-\uDE4F\uDEB0-\uDFFF]|\uD805[\uDC00-\uDCDF\uDD80-\uDE5F\uDE80-\uDF4F]|\uD806[\uDC00-\uDC4F\uDD00-\uDD5F\uDDA0-\uDEAF\uDF00-\uDF7F]|\uD807[\uDC00-\uDCBF\uDD00-\uDDAF\uDEE0-\uDF5F\uDFC0-\uDFFF]|\uD818[\uDD00-\uDD3F]/gim.test(String.fromCodePoint(e));
 }
-function Qh(e) {
+function $h(e) {
 	return /[\u02EA\u02EB\u1100-\u11FF\u2E80-\u2FDF\u3000-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u4DBF\u4E00-\uA48C\uA490-\uA4C6\uA960-\uA97C\uAC00-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFE10-\uFE1F\uFE30-\uFE4F\uFF00-\uFFEF]|\uD81B[\uDFE0-\uDFFF]|[\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C][\uDC00-\uDFFF]|\uD823[\uDC00-\uDCD5\uDCFF-\uDD1E\uDD80-\uDDF2]|\uD82B[\uDFF0-\uDFFF]|\uD82C[\uDC00-\uDEFB]|\uD83C[\uDE00-\uDEFF]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1D\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]/gim.test(String.fromCodePoint(e));
 }
-function $h(e) {
+function eg(e) {
 	return /[\u02EA\u02EB\u2E80-\u2FDF\u2FF0-\u303F\u3041-\u3096\u309D-\u309F\u30A1-\u30FA\u30FD-\u30FF\u3105-\u312F\u31A0-\u4DBF\u4E00-\uA48C\uA490-\uA4C6\uF900-\uFA6D\uFA70-\uFAD9\uFE10-\uFE1F\uFE30-\uFE4F\uFF00-\uFFEF]|\uD81B[\uDFE0-\uDFFF]|[\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C][\uDC00-\uDFFF]|\uD823[\uDC00-\uDCD5\uDCFF-\uDD1E\uDD80-\uDDF2]|\uD82B[\uDFF0-\uDFFF]|\uD82C[\uDC00-\uDEFB]|\uD83C[\uDE00-\uDEFF]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1D\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]/gim.test(String.fromCodePoint(e));
 }
-function eg(e) {
+function tg(e) {
 	return /[\u02EA\u02EB\u1100-\u11FF\u1401-\u167F\u18B0-\u18FF\u2065\u20DD-\u20E0\u20E2-\u20E4\u2B97\u2BF0-\u2BFF\u2E50\u2E51\u2E80-\u3007\u3012\u3013\u3020-\u302F\u3031-\u30FB\u30FD-\uA4CF\uA960-\uA97F\uAC00-\uD7FF\uF900-\uFAFF\uFE10-\uFE1F\uFE30-\uFE48\uFE50-\uFE57\uFE5F-\uFE62\uFE67-\uFE6F\uFF00-\uFF07\uFF0A-\uFF0C\uFF0E-\uFF19\uFF1F-\uFF3A\uFF3C\uFF3E\uFF40-\uFF5A\uFFE0-\uFFE2\uFFE4-\uFFE7\uFFF0-\uFFF8]|\uD802[\uDD80-\uDD9F]|\uD805[\uDD80-\uDDFF]|\uD806[\uDE00-\uDEBF]|[\uD80C-\uD810\uD81C-\uD822\uD83C\uD83D\uD840-\uD87E\uD880-\uD8BE][\uDC00-\uDFFF]|\uD811[\uDC00-\uDE7F]|\uD81B[\uDFE0-\uDFFF]|\uD823[\uDC00-\uDDFF]|\uD82B[\uDFF0-\uDFFF]|\uD82C[\uDC00-\uDEFF]|\uD833[\uDEC0-\uDFCF]|\uD834[\uDC00-\uDDFF\uDEE0-\uDF7F]|\uD836[\uDC00-\uDEAF]|\uD83E[\uDD00-\uDEFF]|[\uD87F\uD8BF][\uDC00-\uDFFD]/gim.test(String.fromCodePoint(e));
 }
-function tg(e) {
+function ng(e) {
 	return /[\xA7\xA9\xAE\xB1\xBC-\xBE\xD7\xF7\u2016\u2020\u2021\u2030\u2031\u203B\u203C\u2042\u2047-\u2049\u2051\u2100-\u218F\u221E\u2234\u2235\u2300-\u2307\u230C-\u231F\u2324-\u2328\u232B\u237D-\u239A\u23BE-\u23CD\u23CF\u23D1-\u23DB\u23E2-\u2422\u2424-\u24FF\u25A0-\u2619\u2620-\u2767\u2776-\u2793\u2B12-\u2B2F\u2B50-\u2B59\u2BB8-\u2BEB\u3000-\u303F\u30A0-\u30FF\uE000-\uF8FF\uFE30-\uFE6F\uFF00-\uFFEF\uFFFC\uFFFD]|[\uDB80-\uDBFF][\uDC00-\uDFFF]/gim.test(String.fromCodePoint(e));
 }
-function ng(e) {
+function rg(e) {
 	return /[\r\u0300-\u036F\u0483-\u0489\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u0600-\u0605\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DD\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED\u070F\u0711\u0730-\u074A\u07A6-\u07B0\u07EB-\u07F3\u07FD\u0816-\u0819\u081B-\u0823\u0825-\u0827\u0829-\u082D\u0859-\u085B\u0890\u0891\u0897-\u089F\u08CA-\u0903\u093A-\u093C\u093E-\u094F\u0951-\u0957\u0962\u0963\u0981-\u0983\u09BC\u09BE-\u09C4\u09C7\u09C8\u09CB-\u09CD\u09D7\u09E2\u09E3\u09FE\u0A01-\u0A03\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A70\u0A71\u0A75\u0A81-\u0A83\u0ABC\u0ABE-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AE2\u0AE3\u0AFA-\u0AFF\u0B01-\u0B03\u0B3C\u0B3E-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B55-\u0B57\u0B62\u0B63\u0B82\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD7\u0C00-\u0C04\u0C3C\u0C3E-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C62\u0C63\u0C81-\u0C83\u0CBC\u0CBE-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CE2\u0CE3\u0CF3\u0D00-\u0D03\u0D3B\u0D3C\u0D3E-\u0D44\u0D46-\u0D48\u0D4A-\u0D4E\u0D57\u0D62\u0D63\u0D81-\u0D83\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DF2\u0DF3\u0E31\u0E33-\u0E3A\u0E47-\u0E4E\u0EB1\u0EB3-\u0EBC\u0EC8-\u0ECE\u0F18\u0F19\u0F35\u0F37\u0F39\u0F3E\u0F3F\u0F71-\u0F84\u0F86\u0F87\u0F8D-\u0F97\u0F99-\u0FBC\u0FC6\u102D-\u1037\u1039-\u103E\u1056-\u1059\u105E-\u1060\u1071-\u1074\u1082\u1084-\u1086\u108D\u109D\u1100-\u11FF\u135D-\u135F\u1712-\u1715\u1732-\u1734\u1752\u1753\u1772\u1773\u17B4-\u17D3\u17DD\u180B-\u180D\u180F\u1885\u1886\u18A9\u1920-\u192B\u1930-\u193B\u1A17-\u1A1B\u1A55-\u1A5E\u1A60\u1A62\u1A65-\u1A7C\u1A7F\u1AB0-\u1ADD\u1AE0-\u1AEB\u1B00-\u1B04\u1B34-\u1B44\u1B6B-\u1B73\u1B80-\u1B82\u1BA1-\u1BAD\u1BE6-\u1BF3\u1C24-\u1C37\u1CD0-\u1CD2\u1CD4-\u1CE8\u1CED\u1CF4\u1CF7-\u1CF9\u1DC0-\u1DFF\u200C\u200D\u20D0-\u20F0\u2CEF-\u2CF1\u2D7F\u2DE0-\u2DFF\u302A-\u302F\u3099\u309A\uA66F-\uA672\uA674-\uA67D\uA69E\uA69F\uA6F0\uA6F1\uA802\uA806\uA80B\uA823-\uA827\uA82C\uA880\uA881\uA8B4-\uA8C5\uA8E0-\uA8F1\uA8FF\uA926-\uA92D\uA947-\uA953\uA960-\uA97C\uA980-\uA983\uA9B3-\uA9C0\uA9E5\uAA29-\uAA36\uAA43\uAA4C\uAA4D\uAA7C\uAAB0\uAAB2-\uAAB4\uAAB7\uAAB8\uAABE\uAABF\uAAC1\uAAEB-\uAAEF\uAAF5\uAAF6\uABE3-\uABEA\uABEC\uABED\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uFB1E\uFE00-\uFE0F\uFE20-\uFE2F\uFF9E\uFF9F]|\uD800[\uDDFD\uDEE0\uDF76-\uDF7A]|\uD802[\uDE01-\uDE03\uDE05\uDE06\uDE0C-\uDE0F\uDE38-\uDE3A\uDE3F\uDEE5\uDEE6]|\uD803[\uDD24-\uDD27\uDD69-\uDD6D\uDEAB\uDEAC\uDEFA-\uDEFF\uDF46-\uDF50\uDF82-\uDF85]|\uD804[\uDC00-\uDC02\uDC38-\uDC46\uDC70\uDC73\uDC74\uDC7F-\uDC82\uDCB0-\uDCBA\uDCBD\uDCC2\uDCCD\uDD00-\uDD02\uDD27-\uDD34\uDD45\uDD46\uDD73\uDD80-\uDD82\uDDB3-\uDDC0\uDDC2\uDDC3\uDDC9-\uDDCC\uDDCE\uDDCF\uDE2C-\uDE37\uDE3E\uDE41\uDEDF-\uDEEA\uDF00-\uDF03\uDF3B\uDF3C\uDF3E-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF57\uDF62\uDF63\uDF66-\uDF6C\uDF70-\uDF74\uDFB8-\uDFC0\uDFC2\uDFC5\uDFC7-\uDFCA\uDFCC-\uDFD2\uDFE1\uDFE2]|\uD805[\uDC35-\uDC46\uDC5E\uDCB0-\uDCC3\uDDAF-\uDDB5\uDDB8-\uDDC0\uDDDC\uDDDD\uDE30-\uDE40\uDEAB-\uDEB7\uDF1D-\uDF1F\uDF22-\uDF2B]|\uD806[\uDC2C-\uDC3A\uDD30-\uDD35\uDD37\uDD38\uDD3B-\uDD43\uDDD1-\uDDD7\uDDDA-\uDDE0\uDDE4\uDE01-\uDE0A\uDE33-\uDE39\uDE3B-\uDE3E\uDE47\uDE51-\uDE5B\uDE84-\uDE99\uDF60-\uDF67]|\uD807[\uDC2F-\uDC36\uDC38-\uDC3F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD31-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD47\uDD8A-\uDD8E\uDD90\uDD91\uDD93-\uDD97\uDEF3-\uDEF6\uDF00-\uDF03\uDF34-\uDF3A\uDF3E-\uDF42\uDF5A]|\uD80D[\uDC40\uDC47-\uDC55]|\uD818[\uDD1E-\uDD2F]|\uD81A[\uDEF0-\uDEF4\uDF30-\uDF36]|\uD81B[\uDD63\uDD67-\uDD6A\uDF4F\uDF51-\uDF87\uDF8F-\uDF92\uDFE4\uDFF0\uDFF1]|\uD82F[\uDC9D\uDC9E]|\uD833[\uDF00-\uDF2D\uDF30-\uDF46]|\uD834[\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A\uDC8F\uDD30-\uDD36\uDEAE\uDEEC-\uDEEF]|\uD839[\uDCEC-\uDCEF\uDDEE\uDDEF\uDEE3\uDEE6\uDEEE\uDEEF\uDEF5]|\uD83A[\uDCD0-\uDCD6\uDD44-\uDD4A]|\uD83C[\uDDE6-\uDDFF\uDFFB-\uDFFF]|\uDB40[\uDC20-\uDC7F\uDD00-\uDDEF]/.test(e);
 }
-function rg(e) {
+function ig(e) {
 	return /[\u0E01-\u0E3A\u0E40-\u0E4E\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EBD\u0EC0-\u0EC4\u0EC6\u0EC8-\u0ECE\u0EDC-\u0EDF\u0F00-\u0F47\u0F49-\u0F6C\u0F71-\u0F97\u0F99-\u0FBC\u0FBE-\u0FCC\u0FCE-\u0FD4\u0FD9\u0FDA\u1000-\u103F\u1050-\u108F\u109A-\u109F\u1780-\u17D3\u17D7\u17DC\u17DD\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u19DE\u19DF\u1A20-\u1A5E\u1A60-\u1A7C\u1AA0-\u1AAD\u1B00-\u1B4C\u1B4E-\u1B7F\uA980-\uA9CD\uA9D0-\uA9D9\uA9DE-\uA9EF\uA9FA-\uA9FE\uAA60-\uAAC2\uAADB-\uAADF]|\uD805[\uDF00-\uDF1A\uDF1D-\uDF2B\uDF3A\uDF3B\uDF3F-\uDF46]/gim.test(String.fromCodePoint(e));
 }
-function ig(e, t) {
+function ag(e, t) {
 	return /(?:[\u1039\u17D2\u1A60\u1BAB\u200D\uAAF6]|\uD802\uDE3F|\uD804[\uDD33\uDFD0]|\uD806[\uDD3E\uDE47\uDE99]|\uD807[\uDD45\uDD97\uDF42])$/.test(e) || /^\p{gc=Mc}/u.test(t);
 }
-var ag = {
+var og = {
 	C: "18g,1;g2,3;4nb,1",
 	D: "17k,1;5,1;1,1;1,5;4,d;1,7;1,2;z,2;8,g;i,12;1,2;9,1;1,1;1,2;14,3;2,1;28,9;3,f;2,4;1,1;2,3;2,6;7a,1;2,5;1,1;g,a;5,2;2,6;1,f",
 	R: "17m,4;1,1;1,1;5,4;l,1;14,3;1,3;g,i;12,1;2,9;1,1;1,1;2,2;1,1;o,2;2x,3;f,2;4,1;1,2;3,2;6u,j;b,1;r,3;1,1;2,2;6,1",
 	T: "174,b;1,1;1a,l;g,1;2t,7;2,6;2,2;1,4;bt,9;16,o;1,t;1clb,1"
-}, og = {
+}, sg = {
 	1569: [
 		65152,
 		0,
@@ -14891,13 +14891,13 @@ var ag = {
 		0,
 		0
 	]
-}, sg = {
+}, cg = {
 	لآ: [65269, 65270],
 	لأ: [65271, 65272],
 	لإ: [65273, 65274],
 	لا: [65275, 65276]
-}, cg = 1604, lg = /[\u0600-\u06ff\u0750-\u077f\u0870-\u089f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]/;
-function ug(e, t, n) {
+}, lg = 1604, ug = /[\u0600-\u06ff\u0750-\u077f\u0870-\u089f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]/;
+function dg(e, t, n) {
 	let r = 0;
 	for (let i of e.split(";")) {
 		let [e, a] = i.split(",").map((e) => parseInt(e, 36)), o = r + e;
@@ -14905,52 +14905,52 @@ function ug(e, t, n) {
 		r = o + a;
 	}
 }
-var dg = /* @__PURE__ */ new Map();
-for (let [e, t] of Object.entries(ag)) ug(t, e, dg);
-function fg(e) {
-	return dg.get(e) ?? "U";
-}
+var fg = /* @__PURE__ */ new Map();
+for (let [e, t] of Object.entries(og)) dg(t, e, fg);
 function pg(e) {
-	return e === "D" || e === "L" || e === "C";
+	return fg.get(e) ?? "U";
 }
 function mg(e) {
+	return e === "D" || e === "L" || e === "C";
+}
+function hg(e) {
 	return e === "D" || e === "R" || e === "C";
 }
-function hg(e, t, n) {
+function gg(e, t, n) {
 	return e === "D" ? t && n ? 3 : t ? 1 : n ? 2 : 0 : e === "R" ? +!!t : e === "L" ? n ? 2 : 0 : null;
 }
-function gg(e) {
+function _g(e) {
 	return [...e].map((e) => {
 		let t = e.codePointAt(0);
 		return {
 			codePoint: t,
-			type: fg(t),
+			type: pg(t),
 			form: null
 		};
 	});
 }
-function _g(e) {
+function vg(e) {
 	let t = e.filter((e) => e.type !== "T");
 	for (let e = 0; e < t.length; e++) {
-		let n = t[e], r = e > 0 && pg(t[e - 1].type), i = e + 1 < t.length && mg(t[e + 1].type);
-		n.form = hg(n.type, r, i);
+		let n = t[e], r = e > 0 && mg(t[e - 1].type), i = e + 1 < t.length && hg(t[e + 1].type);
+		n.form = gg(n.type, r, i);
 	}
 }
-function vg(e) {
+function yg(e) {
 	let t = !1;
 	for (let n of e) n.type === "T" ? n.form = t ? 3 : 0 : t = n.form === 2 || n.form === 3;
 }
-function yg(e) {
+function bg(e) {
 	let t = [];
 	for (let n = 0; n < e.length; n++) {
 		let r = e[n];
-		if (r.codePoint !== cg) {
+		if (r.codePoint !== lg) {
 			t.push(r);
 			continue;
 		}
 		let i = n + 1;
 		for (; i < e.length && e[i].type === "T";) i++;
-		let a = e[i], o = a && sg[String.fromCodePoint(cg, a.codePoint)];
+		let a = e[i], o = a && cg[String.fromCodePoint(lg, a.codePoint)];
 		if (!o) {
 			t.push(r);
 			continue;
@@ -14964,29 +14964,29 @@ function yg(e) {
 	}
 	return t;
 }
-function bg(e) {
+function xg(e) {
 	if (e.form === null) return e.codePoint;
-	let t = og[e.codePoint];
+	let t = sg[e.codePoint];
 	return t && (t[e.form] || t[0]) || e.codePoint;
 }
-function xg(e) {
-	if (!lg.test(e)) return e;
-	let t = gg(e);
-	return _g(t), vg(t), yg(t).map((e) => String.fromCodePoint(bg(e))).join("");
-}
-function Sg(e, t, n) {
-	let r = t.layout.get("text-transform").evaluate(n, {});
-	return r === "uppercase" ? e = e.toLocaleUpperCase() : r === "lowercase" && (e = e.toLocaleLowerCase()), (Jh.applyArabicShaping ?? xg)(e);
+function Sg(e) {
+	if (!ug.test(e)) return e;
+	let t = _g(e);
+	return vg(t), yg(t), bg(t).map((e) => String.fromCodePoint(xg(e))).join("");
 }
 function Cg(e, t, n) {
-	for (let r of e.sections) r.text = Sg(r.text, t, n);
-	return e;
+	let r = t.layout.get("text-transform").evaluate(n, {});
+	return r === "uppercase" ? e = e.toLocaleUpperCase() : r === "lowercase" && (e = e.toLocaleLowerCase()), (Yh.applyArabicShaping ?? Sg)(e);
 }
 function wg(e, t, n) {
+	for (let r of e.sections) r.text = Cg(r.text, t, n);
+	return e;
+}
+function Tg(e, t, n) {
 	let r = n ? t.last.points : t.first.points, i = n ? r[r.length - 1] : r[0];
 	return `${e}:${i.x}:${i.y}`;
 }
-function Tg(e) {
+function Eg(e) {
 	let t = e.first.points, n = t.length;
 	for (let t = e.first.next; t; t = t.next) n += t.points.length - 1;
 	let r = Array(n);
@@ -14998,19 +14998,19 @@ function Tg(e) {
 	}
 	return r;
 }
-function Eg(e, t, n, r, i) {
+function Dg(e, t, n, r, i) {
 	let a = t[n];
 	delete t[n], t[r] = a;
 	let o = e[a];
 	return o.last.next = i.first, o.last = i.last, a;
 }
-function Dg(e, t, n, r, i) {
+function Og(e, t, n, r, i) {
 	let a = t[r];
 	delete t[r], t[n] = a;
 	let o = e[a];
 	return i.last.next = o.first, o.first = i.first, a;
 }
-function Og(e) {
+function kg(e) {
 	let t = {}, n = {}, r = [];
 	for (let i of e) {
 		let e = i.text ? i.text.toString() : null, a = {
@@ -15025,12 +15025,12 @@ function Og(e) {
 			r.push(o);
 			continue;
 		}
-		let s = wg(e, o), c = wg(e, o, !0);
+		let s = Tg(e, o), c = Tg(e, o, !0);
 		if (s in n && c in t && n[s] !== t[c]) {
-			let i = Dg(r, t, s, c, o), a = Eg(r, n, s, c, r[i]);
-			delete t[s], delete n[c], n[wg(e, r[a], !0)] = a, r[i].feature.geometry = null;
-		} else if (s in n) Eg(r, n, s, c, o);
-		else if (c in t) Dg(r, t, s, c, o);
+			let i = Og(r, t, s, c, o), a = Dg(r, n, s, c, r[i]);
+			delete t[s], delete n[c], n[Tg(e, r[a], !0)] = a, r[i].feature.geometry = null;
+		} else if (s in n) Dg(r, n, s, c, o);
+		else if (c in t) Og(r, t, s, c, o);
 		else {
 			let e = r.push(o) - 1;
 			t[s] = e, n[c] = e;
@@ -15039,67 +15039,67 @@ function Og(e) {
 	let i = [];
 	for (let e of r) {
 		let t = e.feature;
-		t.geometry && (e.first.next && (t.geometry[0] = Tg(e)), i.push(t));
+		t.geometry && (e.first.next && (t.geometry[0] = Eg(e)), i.push(t));
 	}
 	return i;
 }
-var kg = typeof Intl < "u" && "Segmenter" in Intl, Ag, jg;
-function Mg(e) {
-	if (!kg || !ng(e)) return [...e];
-	Ag ??= new Intl.Segmenter(void 0, { granularity: "grapheme" });
+var Ag = typeof Intl < "u" && "Segmenter" in Intl, jg, Mg;
+function Ng(e) {
+	if (!Ag || !rg(e)) return [...e];
+	jg ??= new Intl.Segmenter(void 0, { granularity: "grapheme" });
 	let t = [];
-	for (let { segment: n } of Ag.segment(e)) {
+	for (let { segment: n } of jg.segment(e)) {
 		let e = t.length - 1;
-		e >= 0 && ig(t[e], n) ? t[e] += n : t.push(n);
+		e >= 0 && ag(t[e], n) ? t[e] += n : t.push(n);
 	}
 	return t;
 }
-function Ng(e) {
+function Pg(e) {
 	let t = /* @__PURE__ */ new Set();
-	if (kg) {
-		jg ??= new Intl.Segmenter(void 0, { granularity: "word" });
-		for (let { index: n } of jg.segment(e)) t.add(n);
+	if (Ag) {
+		Mg ??= new Intl.Segmenter(void 0, { granularity: "word" });
+		for (let { index: n } of Mg.segment(e)) t.add(n);
 		return t;
 	}
 	let n = 0;
 	for (let r of e.split(/\b|(?=\p{Ideo})/u)) t.add(n), n += r.length;
 	return t;
 }
-function Pg(e) {
+function Fg(e) {
 	let t = e.codePointAt(0);
 	return e.length > (t > 65535 ? 2 : 1);
 }
-function Fg(e) {
+function Ig(e) {
 	return /\s/u.test(String.fromCodePoint(e));
 }
-function Ig(e) {
+function Lg(e) {
 	return /[\p{P}\p{S}]/u.test(String.fromCodePoint(e));
 }
-function Lg(e) {
-	for (let t of e) if (eg(t.codePointAt(0))) return !0;
-	return !1;
-}
 function Rg(e) {
-	for (let t of e) if (!zg(t.codePointAt(0))) return !1;
-	return !0;
+	for (let t of e) if (tg(t.codePointAt(0))) return !0;
+	return !1;
 }
 function zg(e) {
-	return !Yh(e);
+	for (let t of e) if (!Bg(t.codePointAt(0))) return !1;
+	return !0;
 }
 function Bg(e) {
-	return !(eg(e) || tg(e));
+	return !Xh(e);
 }
 function Vg(e) {
-	return /\p{sc=Arab}/u.test(String.fromCodePoint(e));
+	return !(tg(e) || ng(e));
 }
 function Hg(e) {
-	return Xh(e);
+	return /\p{sc=Arab}/u.test(String.fromCodePoint(e));
 }
 function Ug(e) {
-	for (let t of e) if (Hg(t.codePointAt(0))) return !0;
+	return Zh(e);
+}
+function Wg(e) {
+	for (let t of e) if (Ug(t.codePointAt(0))) return !0;
 	return !1;
 }
-var Wg = {
+var Gg = {
 	"!": "︕",
 	"#": "＃",
 	$: "＄",
@@ -15185,20 +15185,20 @@ var Wg = {
 	"｢": "﹁",
 	"｣": "﹂"
 };
-function Gg(e) {
+function Kg(e) {
 	let t = "", n = {
 		premature: !0,
 		value: void 0
 	}, r = e[Symbol.iterator](), i = r.next(), a = e[Symbol.iterator]();
 	a.next();
 	let o = a.next();
-	for (; !i.done;) (o.done || !Bg(o.value.codePointAt(0)) || Wg[o.value]) && (n.premature || !Bg(n.value.codePointAt(0)) || Wg[n.value]) && Wg[i.value] ? t += Wg[i.value] : t += i.value, n = {
+	for (; !i.done;) (o.done || !Vg(o.value.codePointAt(0)) || Gg[o.value]) && (n.premature || !Vg(n.value.codePointAt(0)) || Gg[n.value]) && Gg[i.value] ? t += Gg[i.value] : t += i.value, n = {
 		value: i.value,
 		premature: !1
 	}, i = r.next(), o = a.next();
 	return t;
 }
-var Kg = {
+var qg = {
 	10: !0,
 	13: !0,
 	32: !0,
@@ -15213,8 +15213,8 @@ var Kg = {
 	8208: !0,
 	8211: !0,
 	8231: !0
-}, qg = { 40: !0 };
-function Jg(e, t, n, r, i, a) {
+}, Jg = { 40: !0 };
+function Yg(e, t, n, r, i, a) {
 	if ("fontStack" in t) {
 		let r = n[t.fontStack]?.default, a = r?.[e];
 		if (a) return a.metrics.advance * t.scale + i;
@@ -15230,21 +15230,21 @@ function Jg(e, t, n, r, i, a) {
 		return e ? e.displaySize[0] * t.scale * 24 / a + i : 0;
 	}
 }
-function Yg(e, t, n, r) {
+function Xg(e, t, n, r) {
 	let i = (e - t) ** 2;
 	return r ? e < t ? i / 2 : i * 2 : i + Math.abs(n) * n;
 }
-function Xg(e) {
+function Zg(e) {
 	return /^\s+$/u.test(e);
 }
-function Zg(e, t, n) {
+function Qg(e, t, n) {
 	let r = 0;
 	return (e === 10 || e === 13) && (r -= 1e4), n && (r += 150), (e === 40 || e === 65288) && (r += 50), (t === 41 || t === 65289) && (r += 50), r;
 }
-function Qg(e, t, n, r, i, a) {
-	let o = null, s = Yg(t, n, i, a);
+function $g(e, t, n, r, i, a) {
+	let o = null, s = Xg(t, n, i, a);
 	for (let e of r) {
-		let r = Yg(t - e.x, n, i, a) + e.badness;
+		let r = Xg(t - e.x, n, i, a) + e.badness;
 		r <= s && (o = e, s = r);
 	}
 	return {
@@ -15254,15 +15254,15 @@ function Qg(e, t, n, r, i, a) {
 		badness: s
 	};
 }
-function $g(e) {
-	return e ? $g(e.priorBreak).concat(e.index) : [];
+function e_(e) {
+	return e ? e_(e.priorBreak).concat(e.index) : [];
 }
-var e_ = class e {
+var t_ = class e {
 	constructor(e = "", t = [], n = []) {
 		this.text = e, this.sections = t, this.sectionIndex = n, this.imageSectionID = null, this.cachedGraphemes = null;
 	}
 	graphemes() {
-		return this.cachedGraphemes ??= Mg(this.text), this.cachedGraphemes;
+		return this.cachedGraphemes ??= Ng(this.text), this.cachedGraphemes;
 	}
 	static fromFeature(t, n, r, i) {
 		let a = new e();
@@ -15279,7 +15279,7 @@ var e_ = class e {
 		return this.sectionIndex[e];
 	}
 	verticalizePunctuation(e = {}, t) {
-		let n = Gg(this.text), r = 0;
+		let n = Kg(this.text), r = 0;
 		this.cachedGraphemes = this.graphemes().map((i, a) => {
 			let o = n.slice(r, r + i.length);
 			r += i.length;
@@ -15292,9 +15292,9 @@ var e_ = class e {
 	}
 	trim() {
 		let e = this.graphemes(), t = 0;
-		for (; t < e.length && Xg(e[t]);) t++;
+		for (; t < e.length && Zg(e[t]);) t++;
 		let n = e.length;
-		for (; n > t && Xg(e[n - 1]);) n--;
+		for (; n > t && Zg(e[n - 1]);) n--;
 		this.text = e.slice(t, n).join(""), this.sectionIndex = this.sectionIndex.slice(t, n), this.cachedGraphemes = null;
 	}
 	substring(t, n) {
@@ -15327,7 +15327,7 @@ var e_ = class e {
 		};
 	}
 	_appendSection(e, t) {
-		let n = this.graphemes(), r = n.length > 0 ? n[n.length - 1] : "", i = Mg(r + e);
+		let n = this.graphemes(), r = n.length > 0 ? n[n.length - 1] : "", i = Ng(r + e);
 		this.text += e, this.cachedGraphemes = n.slice(0, r ? -1 : void 0).concat(i);
 		let a = i.length - +!!r;
 		for (let e = 0; e < a; e++) this.sectionIndex.push(t);
@@ -15362,23 +15362,23 @@ var e_ = class e {
 		for (let t = 0; t < l.length; t++) {
 			let a = l[t];
 			if (t > 0) {
-				let e = l[t - 1].codePointAt(0), n = a.codePointAt(0), r = $h(e), i = rg(e) && rg(n);
-				(Kg[e] || r || "imageName" in this.getSection(t - 1) || l[t + 1] !== void 0 && qg[n] || i && (u ??= Ng(this.text)).has(f)) && o.push(Qg(t, d, s, o, Zg(e, n, r && c), !1));
+				let e = l[t - 1].codePointAt(0), n = a.codePointAt(0), r = eg(e), i = ig(e) && ig(n);
+				(qg[e] || r || "imageName" in this.getSection(t - 1) || l[t + 1] !== void 0 && Jg[n] || i && (u ??= Pg(this.text)).has(f)) && o.push($g(t, d, s, o, Qg(e, n, r && c), !1));
 			}
-			Fg(a.codePointAt(0)) || (d += Jg(a, this.getSection(t), n, r, e, i)), f += a.length;
+			Ig(a.codePointAt(0)) || (d += Yg(a, this.getSection(t), n, r, e, i)), f += a.length;
 		}
-		return $g(Qg(this.length(), d, s, o, 0, !0));
+		return e_($g(this.length(), d, s, o, 0, !0));
 	}
 	determineTotalWidth(e, t, n, r) {
 		let i = 0, a = 0;
 		for (let o of this.graphemes()) {
 			let s = this.getSection(a);
-			i += Jg(o, s, t, n, e, r), a++;
+			i += Yg(o, s, t, n, e, r), a++;
 		}
 		return i;
 	}
 };
-function t_() {
+function n_() {
 	return (function(e) {
 		var t = {
 			R: "13k,1a,2,3,3,2+1j,ch+16,a+1,5+2,2+n,5,a,4,6+16,4+3,h+1b,4mo,179q,2+9,2+11,2i9+7y,2+68,4,3+4,5+13,4+3,2+4k,3+29,8+cf,1t+7z,w+17,3+3m,1t+3z,16o1+5r,8+30,8+mc,29+1r,29+4v,75+73",
@@ -15776,30 +15776,30 @@ function t_() {
 		return e.closingToOpeningBracket = b, e.getBidiCharType = d, e.getBidiCharTypeName = f, e.getCanonicalBracket = x, e.getEmbeddingLevels = de, e.getMirroredCharacter = he, e.getMirroredCharactersMap = ge, e.getReorderSegments = _e, e.getReorderedIndices = ye, e.getReorderedString = ve, e.openingToClosingBracket = y, Object.defineProperty(e, "__esModule", { value: !0 }), e;
 	})({});
 }
-var n_ = t_(), r_ = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/, i_ = /* @__PURE__ */ new Set([
+var r_ = n_(), i_ = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/, a_ = /* @__PURE__ */ new Set([
 	"WS",
 	"FSI",
 	"LRI",
 	"RLI",
 	"PDI"
-]), a_ = /* @__PURE__ */ new Set(["S", "B"]);
-function o_(e, t, n, r) {
+]), o_ = /* @__PURE__ */ new Set(["S", "B"]);
+function s_(e, t, n, r) {
 	let i = [], a = n;
-	for (let o of Mg(e.slice(n, r))) i.push({
+	for (let o of Ng(e.slice(n, r))) i.push({
 		index: a,
 		text: o,
 		level: t[a]
 	}), a += o.length;
 	return i;
 }
-function s_(e, t) {
+function c_(e, t) {
 	let n = !0;
 	for (let r = e.length - 1; r >= 0; r--) {
-		let i = n_.getBidiCharTypeName(e[r].text[0]);
-		a_.has(i) ? (e[r].level = t, n = !0) : n && i_.has(i) ? e[r].level = t : n = !1;
+		let i = r_.getBidiCharTypeName(e[r].text[0]);
+		o_.has(i) ? (e[r].level = t, n = !0) : n && a_.has(i) ? e[r].level = t : n = !1;
 	}
 }
-function c_(e, t) {
+function l_(e, t) {
 	let n = t, r = Infinity;
 	for (let { level: t } of e) t > n && (n = t), (t | 1) < r && (r = t | 1);
 	let i = e.slice();
@@ -15812,19 +15812,19 @@ function c_(e, t) {
 	}
 	return i;
 }
-function l_(e) {
-	return e.level % 2 == 0 ? e.text : n_.getMirroredCharacter(e.text) ?? e.text;
+function u_(e) {
+	return e.level % 2 == 0 ? e.text : r_.getMirroredCharacter(e.text) ?? e.text;
 }
-function u_(e, t) {
+function d_(e, t) {
 	return e.find((e) => t >= e.start && t <= e.end)?.level ?? 0;
 }
-function d_(e, t, n, r, i) {
-	let a = o_(e, t, r, i);
-	s_(a, n);
+function f_(e, t, n, r, i) {
+	let a = s_(e, t, r, i);
+	c_(a, n);
 	let o = "", s = [];
-	for (let e of c_(a, n)) {
-		if (r_.test(e.text)) continue;
-		let t = l_(e);
+	for (let e of l_(a, n)) {
+		if (i_.test(e.text)) continue;
+		let t = u_(e);
 		o += t, s.push(...Array(t.length).fill(e.index));
 	}
 	return {
@@ -15832,7 +15832,7 @@ function d_(e, t, n, r, i) {
 		sourceIndices: s
 	};
 }
-function xee(e, t) {
+function p_(e, t) {
 	let n = t.filter((t) => t > 0 && t < e.length), r = [.../* @__PURE__ */ new Set([
 		0,
 		...n,
@@ -15841,17 +15841,17 @@ function xee(e, t) {
 	for (let e = 0; e + 1 < r.length; e++) i.push([r[e], r[e + 1]]);
 	return i;
 }
-function f_(e, t) {
-	let { levels: n, paragraphs: r } = n_.getEmbeddingLevels(e);
-	return xee(e, t.concat(r.map((e) => e.start))).map(([t, i]) => d_(e, n, u_(r, t), t, i));
+function m_(e, t) {
+	let { levels: n, paragraphs: r } = r_.getEmbeddingLevels(e);
+	return p_(e, t.concat(r.map((e) => e.start))).map(([t, i]) => f_(e, n, d_(r, t), t, i));
 }
-function See(e, t) {
-	return f_(e, t).map((e) => e.text);
+function bee(e, t) {
+	return m_(e, t).map((e) => e.text);
 }
-function Cee(e, t, n) {
-	return f_(e, n).map((e) => [e.text, e.sourceIndices.map((e) => t[e] ?? 0)]);
+function xee(e, t, n) {
+	return m_(e, n).map((e) => [e.text, e.sourceIndices.map((e) => t[e] ?? 0)]);
 }
-var p_ = 4294967296, m_ = typeof TextDecoder > "u" ? null : new TextDecoder("utf-8"), h_ = class {
+var h_ = 4294967296, g_ = typeof TextDecoder > "u" ? null : new TextDecoder("utf-8"), __ = class {
 	constructor(e) {
 		this.buf = ArrayBuffer.isView(e) ? e : new Uint8Array(e), this.dataView = new DataView(this.buf.buffer, this.buf.byteOffset, this.buf.byteLength), this.pos = 0, this.type = 0, this._valueStart = -1, this.length = this.buf.length;
 	}
@@ -15872,11 +15872,11 @@ var p_ = 4294967296, m_ = typeof TextDecoder > "u" ? null : new TextDecoder("utf
 		return this.pos += 4, e;
 	}
 	readFixed64() {
-		let e = this.dataView.getUint32(this.pos, !0) + this.dataView.getUint32(this.pos + 4, !0) * p_;
+		let e = this.dataView.getUint32(this.pos, !0) + this.dataView.getUint32(this.pos + 4, !0) * h_;
 		return this.pos += 8, e;
 	}
 	readSFixed64() {
-		let e = this.dataView.getUint32(this.pos, !0) + this.dataView.getInt32(this.pos + 4, !0) * p_;
+		let e = this.dataView.getUint32(this.pos, !0) + this.dataView.getInt32(this.pos + 4, !0) * h_;
 		return this.pos += 8, e;
 	}
 	readFloat() {
@@ -15891,7 +15891,7 @@ var p_ = 4294967296, m_ = typeof TextDecoder > "u" ? null : new TextDecoder("utf
 		let t = this.buf, n = t[this.pos++];
 		if (n < 128) return n;
 		let r = n & 127, i;
-		return i = t[this.pos++], r |= (i & 127) << 7, i < 128 || (i = t[this.pos++], r |= (i & 127) << 14, i < 128) || (i = t[this.pos++], r |= (i & 127) << 21, i < 128) ? r : (i = t[this.pos], r |= (i & 15) << 28, wee(r, e, this));
+		return i = t[this.pos++], r |= (i & 127) << 7, i < 128 || (i = t[this.pos++], r |= (i & 127) << 14, i < 128) || (i = t[this.pos++], r |= (i & 127) << 21, i < 128) ? r : (i = t[this.pos], r |= (i & 15) << 28, See(r, e, this));
 	}
 	readSVarint() {
 		let e = this.readVarint();
@@ -15902,7 +15902,7 @@ var p_ = 4294967296, m_ = typeof TextDecoder > "u" ? null : new TextDecoder("utf
 	}
 	readString() {
 		let e = this.readVarint() + this.pos, t = this.pos;
-		return this.pos = e, e - t >= 12 && m_ ? m_.decode(this.buf.subarray(t, e)) : Eee(this.buf, t, e);
+		return this.pos = e, e - t >= 12 && g_ ? g_.decode(this.buf.subarray(t, e)) : wee(this.buf, t, e);
 	}
 	readBytes() {
 		let e = this.readVarint() + this.pos, t = this.buf.subarray(this.pos, e);
@@ -15970,15 +15970,15 @@ var p_ = 4294967296, m_ = typeof TextDecoder > "u" ? null : new TextDecoder("utf
 		else throw Error(`Unimplemented type: ${t}`);
 	}
 };
-function wee(e, t, n) {
+function See(e, t, n) {
 	let r = n.buf, i, a;
-	if (a = r[n.pos++], i = (a & 112) >> 4, a < 128 || (a = r[n.pos++], i |= (a & 127) << 3, a < 128) || (a = r[n.pos++], i |= (a & 127) << 10, a < 128) || (a = r[n.pos++], i |= (a & 127) << 17, a < 128) || (a = r[n.pos++], i |= (a & 127) << 24, a < 128) || (a = r[n.pos++], i |= (a & 1) << 31, a < 128)) return Tee(e, i, t);
+	if (a = r[n.pos++], i = (a & 112) >> 4, a < 128 || (a = r[n.pos++], i |= (a & 127) << 3, a < 128) || (a = r[n.pos++], i |= (a & 127) << 10, a < 128) || (a = r[n.pos++], i |= (a & 127) << 17, a < 128) || (a = r[n.pos++], i |= (a & 127) << 24, a < 128) || (a = r[n.pos++], i |= (a & 1) << 31, a < 128)) return Cee(e, i, t);
 	throw Error("Expected varint not more than 10 bytes");
 }
-function Tee(e, t, n) {
+function Cee(e, t, n) {
 	return n ? t * 4294967296 + (e >>> 0) : (t >>> 0) * 4294967296 + (e >>> 0);
 }
-function Eee(e, t, n) {
+function wee(e, t, n) {
 	let r = "", i = t;
 	for (; i < n;) {
 		let t = e[i], a = null, o = t > 239 ? 4 : t > 223 ? 3 : t > 191 ? 2 : 1;
@@ -15988,12 +15988,12 @@ function Eee(e, t, n) {
 	}
 	return r;
 }
-function Dee(e, t, n) {
-	e === 1 && n.readMessage(Oee, t);
+function Tee(e, t, n) {
+	e === 1 && n.readMessage(Eee, t);
 }
-function Oee(e, t, n) {
+function Eee(e, t, n) {
 	if (e === 3) {
-		let { id: e, bitmap: r, width: i, height: a, left: o, top: s, advance: c } = n.readMessage(kee, {});
+		let { id: e, bitmap: r, width: i, height: a, left: o, top: s, advance: c } = n.readMessage(Dee, {});
 		t.push({
 			id: e,
 			bitmap: new Tf({
@@ -16010,20 +16010,20 @@ function Oee(e, t, n) {
 		});
 	}
 }
-function kee(e, t, n) {
+function Dee(e, t, n) {
 	e === 1 ? t.id = n.readVarint() : e === 2 ? t.bitmap = n.readBytes() : e === 3 ? t.width = n.readVarint() : e === 4 ? t.height = n.readVarint() : e === 5 ? t.left = n.readSVarint() : e === 6 ? t.top = n.readSVarint() : e === 7 && (t.advance = n.readVarint());
 }
-function Aee(e) {
-	return new h_(e).readFields(Dee, []);
+function Oee(e) {
+	return new __(e).readFields(Tee, []);
 }
-function g_(e) {
+function v_(e) {
 	return typeof e?.renderWithWebGL == "function";
 }
-function jee(e) {
+function kee(e) {
 	let { userImage: t } = e;
-	return !t?.render || !t.render() ? !1 : (g_(t.data) || e.data.replace(new Uint8Array(t.data.buffer)), !0);
+	return !t?.render || !t.render() ? !1 : (v_(t.data) || e.data.replace(new Uint8Array(t.data.buffer)), !0);
 }
-function __(e) {
+function y_(e) {
 	let t = 0, n = 0;
 	for (let r of e) t += r.w * r.h, n = Math.max(n, r.w);
 	e.sort((e, t) => t.h - e.h);
@@ -16054,7 +16054,7 @@ function __(e) {
 		fill: t / (i * a) || 0
 	};
 }
-var v_ = class {
+var b_ = class {
 	constructor(e, { pixelRatio: t, version: n, isWebGLImage: r = !1, stretchX: i, stretchY: a, content: o, textFitWidth: s, textFitHeight: c }) {
 		this.paddedRect = e, this.pixelRatio = t, this.stretchX = i, this.stretchY = a, this.content = o, this.version = n, this.needsFirstWebGLRender = r, this.textFitWidth = s, this.textFitHeight = c;
 	}
@@ -16070,13 +16070,13 @@ var v_ = class {
 	get displaySize() {
 		return [(this.paddedRect.w - 2) / this.pixelRatio, (this.paddedRect.h - 2) / this.pixelRatio];
 	}
-}, Mee = class {
+}, Aee = class {
 	constructor(e, t) {
 		let n = {}, r = {};
 		this.haveRenderCallbacks = [], this.patchedUpdateVersion = -1;
 		let i = [];
 		this.addImages(e, n, i), this.addImages(t, r, i);
-		let { w: a, h: o } = __(i), s = new Ef({
+		let { w: a, h: o } = y_(i), s = new Ef({
 			width: a || 1,
 			height: o || 1
 		});
@@ -16148,7 +16148,7 @@ var v_ = class {
 				w: i.data.width + 2,
 				h: i.data.height + 2
 			};
-			n.push(a), t[r] = new v_(a, i), i.hasRenderCallback && this.haveRenderCallbacks.push(r);
+			n.push(a), t[r] = new b_(a, i), i.hasRenderCallback && this.haveRenderCallbacks.push(r);
 		}
 	}
 	patchUpdatedImages(e, t) {
@@ -16162,7 +16162,7 @@ var v_ = class {
 		if (!e || !t || !e.needsFirstWebGLRender && e.version === t.version) return;
 		e.needsFirstWebGLRender = !1, e.version = t.version;
 		let [r, i] = e.tl, a = t.userImage?.data;
-		if (!g_(a)) {
+		if (!v_(a)) {
 			n.update(t.data, void 0, {
 				x: r,
 				y: i
@@ -16180,31 +16180,31 @@ var v_ = class {
 		}), n.context.setDirty();
 	}
 };
-G("ImagePosition", v_), G("ImageAtlas", Mee);
-var y_ = /* @__PURE__ */ function(e) {
+G("ImagePosition", b_), G("ImageAtlas", Aee);
+var x_ = /* @__PURE__ */ function(e) {
 	return e[e.none = 0] = "none", e[e.horizontal = 1] = "horizontal", e[e.vertical = 2] = "vertical", e[e.horizontalOnly = 3] = "horizontalOnly", e;
-}(y_ || {});
-function Nee(e) {
+}(x_ || {});
+function jee(e) {
 	for (let t of e) if (t.positionedGlyphs.length !== 0) return !1;
 	return !0;
 }
-function Pee(e, t) {
+function Mee(e, t) {
 	let n = [], r = 0;
 	for (let i of t) n.push(e.substring(r, i)), r = i;
 	return r < e.length() && n.push(e.substring(r, e.length())), n;
 }
-var b_ = /^\p{gc=M}$/u;
-function Fee(e) {
+var S_ = /^\p{gc=M}$/u;
+function Nee(e) {
 	let t = [], n = 0;
 	for (; n < e.length;) {
-		if (!b_.test(e[n])) {
+		if (!S_.test(e[n])) {
 			t.push(n), n++;
 			continue;
 		}
 		let r = n;
-		for (; r < e.length && b_.test(e[r]);) r++;
+		for (; r < e.length && S_.test(e[r]);) r++;
 		let i = e[r];
-		if (i !== void 0 && Hg(i.codePointAt(0))) {
+		if (i !== void 0 && Ug(i.codePointAt(0))) {
 			t.push(r);
 			for (let e = r - 1; e >= n; e--) t.push(e);
 			n = r + 1;
@@ -16215,36 +16215,36 @@ function Fee(e) {
 	}
 	return t;
 }
-function Iee(e) {
+function Pee(e) {
 	let t = [], n = 0;
 	for (let r of e.graphemes()) t.push(...Array(r.length).fill(e.sectionIndex[n])), n++;
 	return t;
 }
-function Lee(e, t) {
-	let n = t.map((t) => e.toCodeUnitIndex(t)), r = Jh.isParsed() ? Jh : null;
-	if (e.sections.length === 1) return r ? r.processBidirectionalText(e.toString(), n).map((t) => C_(t, e.sections, [...t].map(() => 0))) : See(e.toString(), n).map((t) => x_([...t], e.sections, [...t].map(() => 0)));
-	let i = Iee(e);
-	return r ? r.processStyledBidirectionalText(e.text, i, n).map(([t, n]) => C_(t, e.sections, n)) : Cee(e.text, i, n).map(([t, n]) => {
+function Fee(e, t) {
+	let n = t.map((t) => e.toCodeUnitIndex(t)), r = Yh.isParsed() ? Yh : null;
+	if (e.sections.length === 1) return r ? r.processBidirectionalText(e.toString(), n).map((t) => T_(t, e.sections, [...t].map(() => 0))) : bee(e.toString(), n).map((t) => C_([...t], e.sections, [...t].map(() => 0)));
+	let i = Pee(e);
+	return r ? r.processStyledBidirectionalText(e.text, i, n).map(([t, n]) => T_(t, e.sections, n)) : xee(e.text, i, n).map(([t, n]) => {
 		let r = [...t];
-		return x_(r, e.sections, S_(r).map((e) => n[e] ?? 0));
+		return C_(r, e.sections, w_(r).map((e) => n[e] ?? 0));
 	});
 }
-function x_(e, t, n) {
-	let r = new e_(e.join(""), t, []), i = 0;
+function C_(e, t, n) {
+	let r = new t_(e.join(""), t, []), i = 0;
 	for (let e of r.graphemes()) r.sectionIndex.push(n[i] ?? 0), i += [...e].length;
 	return r;
 }
-function S_(e) {
+function w_(e) {
 	let t = [], n = 0;
 	for (let r of e) t.push(n), n += r.length;
 	return t;
 }
-function C_(e, t, n) {
-	let r = [...e], i = S_(r), a = Fee(r);
-	return x_(a.map((e) => r[e]), t, a.map((e) => n[i[e]] ?? 0));
+function T_(e, t, n) {
+	let r = [...e], i = w_(r), a = Nee(r);
+	return C_(a.map((e) => r[e]), t, a.map((e) => n[i[e]] ?? 0));
 }
-function w_(e, t, n, r, i, a, o, s, c, l, u, d, f, p, m) {
-	let h = e_.fromFeature(e, i, d === 2, t), g = h.determineLineBreaks(l, a, t, r, p), _ = Ug(h.text) ? Lee(h, g) : Pee(h, g), v = [], y = {
+function E_(e, t, n, r, i, a, o, s, c, l, u, d, f, p, m) {
+	let h = t_.fromFeature(e, i, d === 2, t), g = h.determineLineBreaks(l, a, t, r, p), _ = Wg(h.text) ? Fee(h, g) : Mee(h, g), v = [], y = {
 		positionedLines: v,
 		text: h.toString(),
 		top: u[1],
@@ -16255,9 +16255,9 @@ function w_(e, t, n, r, i, a, o, s, c, l, u, d, f, p, m) {
 		iconsInText: !1,
 		verticalizable: !1
 	};
-	return I_(y, t, n, r, _, o, s, c, d, l, f, m), !Nee(v) && y;
+	return L_(y, t, n, r, _, o, s, c, d, l, f, m), !jee(v) && y;
 }
-function T_(e) {
+function D_(e) {
 	let t = .5, n = .5;
 	switch (e) {
 		case "right":
@@ -16284,50 +16284,50 @@ function T_(e) {
 		verticalAlign: n
 	};
 }
-function Ree(e, t, n) {
+function Iee(e, t, n) {
 	let r = t.getMaxScale() * 24, { maxImageWidth: i, maxImageHeight: a } = t.getMaxImageSize(e), o = Math.max(r, a * n);
 	return {
 		verticalLineContentWidth: Math.max(r, i * n),
 		horizontalLineContentHeight: o
 	};
 }
-function E_(e) {
+function O_(e) {
 	switch (e) {
 		case "top": return 0;
 		case "center": return .5;
 		default: return 1;
 	}
 }
-function zee(e, t) {
+function Lee(e, t) {
 	return e?.rect ? e : t ? {
 		rect: null,
 		metrics: t.metrics
 	} : null;
 }
-function D_(e, t, n) {
-	return !(e === 1 || !t && !eg(n) || t && (Fg(n) || Vg(n)));
-}
-function O_(e) {
-	return /\p{Nd}/u.test(String.fromCodePoint(e));
-}
-function k_(e) {
-	return /\p{Lu}/u.test(String.fromCodePoint(e));
+function k_(e, t, n) {
+	return !(e === 1 || !t && !tg(n) || t && (Ig(n) || Hg(n)));
 }
 function A_(e) {
-	let t = e.some(O_) && e.every((e) => O_(e) || Ig(e)), n = e.length <= 3 && e.every((e) => k_(e) || O_(e));
-	return t || n;
+	return /\p{Nd}/u.test(String.fromCodePoint(e));
 }
 function j_(e) {
-	return (O_(e) || k_(e)) && !Vg(e);
+	return /\p{Lu}/u.test(String.fromCodePoint(e));
 }
-function M_(e, t) {
-	return t ? D_(2, !0, e) : !Bg(e) || j_(e) || Ig(e);
+function M_(e) {
+	let t = e.some(A_) && e.every((e) => A_(e) || Lg(e)), n = e.length <= 3 && e.every((e) => j_(e) || A_(e));
+	return t || n;
 }
-function N_(e, t, n) {
+function N_(e) {
+	return (A_(e) || j_(e)) && !Hg(e);
+}
+function Ree(e, t) {
+	return t ? k_(2, !0, e) : !Vg(e) || N_(e) || Lg(e);
+}
+function P_(e, t, n) {
 	let r = !1;
 	for (let i = 0; i < e.length; i++) {
 		if (t[i]) continue;
-		let a = Wg[e[i]];
+		let a = Gg[e[i]];
 		if (a && (i === 0 || t[i - 1]) && (i === e.length - 1 || t[i + 1])) {
 			if (t[i] = !0, n[i]) continue;
 			e[i] = a, r = !0;
@@ -16335,32 +16335,32 @@ function N_(e, t, n) {
 	}
 	return r;
 }
-function P_(e, t, n) {
-	for (; t >= 0 && t < e.length && Fg(e[t]);) t += n;
+function F_(e, t, n) {
+	for (; t >= 0 && t < e.length && Ig(e[t]);) t += n;
 	let r = [];
-	for (; t >= 0 && t < e.length && !eg(e[t]) && !Fg(e[t]);) r.push(e[t]), t += n;
-	return !A_(r) && !r.every(Ig) && r.some(Bg);
+	for (; t >= 0 && t < e.length && !tg(e[t]) && !Ig(e[t]);) r.push(e[t]), t += n;
+	return !M_(r) && !r.every(Lg) && r.some(Vg);
 }
-function F_(e, t) {
+function I_(e, t) {
 	let n = e.graphemes().slice(), r = n.map((e) => e.codePointAt(0)), i = n.map((n, r) => {
 		let i = e.getSection(r);
 		return "fontStack" in i && !!t[i.fontStack]?.vertical?.[n];
-	}), a = r.map(eg), o = (t) => !a[t] && !Fg(r[t]) && !("imageName" in e.getSection(t));
+	}), a = r.map(tg), o = (t) => !a[t] && !Ig(r[t]) && !("imageName" in e.getSection(t));
 	for (let e = 0; e < r.length; e++) {
 		if (!o(e)) continue;
 		let t = e;
 		for (; t + 1 < r.length && o(t + 1);) t++;
-		let n = r.slice(e, t + 1), s = A_(n), c = n.every(Ig), l = c && (P_(r, e - 1, -1) || P_(r, t + 1, 1)), u = !s && n.some(Bg);
-		for (let n = e; n <= t; n++) a[n] = s && j_(r[n]) || i[n] && !l && (c || !u && !Bg(r[n]));
+		let n = r.slice(e, t + 1), s = M_(n), c = n.every(Lg), l = c && (F_(r, e - 1, -1) || F_(r, t + 1, 1)), u = !s && n.some(Vg);
+		for (let n = e; n <= t; n++) a[n] = s && N_(r[n]) || i[n] && !l && (c || !u && !Vg(r[n]));
 		e = t;
 	}
 	if (i.some((e, t) => e && !a[t])) {
 		let n = e.text;
-		if (e.verticalizePunctuation(t, a), e.text !== n) return F_(e, t);
+		if (e.verticalizePunctuation(t, a), e.text !== n) return I_(e, t);
 	}
-	return N_(n, a, i) && (e.text = n.join(""), e.cachedGraphemes = n), a;
+	return P_(n, a, i) && (e.text = n.join(""), e.cachedGraphemes = n), a;
 }
-function I_(e, t, n, r, i, a, o, s, c, l, u, d) {
+function L_(e, t, n, r, i, a, o, s, c, l, u, d) {
 	let f = 0, p = 0, m = 0, h = 0, g = s === "right" ? 1 : s === "left" ? 0 : .5, _ = 24 / d, v = 0;
 	for (let o of i) {
 		o.trim();
@@ -16374,9 +16374,9 @@ function I_(e, t, n, r, i, a, o, s, c, l, u, d) {
 			p += a, ++v;
 			continue;
 		}
-		let b = Ree(r, o, _), x = c === 2 && !u ? F_(o, t) : null, S = o.graphemes();
+		let b = Iee(r, o, _), x = c === 2 && !u ? I_(o, t) : null, S = o.graphemes();
 		for (let a = 0; a < S.length; a++) {
-			let s = o.getSection(a), m = S[a], h = m.codePointAt(0), g = x ? x[a] : D_(c, u, h), v = "fontStack" in s && Pg(m) && !t[s.fontStack]?.default?.[m] ? [...m] : [m];
+			let s = o.getSection(a), m = S[a], h = m.codePointAt(0), g = x ? x[a] : k_(c, u, h), v = "fontStack" in s && Fg(m) && !t[s.fontStack]?.default?.[m] ? [...m] : [m];
 			for (let c of v) {
 				let u = {
 					glyph: c.codePointAt(0),
@@ -16392,10 +16392,10 @@ function I_(e, t, n, r, i, a, o, s, c, l, u, d) {
 					rect: null
 				}, m;
 				if ("fontStack" in s) {
-					if (m = L_(s, c, g, b, t, n), !m) continue;
+					if (m = R_(s, c, g, b, t, n), !m) continue;
 					u.fontStack = s.fontStack;
 				} else {
-					if (e.iconsInText = !0, s.scale *= _, m = R_(s, g, i, b, r), !m) continue;
+					if (e.iconsInText = !0, s.scale *= _, m = z_(s, g, i, b, r), !m) continue;
 					y = Math.max(y, m.imageOffset), u.imageName = s.imageName;
 				}
 				let { rect: h, metrics: v, baselineOffset: x } = m;
@@ -16409,7 +16409,7 @@ function I_(e, t, n, r, i, a, o, s, c, l, u, d) {
 		}
 		if (d.length !== 0) {
 			let e = f - l;
-			m = Math.max(e, m), z_(d, 0, d.length - 1, g);
+			m = Math.max(e, m), B_(d, 0, d.length - 1, g);
 		}
 		f = 0;
 		let C = (i - 1) * 24;
@@ -16417,16 +16417,16 @@ function I_(e, t, n, r, i, a, o, s, c, l, u, d) {
 		let w = a * i + y;
 		p += w, h = Math.max(w, h), ++v;
 	}
-	let { horizontalAlign: y, verticalAlign: b } = T_(o);
-	B_(e.positionedLines, g, y, b, m, h, a, p, i.length), e.top += -b * p, e.bottom = e.top + p, e.left += -y * m, e.right = e.left + m;
+	let { horizontalAlign: y, verticalAlign: b } = D_(o);
+	V_(e.positionedLines, g, y, b, m, h, a, p, i.length), e.top += -b * p, e.bottom = e.top + p, e.left += -y * m, e.right = e.left + m;
 }
-function L_(e, t, n, r, i, a) {
-	let o = n && i[e.fontStack]?.vertical?.[t] ? "vertical" : "default", s = a[e.fontStack]?.[o]?.[t], c = i[e.fontStack]?.[o]?.[t], l = zee(s, c);
+function R_(e, t, n, r, i, a) {
+	let o = n && i[e.fontStack]?.vertical?.[t] ? "vertical" : "default", s = a[e.fontStack]?.[o]?.[t], c = i[e.fontStack]?.[o]?.[t], l = Lee(s, c);
 	if (l === null) return null;
 	let u;
 	if (n) u = r.verticalLineContentWidth - e.scale * 24;
 	else {
-		let t = E_(e.verticalAlign);
+		let t = O_(e.verticalAlign);
 		u = (r.horizontalLineContentHeight - e.scale * 24) * t;
 	}
 	return {
@@ -16435,7 +16435,7 @@ function L_(e, t, n, r, i, a) {
 		baselineOffset: u
 	};
 }
-function R_(e, t, n, r, i) {
+function z_(e, t, n, r, i) {
 	let a = i[e.imageName];
 	if (!a) return null;
 	let o = a.paddedRect, s = a.displaySize, c = {
@@ -16447,7 +16447,7 @@ function R_(e, t, n, r, i) {
 	}, l;
 	if (t) l = r.verticalLineContentWidth - s[1] * e.scale;
 	else {
-		let t = E_(e.verticalAlign);
+		let t = O_(e.verticalAlign);
 		l = (r.horizontalLineContentHeight - s[1] * e.scale) * t;
 	}
 	let u = (t ? s[0] : s[1]) * e.scale - 24 * n;
@@ -16458,18 +16458,18 @@ function R_(e, t, n, r, i) {
 		imageOffset: u
 	};
 }
-function z_(e, t, n, r) {
+function B_(e, t, n, r) {
 	if (r === 0) return;
 	let i = e[n], a = i.metrics.advance * i.scale, o = (e[n].x + a) * r;
 	for (let r = t; r <= n; r++) e[r].x -= o;
 }
-function B_(e, t, n, r, i, a, o, s, c) {
+function V_(e, t, n, r, i, a, o, s, c) {
 	let l = (t - n) * i, u = 0;
 	u = a === o ? -r * c * o + .5 * o : -s * r - -17;
 	for (let t of e) for (let e of t.positionedGlyphs) e.x += l, e.y += u;
 }
-function V_(e, t, n) {
-	let { horizontalAlign: r, verticalAlign: i } = T_(n), a = t[0], o = t[1], s = a - e.displaySize[0] * r, c = s + e.displaySize[0], l = o - e.displaySize[1] * i;
+function H_(e, t, n) {
+	let { horizontalAlign: r, verticalAlign: i } = D_(n), a = t[0], o = t[1], s = a - e.displaySize[0] * r, c = s + e.displaySize[0], l = o - e.displaySize[1] * i;
 	return {
 		image: e,
 		top: l,
@@ -16478,7 +16478,7 @@ function V_(e, t, n) {
 		right: c
 	};
 }
-function H_(e) {
+function U_(e) {
 	let t = e.left, n = e.top, r = e.right - t, i = e.bottom - n, a = e.image.content[2] - e.image.content[0], o = e.image.content[3] - e.image.content[1], s = e.image.textFitWidth ?? "stretchOrShrink", c = e.image.textFitHeight ?? "stretchOrShrink", l = a / o;
 	if (c === "proportional") {
 		if (s === "stretchOnly" && r / i < l || s === "proportional") {
@@ -16496,7 +16496,7 @@ function H_(e) {
 		y2: n + i
 	};
 }
-function U_(e, t, n, r, i, a) {
+function W_(e, t, n, r, i, a) {
 	let o = e.image, s;
 	if (o.content) {
 		let e = o.content, t = o.pixelRatio || 1;
@@ -16519,8 +16519,8 @@ function U_(e, t, n, r, i, a) {
 		collisionPadding: s
 	};
 }
-var W_ = 32640;
-function G_(e, t) {
+var G_ = 32640;
+function K_(e, t) {
 	let { expression: n } = t;
 	if (n.kind === "constant") return {
 		kind: "constant",
@@ -16528,7 +16528,7 @@ function G_(e, t) {
 	};
 	if (n.kind === "source") return { kind: "source" };
 	if (n.kind === "composite") {
-		let { minZoom: t, maxZoom: r } = K_(n.zoomStops, e);
+		let { minZoom: t, maxZoom: r } = q_(n.zoomStops, e);
 		return {
 			kind: "composite",
 			minZoom: t,
@@ -16537,7 +16537,7 @@ function G_(e, t) {
 		};
 	}
 	{
-		let t = q_(n), r = n.evaluate(new gl(e + 1));
+		let t = J_(n), r = n.evaluate(new gl(e + 1));
 		return {
 			kind: "camera",
 			zoomStops: n.zoomStops,
@@ -16547,7 +16547,7 @@ function G_(e, t) {
 		};
 	}
 }
-function K_(e, t) {
+function q_(e, t) {
 	let n = 0;
 	for (; n < e.length && e[n] <= t;) n++;
 	n = Math.max(0, n - 1);
@@ -16558,29 +16558,29 @@ function K_(e, t) {
 		maxZoom: e[r]
 	};
 }
-function q_(e) {
+function J_(e) {
 	return e.zoomStops.map((t) => e.evaluate(new gl(t === -Infinity ? e.zoomStops[1] - 1 : t)));
 }
-function J_(e, { uSize: t, uSizeT: n }, { lowerSize: r, upperSize: i }) {
+function Y_(e, { uSize: t, uSizeT: n }, { lowerSize: r, upperSize: i }) {
 	return e.kind === "source" ? r / 128 : e.kind === "composite" ? Ti.number(r / 128, i / 128, n) : t;
 }
-function Y_(e, t) {
+function X_(e, t) {
 	let n = 0, r = 0;
-	return e.kind === "constant" ? r = e.layoutSize : e.kind === "camera" ? r = X_(e, t) : e.kind === "composite" && (n = Z_(e, t)), {
+	return e.kind === "constant" ? r = e.layoutSize : e.kind === "camera" ? r = Z_(e, t) : e.kind === "composite" && (n = Q_(e, t)), {
 		uSizeT: n,
 		uSize: r
 	};
 }
-function X_({ zoomStops: e, sizes: t, layoutSize: n, interpolationType: r }, i) {
+function Z_({ zoomStops: e, sizes: t, layoutSize: n, interpolationType: r }, i) {
 	let a = e.length - 1;
 	for (; a > 0 && e[a] > i;) a--;
 	let o = Math.min(a + 1, e.length - 1), s = r ? F(Ci.interpolationFactor(r, i, e[a], e[o]), 0, 1) : 0;
 	return Math.min(Ti.number(t[a], t[o], s), n);
 }
-function Z_({ interpolationType: e, minZoom: t, maxZoom: n }, r) {
+function Q_({ interpolationType: e, minZoom: t, maxZoom: n }, r) {
 	return e ? F(Ci.interpolationFactor(e, r, t, n), 0, 1) : 0;
 }
-var Q_ = class e extends p {
+var $_ = class e extends p {
 	constructor(e, t, n, r) {
 		super(e, t), this.angle = n, r !== void 0 && (this.segment = r);
 	}
@@ -16588,8 +16588,8 @@ var Q_ = class e extends p {
 		return new e(this.x, this.y, this.angle, this.segment);
 	}
 };
-G("Anchor", Q_);
-function $_(e, t, n, r, i) {
+G("Anchor", $_);
+function ev(e, t, n, r, i) {
 	if (t.segment === void 0 || n === 0) return !0;
 	let a = t, o = t.segment + 1, s = 0;
 	for (; s > -n / 2;) {
@@ -16611,51 +16611,51 @@ function $_(e, t, n, r, i) {
 	}
 	return !0;
 }
-function ev(e) {
+function tv(e) {
 	let t = 0;
 	for (let n = 0; n < e.length - 1; n++) t += e[n].dist(e[n + 1]);
 	return t;
 }
-function tv(e, t, n) {
+function nv(e, t, n) {
 	return e ? 3 / 5 * t * n : 0;
 }
-function nv(e, t) {
+function rv(e, t) {
 	return Math.max(e ? e.right - e.left : 0, t ? t.right - t.left : 0);
 }
-function rv(e, t, n, r, i, a) {
-	let o = tv(n, i, a), s = nv(n, r) * a, c = 0, l = ev(e) / 2;
+function iv(e, t, n, r, i, a) {
+	let o = nv(n, i, a), s = rv(n, r) * a, c = 0, l = tv(e) / 2;
 	for (let n = 0; n < e.length - 1; n++) {
 		let r = e[n], i = e[n + 1], a = r.dist(i);
 		if (c + a > l) {
-			let u = (l - c) / a, d = new Q_(Ti.number(r.x, i.x, u), Ti.number(r.y, i.y, u), i.angleTo(r), n);
-			return d._round(), !o || $_(e, d, s, o, t) ? d : void 0;
+			let u = (l - c) / a, d = new $_(Ti.number(r.x, i.x, u), Ti.number(r.y, i.y, u), i.angleTo(r), n);
+			return d._round(), !o || ev(e, d, s, o, t) ? d : void 0;
 		}
 		c += a;
 	}
 }
-function iv(e, t, n, r, i, a, o, s, c) {
-	let l = tv(r, a, o), u = nv(r, i), d = u * o, f = e[0].x === 0 || e[0].x === c || e[0].y === 0 || e[0].y === c;
+function av(e, t, n, r, i, a, o, s, c) {
+	let l = nv(r, a, o), u = rv(r, i), d = u * o, f = e[0].x === 0 || e[0].x === c || e[0].y === 0 || e[0].y === c;
 	t - d < t / 4 && (t = d + t / 4);
 	let p = a * 2;
-	return av(e, f ? t / 2 * s % t : (u / 2 + p) * o * s % t, t, l, n, d, f, !1, c);
+	return ov(e, f ? t / 2 * s % t : (u / 2 + p) * o * s % t, t, l, n, d, f, !1, c);
 }
-function av(e, t, n, r, i, a, o, s, c) {
-	let l = a / 2, u = ev(e), d = 0, f = t - n, p = [];
+function ov(e, t, n, r, i, a, o, s, c) {
+	let l = a / 2, u = tv(e), d = 0, f = t - n, p = [];
 	for (let t = 0; t < e.length - 1; t++) {
 		let o = e[t], s = e[t + 1], m = o.dist(s), h = s.angleTo(o);
 		for (; f + n < d + m;) {
 			f += n;
 			let g = (f - d) / m, _ = Ti.number(o.x, s.x, g), v = Ti.number(o.y, s.y, g);
 			if (_ >= 0 && _ < c && v >= 0 && v < c && f - l >= 0 && f + l <= u) {
-				let n = new Q_(_, v, h, t);
-				n._round(), (!r || $_(e, n, a, r, i)) && p.push(n);
+				let n = new $_(_, v, h, t);
+				n._round(), (!r || ev(e, n, a, r, i)) && p.push(n);
 			}
 		}
 		d += m;
 	}
-	return !s && !p.length && !o && (p = av(e, d / 2, n, r, i, a, o, !0, c)), p;
+	return !s && !p.length && !o && (p = ov(e, d / 2, n, r, i, a, o, !0, c)), p;
 }
-function ov(e, t, n, r, i) {
+function sv(e, t, n, r, i) {
 	let a = [];
 	for (let o of e) {
 		let e;
@@ -16666,7 +16666,7 @@ function ov(e, t, n, r, i) {
 	}
 	return a;
 }
-function sv(e, t, n, r) {
+function cv(e, t, n, r) {
 	let i = [], a = e.image, o = a.pixelRatio, s = a.paddedRect.w - 2, c = a.paddedRect.h - 2, l = {
 		x1: e.left,
 		y1: e.top,
@@ -16675,10 +16675,10 @@ function sv(e, t, n, r) {
 	}, u = a.stretchX || [[0, s]], d = a.stretchY || [[0, c]], f = (e, t) => e + t[1] - t[0], m = u.reduce(f, 0), h = d.reduce(f, 0), g = s - m, _ = c - h, v = 0, y = m, b = 0, x = h, S = 0, C = g, w = 0, T = _;
 	if (a.content && r) {
 		let t = a.content, n = t[2] - t[0], r = t[3] - t[1];
-		(a.textFitWidth || a.textFitHeight) && (l = H_(e)), v = cv(u, 0, t[0]), b = cv(d, 0, t[1]), y = cv(u, t[0], t[2]), x = cv(d, t[1], t[3]), S = t[0] - v, w = t[1] - b, C = n - y, T = r - x;
+		(a.textFitWidth || a.textFitHeight) && (l = U_(e)), v = lv(u, 0, t[0]), b = lv(d, 0, t[1]), y = lv(u, t[0], t[2]), x = lv(d, t[1], t[3]), S = t[0] - v, w = t[1] - b, C = n - y, T = r - x;
 	}
 	let E = l.x1, D = l.y1, O = l.x2 - E, k = l.y2 - D, A = (e, r, i, s) => {
-		let c = uv(e.stretch - v, y, O, E), l = dv(e.fixed - S, C, e.stretch, m), u = uv(r.stretch - b, x, k, D), d = dv(r.fixed - w, T, r.stretch, h), f = uv(i.stretch - v, y, O, E), g = dv(i.fixed - S, C, i.stretch, m), _ = uv(s.stretch - b, x, k, D), A = dv(s.fixed - w, T, s.stretch, h), j = new p(c, u), ee = new p(f, u), te = new p(f, _), M = new p(c, _), ne = new p(l / o, d / o), re = new p(g / o, A / o), ie = t * Math.PI / 180;
+		let c = dv(e.stretch - v, y, O, E), l = fv(e.fixed - S, C, e.stretch, m), u = dv(r.stretch - b, x, k, D), d = fv(r.fixed - w, T, r.stretch, h), f = dv(i.stretch - v, y, O, E), g = fv(i.fixed - S, C, i.stretch, m), _ = dv(s.stretch - b, x, k, D), A = fv(s.fixed - w, T, s.stretch, h), j = new p(c, u), ee = new p(f, u), te = new p(f, _), M = new p(c, _), ne = new p(l / o, d / o), re = new p(g / o, A / o), ie = t * Math.PI / 180;
 		if (ie) {
 			let e = Math.sin(ie), t = Math.cos(ie), n = [
 				t,
@@ -16724,7 +16724,7 @@ function sv(e, t, n, r) {
 		stretch: c + 1
 	}));
 	else {
-		let e = lv(u, g, m), t = lv(d, _, h);
+		let e = uv(u, g, m), t = uv(d, _, h);
 		for (let n = 0; n < e.length - 1; n++) {
 			let r = e[n], a = e[n + 1];
 			for (let e = 0; e < t.length - 1; e++) {
@@ -16735,12 +16735,12 @@ function sv(e, t, n, r) {
 	}
 	return i;
 }
-function cv(e, t, n) {
+function lv(e, t, n) {
 	let r = 0;
 	for (let i of e) r += Math.max(t, Math.min(n, i[1])) - Math.max(t, Math.min(n, i[0]));
 	return r;
 }
-function lv(e, t, n) {
+function uv(e, t, n) {
 	let r = [{
 		fixed: -1,
 		stretch: 0
@@ -16760,13 +16760,13 @@ function lv(e, t, n) {
 		stretch: n
 	}), r;
 }
-function uv(e, t, n, r) {
+function dv(e, t, n, r) {
 	return e / t * n + r;
 }
-function dv(e, t, n, r) {
+function fv(e, t, n, r) {
 	return e - t * n / r;
 }
-function fv(e, t, n, r, i, a, o, s) {
+function pv(e, t, n, r, i, a, o, s) {
 	let c = r.layout.get("text-rotate").evaluate(a, {}) * Math.PI / 180, l = [];
 	for (let e of t.positionedLines) for (let r of e.positionedGlyphs) {
 		if (!r.rect) continue;
@@ -16814,7 +16814,7 @@ function fv(e, t, n, r, i, a, o, s) {
 	}
 	return l;
 }
-var pv = class {
+var mv = class {
 	constructor(e, t, n, r, i, a, o, s, c, l) {
 		if (this.boxStartIndex = e.length, c) {
 			let e = a.top, t = a.bottom, n = a.collisionPadding;
@@ -16822,7 +16822,7 @@ var pv = class {
 			let r = t - e;
 			r > 0 && (r = Math.max(10, r), this.circleDiameter = r);
 		} else {
-			let c = a.image?.content && (a.image.textFitWidth || a.image.textFitHeight) ? H_(a) : {
+			let c = a.image?.content && (a.image.textFitWidth || a.image.textFitHeight) ? U_(a) : {
 				x1: a.left,
 				y1: a.top,
 				x2: a.right,
@@ -16838,7 +16838,7 @@ var pv = class {
 		}
 		this.boxEndIndex = e.length;
 	}
-}, mv = class {
+}, hv = class {
 	constructor(e = [], t = (e, t) => e < t ? -1 : +(e > t)) {
 		if (this.data = e, this.length = this.data.length, this.compare = t, this.length > 0) for (let e = (this.length >> 1) - 1; e >= 0; e--) this._down(e);
 	}
@@ -16872,26 +16872,26 @@ var pv = class {
 		t[e] = i;
 	}
 };
-function hv(e, t = 1) {
-	let n = jd.fromPoints(e[0]), r = Math.min(n.width(), n.height()), i = r / 2, a = new mv([], gv), { minX: o, minY: s, maxX: c, maxY: l } = n;
+function gv(e, t = 1) {
+	let n = jd.fromPoints(e[0]), r = Math.min(n.width(), n.height()), i = r / 2, a = new hv([], _v), { minX: o, minY: s, maxX: c, maxY: l } = n;
 	if (r === 0) return new p(o, s);
-	for (let t = o; t < c; t += r) for (let n = s; n < l; n += r) a.push(new _v(t + i, n + i, i, e));
-	let u = yv(e), d = u;
+	for (let t = o; t < c; t += r) for (let n = s; n < l; n += r) a.push(new vv(t + i, n + i, i, e));
+	let u = bv(e), d = u;
 	for (; a.length;) {
 		let n = a.pop();
-		(n.d > d.d || !d.d) && (d = n), !(n.max - d.d <= t) && (i = n.h / 2, a.push(new _v(n.p.x - i, n.p.y - i, i, e)), a.push(new _v(n.p.x + i, n.p.y - i, i, e)), a.push(new _v(n.p.x - i, n.p.y + i, i, e)), a.push(new _v(n.p.x + i, n.p.y + i, i, e)));
+		(n.d > d.d || !d.d) && (d = n), !(n.max - d.d <= t) && (i = n.h / 2, a.push(new vv(n.p.x - i, n.p.y - i, i, e)), a.push(new vv(n.p.x + i, n.p.y - i, i, e)), a.push(new vv(n.p.x - i, n.p.y + i, i, e)), a.push(new vv(n.p.x + i, n.p.y + i, i, e)));
 	}
 	return u.d > 0 && d.d - u.d <= t ? u.p : d.p;
 }
-function gv(e, t) {
+function _v(e, t) {
 	return t.max - e.max;
 }
-var _v = class {
+var vv = class {
 	constructor(e, t, n, r) {
-		this.p = new p(e, t), this.h = n, this.d = vv(this.p, r), this.max = this.d + this.h * Math.SQRT2;
+		this.p = new p(e, t), this.h = n, this.d = yv(this.p, r), this.max = this.d + this.h * Math.SQRT2;
 	}
 };
-function vv(e, t) {
+function yv(e, t) {
 	let n = !1, r = Infinity;
 	for (let i of t) for (let t = 0, a = i.length, o = a - 1; t < a; o = t++) {
 		let a = i[t], s = i[o];
@@ -16899,18 +16899,18 @@ function vv(e, t) {
 	}
 	return (n ? 1 : -1) * Math.sqrt(r);
 }
-function yv(e) {
+function bv(e) {
 	let t = 0, n = 0, r = 0, i = e[0];
 	for (let e = 0, a = i.length, o = a - 1; e < a; o = e++) {
 		let a = i[e], s = i[o], c = a.x * s.y - s.x * a.y;
 		n += (a.x + s.x) * c, r += (a.y + s.y) * c, t += c * 3;
 	}
-	return new _v(n / t, r / t, 0, e);
+	return new vv(n / t, r / t, 0, e);
 }
-var bv = /* @__PURE__ */ function(e) {
+var xv = /* @__PURE__ */ function(e) {
 	return e[e.center = 1] = "center", e[e.left = 2] = "left", e[e.right = 3] = "right", e[e.top = 4] = "top", e[e.bottom = 5] = "bottom", e[e["top-left"] = 6] = "top-left", e[e["top-right"] = 7] = "top-right", e[e["bottom-left"] = 8] = "bottom-left", e[e["bottom-right"] = 9] = "bottom-right", e;
-}({}), xv = Infinity;
-function Sv(e, t) {
+}({}), Sv = Infinity;
+function Cv(e, t) {
 	function n(e, t) {
 		let n = 0, r = 0;
 		t < 0 && (t = 0);
@@ -16969,9 +16969,9 @@ function Sv(e, t) {
 		}
 		return [r, i];
 	}
-	return t[1] === xv ? n(e, t[0]) : r(e, t[0], t[1]);
+	return t[1] === Sv ? n(e, t[0]) : r(e, t[0], t[1]);
 }
-function Cv(e, t, n) {
+function wv(e, t, n) {
 	let r = e.layout, i = r.get("text-variable-anchor-offset")?.evaluate(t, {}, n);
 	if (i) {
 		let e = i.values, t = [];
@@ -16984,14 +16984,14 @@ function Cv(e, t, n) {
 	let a = r.get("text-variable-anchor");
 	if (a) {
 		let i;
-		i = e._unevaluatedLayout.getValue("text-radial-offset") === void 0 ? r.get("text-offset").evaluate(t, {}, n).map((e) => e * 24) : [r.get("text-radial-offset").evaluate(t, {}, n) * 24, xv];
+		i = e._unevaluatedLayout.getValue("text-radial-offset") === void 0 ? r.get("text-offset").evaluate(t, {}, n).map((e) => e * 24) : [r.get("text-radial-offset").evaluate(t, {}, n) * 24, Sv];
 		let o = [];
-		for (let e of a) o.push(e, Sv(e, i));
+		for (let e of a) o.push(e, Cv(e, i));
 		return new li(o);
 	}
 	return null;
 }
-function wv(e) {
+function Tv(e) {
 	e.bucket.createArrays();
 	let t = 512 * e.bucket.overscaling;
 	e.bucket.tilePixelRatio = P / t, e.bucket.compareText = {}, e.bucket.iconsNeedLinear = !1;
@@ -17015,42 +17015,42 @@ function wv(e) {
 			vertical: void 0
 		}, m = t.text, h = [0, 0];
 		if (m) {
-			let a = m.toString(), l = r.get("text-letter-spacing").evaluate(t, {}, e.canonical) * 24, f = Rg(a) ? l : 0, g = r.get("text-anchor").evaluate(t, {}, e.canonical), _ = Cv(n, t, e.canonical);
+			let a = m.toString(), l = r.get("text-letter-spacing").evaluate(t, {}, e.canonical) * 24, f = zg(a) ? l : 0, g = r.get("text-anchor").evaluate(t, {}, e.canonical), _ = wv(n, t, e.canonical);
 			if (!_) {
 				let n = r.get("text-radial-offset").evaluate(t, {}, e.canonical);
-				h = n ? Sv(g, [n * 24, xv]) : r.get("text-offset").evaluate(t, {}, e.canonical).map((e) => e * 24);
+				h = n ? Cv(g, [n * 24, Sv]) : r.get("text-offset").evaluate(t, {}, e.canonical).map((e) => e * 24);
 			}
 			let v = s ? "center" : r.get("text-justify").evaluate(t, {}, e.canonical), y = r.get("symbol-placement") === "point" ? r.get("text-max-width").evaluate(t, {}, e.canonical) * 24 : Infinity, b = () => {
-				e.bucket.allowVerticalPlacement && Lg(a) && (p.vertical = w_(m, e.glyphMap, e.glyphPositions, e.imagePositions, i, y, o, g, "left", f, h, 2, !0, d, u));
+				e.bucket.allowVerticalPlacement && Rg(a) && (p.vertical = E_(m, e.glyphMap, e.glyphPositions, e.imagePositions, i, y, o, g, "left", f, h, 2, !0, d, u));
 			};
 			if (!s && _) {
 				let t = /* @__PURE__ */ new Set();
-				if (v === "auto") for (let e = 0; e < _.values.length; e += 2) t.add(Tv(_.values[e]));
+				if (v === "auto") for (let e = 0; e < _.values.length; e += 2) t.add(Ev(_.values[e]));
 				else t.add(v);
 				let n = !1;
 				for (let r of t) if (!p.horizontal[r]) if (n) p.horizontal[r] = p.horizontal[0];
 				else {
-					let t = w_(m, e.glyphMap, e.glyphPositions, e.imagePositions, i, y, o, "center", r, f, h, 1, !1, d, u);
+					let t = E_(m, e.glyphMap, e.glyphPositions, e.imagePositions, i, y, o, "center", r, f, h, 1, !1, d, u);
 					t && (p.horizontal[r] = t, n = t.positionedLines.length === 1);
 				}
 				b();
 			} else {
-				v === "auto" && (v = Tv(g));
-				let t = w_(m, e.glyphMap, e.glyphPositions, e.imagePositions, i, y, o, g, v, f, h, 1, !1, d, u);
-				t && (p.horizontal[v] = t), b(), Lg(a) && s && c && (p.vertical = w_(m, e.glyphMap, e.glyphPositions, e.imagePositions, i, y, o, g, v, f, h, 2, !1, d, u));
+				v === "auto" && (v = Ev(g));
+				let t = E_(m, e.glyphMap, e.glyphPositions, e.imagePositions, i, y, o, g, v, f, h, 1, !1, d, u);
+				t && (p.horizontal[v] = t), b(), Rg(a) && s && c && (p.vertical = E_(m, e.glyphMap, e.glyphPositions, e.imagePositions, i, y, o, g, v, f, h, 2, !1, d, u));
 			}
 		}
 		let g, _ = !1;
 		if (t.icon?.name) {
 			let n = e.imageMap[t.icon.name];
-			n && (g = V_(e.imagePositions[t.icon.name], r.get("icon-offset").evaluate(t, {}, e.canonical), r.get("icon-anchor").evaluate(t, {}, e.canonical)), _ = !!n.sdf, e.bucket.sdfIcons === void 0 ? e.bucket.sdfIcons = _ : e.bucket.sdfIcons !== _ && L("Style sheet warning: Cannot mix SDF and non-SDF icons in one buffer"), n.pixelRatio === e.bucket.pixelRatio ? r.get("icon-rotate").constantOr(1) !== 0 && (e.bucket.iconsNeedLinear = !0) : e.bucket.iconsNeedLinear = !0);
+			n && (g = H_(e.imagePositions[t.icon.name], r.get("icon-offset").evaluate(t, {}, e.canonical), r.get("icon-anchor").evaluate(t, {}, e.canonical)), _ = !!n.sdf, e.bucket.sdfIcons === void 0 ? e.bucket.sdfIcons = _ : e.bucket.sdfIcons !== _ && L("Style sheet warning: Cannot mix SDF and non-SDF icons in one buffer"), n.pixelRatio === e.bucket.pixelRatio ? r.get("icon-rotate").constantOr(1) !== 0 && (e.bucket.iconsNeedLinear = !0) : e.bucket.iconsNeedLinear = !0);
 		}
-		let v = kv(p.horizontal) || p.vertical;
-		e.bucket.iconsInText ||= v ? v.iconsInText : !1, (v || g) && Ev(e.bucket, t, p, g, e.imageMap, a, d, f, h, _, e.canonical, e.subdivisionGranularity, e.hasPromoteId);
+		let v = Av(p.horizontal) || p.vertical;
+		e.bucket.iconsInText ||= v ? v.iconsInText : !1, (v || g) && Dv(e.bucket, t, p, g, e.imageMap, a, d, f, h, _, e.canonical, e.subdivisionGranularity, e.hasPromoteId);
 	}
 	e.showCollisionBoxes && e.bucket.generateCollisionDebugBuffers();
 }
-function Tv(e) {
+function Ev(e) {
 	switch (e) {
 		case "right":
 		case "top-right":
@@ -17061,89 +17061,89 @@ function Tv(e) {
 	}
 	return "center";
 }
-function Ev(e, t, n, r, i, a, o, s, c, l, u, d, f) {
+function Dv(e, t, n, r, i, a, o, s, c, l, u, d, f) {
 	let p = a.textMaxSize.evaluate(t, {});
 	p === void 0 && (p = o);
-	let m = e.layers[0].layout, h = m.get("icon-offset").evaluate(t, {}, u), g = kv(n.horizontal), _ = o / 24, v = e.tilePixelRatio * _, y = e.tilePixelRatio * p / 24, b = e.tilePixelRatio * s, x = e.tilePixelRatio * m.get("symbol-spacing"), S = m.get("text-padding") * e.tilePixelRatio, C = Zv(m, t, u, e.tilePixelRatio), w = m.get("text-max-angle") / 180 * Math.PI, T = m.get("text-rotation-alignment") !== "viewport" && m.get("symbol-placement") !== "point", E = m.get("icon-rotation-alignment").constantOr("viewport") === "map" && m.get("symbol-placement") !== "point", D = m.get("symbol-placement"), O = x / 2, k = m.get("icon-text-fit"), A;
-	r && k !== "none" && (e.allowVerticalPlacement && n.vertical && (A = U_(r, n.vertical, k, m.get("icon-text-fit-padding"), h, _)), g && (r = U_(r, g, k, m.get("icon-text-fit-padding"), h, _)));
+	let m = e.layers[0].layout, h = m.get("icon-offset").evaluate(t, {}, u), g = Av(n.horizontal), _ = o / 24, v = e.tilePixelRatio * _, y = e.tilePixelRatio * p / 24, b = e.tilePixelRatio * s, x = e.tilePixelRatio * m.get("symbol-spacing"), S = m.get("text-padding") * e.tilePixelRatio, C = Qv(m, t, u, e.tilePixelRatio), w = m.get("text-max-angle") / 180 * Math.PI, T = m.get("text-rotation-alignment") !== "viewport" && m.get("symbol-placement") !== "point", E = m.get("icon-rotation-alignment").constantOr("viewport") === "map" && m.get("symbol-placement") !== "point", D = m.get("symbol-placement"), O = x / 2, k = m.get("icon-text-fit"), A;
+	r && k !== "none" && (e.allowVerticalPlacement && n.vertical && (A = W_(r, n.vertical, k, m.get("icon-text-fit-padding"), h, _)), g && (r = W_(r, g, k, m.get("icon-text-fit-padding"), h, _)));
 	let j = u ? d.line.getGranularityForZoomLevel(u.z) : 1, ee = (s, d) => {
-		Fd(d) || Av(e, d, s, n, r, i, A, e.layers[0], e.collisionBoxArray, t.index, t.sourceLayerIndex, e.index, v, [
+		Fd(d) || jv(e, d, s, n, r, i, A, e.layers[0], e.collisionBoxArray, t.index, t.sourceLayerIndex, e.index, v, [
 			S,
 			S,
 			S,
 			S
 		], T, c, b, C, E, h, t, a, l, u, o, f);
 	};
-	if (D === "line") for (let i of ov(t.geometry, 0, 0, P, P)) {
-		let t = Zp(i, j), a = iv(t, x, w, n.vertical || g, r, 24, y, e.overscaling, P);
+	if (D === "line") for (let i of sv(t.geometry, 0, 0, P, P)) {
+		let t = Zp(i, j), a = av(t, x, w, n.vertical || g, r, 24, y, e.overscaling, P);
 		for (let n of a) {
 			let r = g;
-			(!r || !jv(e, r.text, O, n)) && ee(t, n);
+			(!r || !Mv(e, r.text, O, n)) && ee(t, n);
 		}
 	}
 	else if (D === "line-center") {
 		for (let e of t.geometry) if (e.length > 1) {
-			let t = Zp(e, j), i = rv(t, w, n.vertical || g, r, 24, y);
+			let t = Zp(e, j), i = iv(t, w, n.vertical || g, r, 24, y);
 			i && ee(t, i);
 		}
 	} else if (t.type === "Polygon") for (let e of Ai(t.geometry, 0)) {
-		let t = hv(e, 16);
-		ee(Zp(e[0], j, !0), new Q_(t.x, t.y, 0));
+		let t = gv(e, 16);
+		ee(Zp(e[0], j, !0), new $_(t.x, t.y, 0));
 	}
 	else if (t.type === "LineString") for (let e of t.geometry) {
 		let t = Zp(e, j);
-		ee(t, new Q_(t[0].x, t[0].y, 0));
+		ee(t, new $_(t[0].x, t[0].y, 0));
 	}
-	else if (t.type === "Point") for (let e of t.geometry) for (let t of e) ee([t], new Q_(t.x, t.y, 0));
+	else if (t.type === "Point") for (let e of t.geometry) for (let t of e) ee([t], new $_(t.x, t.y, 0));
 }
-function Dv(e, t) {
+function Ov(e, t) {
 	let n = e.length, r = t?.values;
 	if (r?.length > 0) for (let t = 0; t < r.length; t += 2) {
-		let n = bv[r[t]], i = r[t + 1];
+		let n = xv[r[t]], i = r[t + 1];
 		e.emplaceBack(n, i[0], i[1]);
 	}
 	return [n, e.length];
 }
-function Ov(e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, h) {
-	let g = fv(t, n, s, i, a, o, r, e.allowVerticalPlacement), _ = e.textSizeData, v = null;
+function kv(e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, h) {
+	let g = pv(t, n, s, i, a, o, r, e.allowVerticalPlacement), _ = e.textSizeData, v = null;
 	_.kind === "source" ? (v = [128 * i.layout.get("text-size").evaluate(o, {})], v[0] > 32640 && L(`${e.layerIds[0]}: Value for "text-size" is >= 255. Reduce your "text-size".`)) : _.kind === "composite" && (v = [128 * m.compositeTextSizes[0].evaluate(o, {}, h), 128 * m.compositeTextSizes[1].evaluate(o, {}, h)], (v[0] > 32640 || v[1] > 32640) && L(`${e.layerIds[0]}: Value for "text-size" is >= 255. Reduce your "text-size".`)), e.addSymbols(e.text, g, v, s, a, o, u, t, l.lineStartIndex, l.lineLength, p, h, c);
 	for (let t of d) f[t] = e.text.placedSymbolArray.length - 1;
 	return g.length * 4;
 }
-function kv(e) {
+function Av(e) {
 	for (let t in e) return e[t];
 	return null;
 }
-function Av(e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T) {
+function jv(e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T) {
 	let E = e.addToLineVertexArray(t, n), D = s.layout.get("symbol-height-offset").evaluate(b, {}, C);
 	D > e.maxHeightOffset && (e.maxHeightOffset = D);
 	let O, k, A, j, ee = 0, te = 0, M = 0, ne = 0, re = -1, ie = -1, ae = {}, oe = (0, td.default)("");
 	if (e.allowVerticalPlacement && r.vertical) {
 		let e = s.layout.get("text-rotate").evaluate(b, {}, C) + 90, n = r.vertical;
-		A = new pv(c, t, l, u, d, n, f, p, m, e), o && (j = new pv(c, t, l, u, d, o, g, _, m, e));
+		A = new mv(c, t, l, u, d, n, f, p, m, e), o && (j = new mv(c, t, l, u, d, o, g, _, m, e));
 	}
 	if (i) {
-		let n = s.layout.get("icon-rotate").evaluate(b, {}), r = s.layout.get("icon-text-fit") !== "none", a = sv(i, n, S, r), f = o ? sv(o, n, S, r) : void 0;
-		k = new pv(c, t, l, u, d, i, g, _, !1, n), ee = a.length * 4;
+		let n = s.layout.get("icon-rotate").evaluate(b, {}), r = s.layout.get("icon-text-fit") !== "none", a = cv(i, n, S, r), f = o ? cv(o, n, S, r) : void 0;
+		k = new mv(c, t, l, u, d, i, g, _, !1, n), ee = a.length * 4;
 		let p = e.iconSizeData, m = null;
 		p.kind === "source" ? (m = [128 * s.layout.get("icon-size").evaluate(b, {})], m[0] > 32640 && L(`${e.layerIds[0]}: Value for "icon-size" is >= 255. Reduce your "icon-size".`)) : p.kind === "composite" && (m = [128 * x.compositeIconSizes[0].evaluate(b, {}, C), 128 * x.compositeIconSizes[1].evaluate(b, {}, C)], (m[0] > 32640 || m[1] > 32640) && L(`${e.layerIds[0]}: Value for "icon-size" is >= 255. Reduce your "icon-size".`)), e.addSymbols(e.icon, a, m, y, v, b, 0, t, E.lineStartIndex, E.lineLength, -1, C, D), re = e.icon.placedSymbolArray.length - 1, f && (te = f.length * 4, e.addSymbols(e.icon, f, m, y, v, b, 2, t, E.lineStartIndex, E.lineLength, -1, C, D), ie = e.icon.placedSymbolArray.length - 1);
 	}
 	let se = Object.keys(r.horizontal);
 	for (let n of se) {
 		let i = r.horizontal[n];
-		O ||= (oe = (0, td.default)(i.text), new pv(c, t, l, u, d, i, f, p, m, s.layout.get("text-rotate").evaluate(b, {}, C)));
+		O ||= (oe = (0, td.default)(i.text), new mv(c, t, l, u, d, i, f, p, m, s.layout.get("text-rotate").evaluate(b, {}, C)));
 		let o = i.positionedLines.length === 1;
-		if (M += Ov(e, t, i, a, s, m, b, h, D, E, r.vertical ? 1 : 3, o ? se : [n], ae, re, x, C), o) break;
+		if (M += kv(e, t, i, a, s, m, b, h, D, E, r.vertical ? 1 : 3, o ? se : [n], ae, re, x, C), o) break;
 	}
-	r.vertical && (ne += Ov(e, t, r.vertical, a, s, m, b, h, D, E, 2, ["vertical"], ae, ie, x, C));
+	r.vertical && (ne += kv(e, t, r.vertical, a, s, m, b, h, D, E, 2, ["vertical"], ae, ie, x, C));
 	let ce = O ? O.boxStartIndex : e.collisionBoxArray.length, le = O ? O.boxEndIndex : e.collisionBoxArray.length, ue = A ? A.boxStartIndex : e.collisionBoxArray.length, de = A ? A.boxEndIndex : e.collisionBoxArray.length, fe = k ? k.boxStartIndex : e.collisionBoxArray.length, pe = k ? k.boxEndIndex : e.collisionBoxArray.length, me = j ? j.boxStartIndex : e.collisionBoxArray.length, he = j ? j.boxEndIndex : e.collisionBoxArray.length, ge = -1, _e = (e, t) => e?.circleDiameter ? Math.max(e.circleDiameter, t) : t;
 	ge = _e(O, ge), ge = _e(A, ge), ge = _e(k, ge), ge = _e(j, ge);
 	let ve = +(ge > -1);
 	ve && (ge *= w / 24), e.glyphOffsetArray.length >= e.maxGlyphs && L("Too many glyphs being rendered in a tile. See https://github.com/mapbox/mapbox-gl-js/issues/2907"), b.sortKey !== void 0 && e.addToSortKeyRanges(e.symbolInstances.length, b.sortKey);
-	let ye = Cv(s, b, C), [be, xe] = Dv(e.textAnchorOffsets, ye);
-	T && (oe = Mv(oe, b)), e.symbolInstances.emplaceBack(t.x, t.y, ae.right >= 0 ? ae.right : -1, ae.center >= 0 ? ae.center : -1, ae.left >= 0 ? ae.left : -1, ae.vertical || -1, re, ie, oe, ce, le, ue, de, fe, pe, me, he, l, M, ne, ee, te, ve, 0, f, ge, be, xe, D);
+	let ye = wv(s, b, C), [be, xe] = Ov(e.textAnchorOffsets, ye);
+	T && (oe = Nv(oe, b)), e.symbolInstances.emplaceBack(t.x, t.y, ae.right >= 0 ? ae.right : -1, ae.center >= 0 ? ae.center : -1, ae.left >= 0 ? ae.left : -1, ae.vertical || -1, re, ie, oe, ce, le, ue, de, fe, pe, me, he, l, M, ne, ee, te, ve, 0, f, ge, be, xe, D);
 }
-function jv(e, t, n, r) {
+function Mv(e, t, n, r) {
 	let i = e.compareText;
 	if (!(t in i)) i[t] = [];
 	else {
@@ -17152,31 +17152,31 @@ function jv(e, t, n, r) {
 	}
 	return i[t].push(r), !1;
 }
-function Mv(e, t) {
+function Nv(e, t) {
 	return t.id == null || t.properties?.cluster ? e : (0, td.default)(String(t.id), e);
 }
-function Nv(e, t, n) {
+function Pv(e, t, n) {
 	let r = "never", i = e.get(t);
 	return i ? r = i : e.get(n) && (r = "always"), r;
 }
-var Pv = [{
+var Fv = [{
 	name: "a_fade_opacity",
 	components: 1,
 	type: "Uint8",
 	offset: 0
 }];
-function Fv(e, t, n, r, i, a, o, s, c, l, u, d, f, p) {
-	let m = s ? Math.min(W_, Math.round(s[0])) : 0, h = s ? Math.min(W_, Math.round(s[1])) : 0;
+function Iv(e, t, n, r, i, a, o, s, c, l, u, d, f, p) {
+	let m = s ? Math.min(G_, Math.round(s[0])) : 0, h = s ? Math.min(G_, Math.round(s[1])) : 0;
 	e.emplaceBack(t, n, Math.round(r * 32), Math.round(i * 32), a, o, (m << 1) + +!!c, h, l * 16, u * 16, d * 256, f * 256, p);
 }
-function Iv(e, t, n) {
+function Lv(e, t, n) {
 	e.emplaceBack(t.x, t.y, n), e.emplaceBack(t.x, t.y, n), e.emplaceBack(t.x, t.y, n), e.emplaceBack(t.x, t.y, n);
 }
-function Lv(e) {
-	for (let t of e.sections) if (Ug(t.text)) return !0;
+function Rv(e) {
+	for (let t of e.sections) if (Wg(t.text)) return !0;
 	return !1;
 }
-var Rv = class {
+var zv = class {
 	constructor(e) {
 		this.layoutVertexArray = new Lu(), this.indexArray = new Wu(), this.programConfigurations = e, this.segments = new Yu(), this.dynamicLayoutVertexArray = new Ru(), this.opacityVertexArray = new zu(), this.hasVisibleVertices = !1, this.placedSymbolArray = new vu();
 	}
@@ -17184,40 +17184,40 @@ var Rv = class {
 		return this.layoutVertexArray.length === 0 && this.indexArray.length === 0 && this.dynamicLayoutVertexArray.length === 0 && this.opacityVertexArray.length === 0;
 	}
 	upload(e, t, n, r) {
-		this.isEmpty() || (n && (this.layoutVertexBuffer = e.createVertexBuffer(this.layoutVertexArray, Hh.members), this.indexBuffer = e.createIndexBuffer(this.indexArray, t), this.dynamicLayoutVertexBuffer = e.createVertexBuffer(this.dynamicLayoutVertexArray, Uh.members, !0), this.opacityVertexBuffer = e.createVertexBuffer(this.opacityVertexArray, Pv, !0), this.opacityVertexBuffer.itemSize = 1), (n || r) && this.programConfigurations.upload(e));
+		this.isEmpty() || (n && (this.layoutVertexBuffer = e.createVertexBuffer(this.layoutVertexArray, Uh.members), this.indexBuffer = e.createIndexBuffer(this.indexArray, t), this.dynamicLayoutVertexBuffer = e.createVertexBuffer(this.dynamicLayoutVertexArray, Wh.members, !0), this.opacityVertexBuffer = e.createVertexBuffer(this.opacityVertexArray, Fv, !0), this.opacityVertexBuffer.itemSize = 1), (n || r) && this.programConfigurations.upload(e));
 	}
 	destroy() {
 		this.layoutVertexBuffer && (this.layoutVertexBuffer.destroy(), this.indexBuffer.destroy(), this.programConfigurations.destroy(), this.segments.destroy(), this.dynamicLayoutVertexBuffer.destroy(), this.opacityVertexBuffer.destroy());
 	}
 };
-G("SymbolBuffers", Rv);
-var zv = class {
+G("SymbolBuffers", zv);
+var Bv = class {
 	constructor(e, t, n) {
 		this.layoutVertexArray = new e(), this.layoutAttributes = t, this.indexArray = new n(), this.segments = new Yu(), this.collisionVertexArray = new Hu();
 	}
 	upload(e) {
-		this.layoutVertexBuffer = e.createVertexBuffer(this.layoutVertexArray, this.layoutAttributes), this.indexBuffer = e.createIndexBuffer(this.indexArray), this.collisionVertexBuffer = e.createVertexBuffer(this.collisionVertexArray, Wh.members, !0);
+		this.layoutVertexBuffer = e.createVertexBuffer(this.layoutVertexArray, this.layoutAttributes), this.indexBuffer = e.createIndexBuffer(this.indexArray), this.collisionVertexBuffer = e.createVertexBuffer(this.collisionVertexArray, Gh.members, !0);
 	}
 	destroy() {
 		this.layoutVertexBuffer && (this.layoutVertexBuffer.destroy(), this.indexBuffer.destroy(), this.segments.destroy(), this.collisionVertexBuffer.destroy());
 	}
 };
-G("CollisionBuffers", zv);
-var Bv = class {
+G("CollisionBuffers", Bv);
+var Vv = class {
 	constructor(e) {
 		this.collisionBoxArray = e.collisionBoxArray, this.zoom = e.zoom, this.overscaling = e.overscaling, this.layers = e.layers, this.layerIds = this.layers.map((e) => e.id), this.index = e.index, this.pixelRatio = e.pixelRatio, this.sourceLayerIndex = e.sourceLayerIndex, this.hasDependencies = !0, this.hasRTLText = !1, this.maxHeightOffset = 0, this.sortKeyRanges = [], this.collisionCircleArray = [], this.maxGlyphs = 65535;
 		let t = this.layers[0]._unevaluatedLayout._values;
-		this.textSizeData = G_(this.zoom, t["text-size"]), this.iconSizeData = G_(this.zoom, t["icon-size"]);
+		this.textSizeData = K_(this.zoom, t["text-size"]), this.iconSizeData = K_(this.zoom, t["icon-size"]);
 		let n = this.layers[0].layout, r = n.get("symbol-sort-key"), i = n.get("symbol-z-order");
-		this.canOverlap = Nv(n, "text-overlap", "text-allow-overlap") !== "never" || Nv(n, "icon-overlap", "icon-allow-overlap") !== "never" || n.get("text-ignore-placement") || n.get("icon-ignore-placement"), this.sortFeaturesByKey = i !== "viewport-y" && !r.isConstant();
+		this.canOverlap = Pv(n, "text-overlap", "text-allow-overlap") !== "never" || Pv(n, "icon-overlap", "icon-allow-overlap") !== "never" || n.get("text-ignore-placement") || n.get("icon-ignore-placement"), this.sortFeaturesByKey = i !== "viewport-y" && !r.isConstant();
 		let a = i === "viewport-y" || i === "auto" && !this.sortFeaturesByKey;
-		this.sortFeaturesByY = a && this.canOverlap, n.get("symbol-placement") === "point" && (this.writingModes = n.get("text-writing-mode").map((e) => y_[e])), this.stateDependentLayerIds = this.layers.filter((e) => e.isStateDependent()).map((e) => e.id), this.sourceID = e.sourceID;
+		this.sortFeaturesByY = a && this.canOverlap, n.get("symbol-placement") === "point" && (this.writingModes = n.get("text-writing-mode").map((e) => x_[e])), this.stateDependentLayerIds = this.layers.filter((e) => e.isStateDependent()).map((e) => e.id), this.sourceID = e.sourceID;
 	}
 	createArrays() {
-		this.text = new Rv(new Cd(this.layers, this.zoom, (e) => e.startsWith("text"))), this.icon = new Rv(new Cd(this.layers, this.zoom, (e) => e.startsWith("icon"))), this.glyphOffsetArray = new xu(), this.lineVertexArray = new Su(), this.symbolInstances = new bu(), this.textAnchorOffsets = new wu();
+		this.text = new zv(new Cd(this.layers, this.zoom, (e) => e.startsWith("text"))), this.icon = new zv(new Cd(this.layers, this.zoom, (e) => e.startsWith("icon"))), this.glyphOffsetArray = new xu(), this.lineVertexArray = new Su(), this.symbolInstances = new bu(), this.textAnchorOffsets = new wu();
 	}
 	calculateGlyphDependencies(e, t, n, r) {
-		let i = e_.fromFeature(e, n, !1), a = i.graphemes();
+		let i = t_.fromFeature(e, n, !1), a = i.graphemes();
 		for (let e = 0; e < a.length; e++) {
 			let n = i.getSection(e);
 			if ("imageName" in n) continue;
@@ -17225,12 +17225,12 @@ var Bv = class {
 				default: {},
 				vertical: {}
 			};
-			let o = t[n.fontStack], s = a[e], c = r && M_(s.codePointAt(0), this.allowVerticalPlacement);
-			Pg(s) && (o.default[s] = !0), c && (o.vertical[s] = !0);
+			let o = t[n.fontStack], s = a[e], c = r && Ree(s.codePointAt(0), this.allowVerticalPlacement);
+			Fg(s) && (o.default[s] = !0), c && (o.vertical[s] = !0);
 			for (let e of s) {
 				if (o.default[e] = !0, !r) continue;
-				c && Pg(s) && (o.vertical[e] = !0);
-				let t = Wg[e];
+				c && Fg(s) && (o.vertical[e] = !0);
+				let t = Gg[e];
 				t && (o.default[t] = !0);
 			}
 		}
@@ -17241,11 +17241,11 @@ var Bv = class {
 		let f = t.iconDependencies, p = t.glyphDependencies, m = t.availableImages, h = new gl(this.zoom), g = i.get("text-keep-upright");
 		for (let { feature: t, id: o, index: s, sourceLayerIndex: _ } of e) {
 			let e = r._featureFilter.needGeometry, v = Ad(t, e);
-			if (!r._featureFilter.filter(h, v, n) || (e || (v.geometry = kd(t)), d && t.type === 1 && Vv(v.geometry))) continue;
+			if (!r._featureFilter.filter(h, v, n) || (e || (v.geometry = kd(t)), d && t.type === 1 && Hv(v.geometry))) continue;
 			let y;
 			if (c) {
 				let e = r.getValueAndResolveTokens("text-field", v, n, m), t = ri.factory(e);
-				this.hasRTLText ||= Lv(t), y = Cg(t, r, v);
+				this.hasRTLText ||= Rv(t), y = wg(t, r, v);
 			}
 			let b;
 			if (l) {
@@ -17267,18 +17267,18 @@ var Bv = class {
 			if (this.features.push(S), b && (f[b.name] = !0), y) {
 				let e = a.evaluate(v, {}, n).join(","), t = i.get("text-rotation-alignment") !== "viewport" && i.get("symbol-placement") !== "point";
 				this.allowVerticalPlacement = this.writingModes?.includes(2);
-				let r = (t && g || this.allowVerticalPlacement) && Lg(y.toString());
+				let r = (t && g || this.allowVerticalPlacement) && Rg(y.toString());
 				this.calculateGlyphDependencies(y, p, e, r);
 				for (let e of y.sections) e.image && (f[e.image.name] = !0);
 			}
 		}
-		i.get("symbol-placement") === "line" && (this.features = Og(this.features)), this.sortFeaturesByKey && this.features.sort((e, t) => e.sortKey - t.sortKey);
+		i.get("symbol-placement") === "line" && (this.features = kg(this.features)), this.sortFeaturesByKey && this.features.sort((e, t) => e.sortKey - t.sortKey);
 	}
 	update(e, t, n) {
 		this.stateDependentLayers.length && (this.text.programConfigurations.updatePaintArrays(e, t, this.layers, { imagePositions: n }), this.icon.programConfigurations.updatePaintArrays(e, t, this.layers, { imagePositions: n }));
 	}
 	addFeatures({ options: e, canonical: t, glyphMap: n, glyphPositions: r, iconMap: i, iconPositions: a, showCollisionBoxes: o }) {
-		wv({
+		Tv({
 			bucket: this,
 			glyphMap: n,
 			glyphPositions: r,
@@ -17333,7 +17333,7 @@ var Bv = class {
 		let p = e.indexArray, m = e.layoutVertexArray, h = e.segments.prepareSegment(4 * t.length, m, p, this.canOverlap ? a.sortKey : void 0), g = this.glyphOffsetArray.length, _ = h.vertexLength, v = this.allowVerticalPlacement && o === 2 ? Math.PI / 2 : 0, y = a.text && a.text.sections;
 		for (let r = 0; r < t.length; r++) {
 			let { tl: i, tr: o, bl: c, br: l, tex: u, pixelOffsetTL: g, pixelOffsetBR: _, minFontScaleX: b, minFontScaleY: x, glyphOffset: S, isSDF: C, sectionIndex: w } = t[r], T = h.vertexLength, E = S[1];
-			Fv(m, s.x, s.y, i.x, E + i.y, u.x, u.y, n, C, g.x, g.y, b, x, f), Fv(m, s.x, s.y, o.x, E + o.y, u.x + u.w, u.y, n, C, _.x, g.y, b, x, f), Fv(m, s.x, s.y, c.x, E + c.y, u.x, u.y + u.h, n, C, g.x, _.y, b, x, f), Fv(m, s.x, s.y, l.x, E + l.y, u.x + u.w, u.y + u.h, n, C, _.x, _.y, b, x, f), Iv(e.dynamicLayoutVertexArray, s, v), p.emplaceBack(T, T + 2, T + 1), p.emplaceBack(T + 1, T + 2, T + 3), h.vertexLength += 4, h.primitiveLength += 2, this.glyphOffsetArray.emplaceBack(S[0]), (r === t.length - 1 || w !== t[r + 1].sectionIndex) && e.programConfigurations.populatePaintArrays(m.length, a, a.index, {
+			Iv(m, s.x, s.y, i.x, E + i.y, u.x, u.y, n, C, g.x, g.y, b, x, f), Iv(m, s.x, s.y, o.x, E + o.y, u.x + u.w, u.y, n, C, _.x, g.y, b, x, f), Iv(m, s.x, s.y, c.x, E + c.y, u.x, u.y + u.h, n, C, g.x, _.y, b, x, f), Iv(m, s.x, s.y, l.x, E + l.y, u.x + u.w, u.y + u.h, n, C, _.x, _.y, b, x, f), Lv(e.dynamicLayoutVertexArray, s, v), p.emplaceBack(T, T + 2, T + 1), p.emplaceBack(T + 1, T + 2, T + 3), h.vertexLength += 4, h.primitiveLength += 2, this.glyphOffsetArray.emplaceBack(S[0]), (r === t.length - 1 || w !== t[r + 1].sectionIndex) && e.programConfigurations.populatePaintArrays(m.length, a, a.index, {
 				imagePositions: {},
 				canonical: d,
 				formattedSection: y?.[w]
@@ -17357,7 +17357,7 @@ var Bv = class {
 		}
 	}
 	generateCollisionDebugBuffers() {
-		this.hasDebugData() && this.destroyDebugData(), this.textCollisionBox = new zv(Bu, Gh.members, Gu), this.iconCollisionBox = new zv(Bu, Gh.members, Gu);
+		this.hasDebugData() && this.destroyDebugData(), this.textCollisionBox = new Bv(Bu, Kh.members, Gu), this.iconCollisionBox = new Bv(Bu, Kh.members, Gu);
 		for (let e = 0; e < this.symbolInstances.length; e++) {
 			let t = this.symbolInstances.get(e);
 			this.addDebugCollisionBoxes(t.textBoxStartIndex, t.textBoxEndIndex, t, !0), this.addDebugCollisionBoxes(t.verticalTextBoxStartIndex, t.verticalTextBoxEndIndex, t, !0), this.addDebugCollisionBoxes(t.iconBoxStartIndex, t.iconBoxEndIndex, t, !1), this.addDebugCollisionBoxes(t.verticalIconBoxStartIndex, t.verticalIconBoxEndIndex, t, !1);
@@ -17480,19 +17480,19 @@ var Bv = class {
 		}
 	}
 };
-function Vv(e) {
+function Hv(e) {
 	return e.every((e) => e.every(Fd));
 }
-G("SymbolBucket", Bv, { omit: [
+G("SymbolBucket", Vv, { omit: [
 	"layers",
 	"collisionBoxArray",
 	"features",
 	"compareText"
 ] });
-function Hv(e, t) {
+function Uv(e, t) {
 	return t.replace(/{([^{}]+)}/g, (t, n) => e && n in e ? String(e[n]) : "");
 }
-var Uv, Wv = () => Uv ||= new Al({
+var Wv, Gv = () => Wv ||= new Al({
 	"symbol-placement": new q(B.layout_symbol["symbol-placement"], "symbol-placement"),
 	"symbol-spacing": new q(B.layout_symbol["symbol-spacing"], "symbol-spacing"),
 	"symbol-avoid-edges": new q(B.layout_symbol["symbol-avoid-edges"], "symbol-avoid-edges"),
@@ -17539,7 +17539,7 @@ var Uv, Wv = () => Uv ||= new Al({
 	"text-optional": new q(B.layout_symbol["text-optional"], "text-optional"),
 	"symbol-height-offset": new J(B.layout_symbol["symbol-height-offset"], "symbol-height-offset"),
 	"symbol-height-anchor": new q(B.layout_symbol["symbol-height-anchor"], "symbol-height-anchor")
-}), Gv, Kv = () => Gv ||= new Al({
+}), Kv, qv = () => Kv ||= new Al({
 	"icon-opacity": new J(B.paint_symbol["icon-opacity"], "icon-opacity"),
 	"icon-color": new J(B.paint_symbol["icon-color"], "icon-color"),
 	"icon-halo-color": new J(B.paint_symbol["icon-halo-color"], "icon-halo-color"),
@@ -17558,14 +17558,14 @@ var Uv, Wv = () => Uv ||= new Al({
 	"text-halo-blur": new J(B.paint_symbol["text-halo-blur"], "text-halo-blur"),
 	"text-translate": new q(B.paint_symbol["text-translate"], "text-translate"),
 	"text-translate-anchor": new q(B.paint_symbol["text-translate-anchor"], "text-translate-anchor")
-}), qv = {
+}), Jv = {
 	get paint() {
-		return Kv();
+		return qv();
 	},
 	get layout() {
-		return Wv();
+		return Gv();
 	}
-}, Jv = class {
+}, Yv = class {
 	constructor(e) {
 		if (e.property.overrides === void 0) throw Error("overrides must be provided to instantiate FormatSectionOverride class");
 		this.type = e.property.overrides ? e.property.overrides.runtimeType : cr, this.defaultValue = e;
@@ -17590,10 +17590,10 @@ var Uv, Wv = () => Uv ||= new Al({
 		return null;
 	}
 };
-G("FormatSectionOverride", Jv, { omit: ["defaultValue"] });
-var Yv = (e) => e.type === "symbol", Xv = class e extends Nl {
+G("FormatSectionOverride", Yv, { omit: ["defaultValue"] });
+var Xv = (e) => e.type === "symbol", Zv = class e extends Nl {
 	constructor(e, t) {
-		super(e, qv, t);
+		super(e, Jv, t);
 	}
 	recalculate(e, t) {
 		super.recalculate(e, t);
@@ -17613,10 +17613,10 @@ var Yv = (e) => e.type === "symbol", Xv = class e extends Nl {
 	}
 	getValueAndResolveTokens(e, t, n, r) {
 		let i = this.layout.get(e).evaluate(t, {}, n, r), a = this._unevaluatedLayout._values[e];
-		return !a.isDataDriven() && !Qo(a.value) && i ? Hv(t.properties, i) : i;
+		return !a.isDataDriven() && !Qo(a.value) && i ? Uv(t.properties, i) : i;
 	}
 	createBucket(e) {
-		return new Bv(e);
+		return new Vv(e);
 	}
 	queryRadius() {
 		return 0;
@@ -17625,9 +17625,9 @@ var Yv = (e) => e.type === "symbol", Xv = class e extends Nl {
 		throw Error("Should take a different path in FeatureIndex");
 	}
 	_setPaintOverrides() {
-		for (let t of qv.paint.overridableProperties) {
+		for (let t of Jv.paint.overridableProperties) {
 			if (!e.hasPaintOverride(this.layout, t)) continue;
-			let n = this.paint.get(t), r = new Yo(new Jv(n), `layers[${this.id}].paint.${n.property.name}`, n.property.specification), i = null;
+			let n = this.paint.get(t), r = new Yo(new Yv(n), `layers[${this.id}].paint.${n.property.name}`, n.property.specification), i = null;
 			i = n.value.kind === "constant" || n.value.kind === "source" ? new es("source", r) : new ts("composite", r, n.value.zoomStops), this.paint._values[t] = new Cl(n.property, i, n.parameters);
 		}
 	}
@@ -17635,7 +17635,7 @@ var Yv = (e) => e.type === "symbol", Xv = class e extends Nl {
 		return !this.layout || n.isDataDriven() || r.isDataDriven() ? !1 : e.hasPaintOverride(this.layout, t);
 	}
 	static hasPaintOverride(e, t) {
-		let n = e.get("text-field"), r = qv.paint.properties[t], i = !1, a = (e) => {
+		let n = e.get("text-field"), r = Jv.paint.properties[t], i = !1, a = (e) => {
 			for (let t of e) if (r.overrides?.hasOverride(t)) {
 				i = !0;
 				return;
@@ -17654,7 +17654,7 @@ var Yv = (e) => e.type === "symbol", Xv = class e extends Nl {
 		return i;
 	}
 };
-function Zv(e, t, n, r = 1) {
+function Qv(e, t, n, r = 1) {
 	let i = e.get("icon-padding").evaluate(t, {}, n)?.values;
 	return [
 		i[0] * r,
@@ -17663,22 +17663,22 @@ function Zv(e, t, n, r = 1) {
 		i[3] * r
 	];
 }
-var Qv, $v = () => Qv ||= new Al({
+var $v, ey = () => $v ||= new Al({
 	"background-color": new q(B.paint_background["background-color"], "background-color"),
 	"background-pattern": new Ol(B.paint_background["background-pattern"], "background-pattern"),
 	"background-opacity": new q(B.paint_background["background-opacity"], "background-opacity")
-}), ey = { get paint() {
-	return $v();
-} }, ty = (e) => e.type === "background", ny = class extends Nl {
+}), ty = { get paint() {
+	return ey();
+} }, ny = (e) => e.type === "background", ry = class extends Nl {
 	constructor(e, t) {
-		super(e, ey, t);
+		super(e, ty, t);
 	}
 };
-function ry(e) {
+function iy(e) {
 	let t = [], n = e.id;
 	return n === void 0 && t.push(new V(`layers.${n}`, null, "missing required property \"id\"")), e.render === void 0 && t.push(new V(`layers.${n}`, null, "missing required method \"render\"")), e.renderingMode && e.renderingMode !== "2d" && e.renderingMode !== "3d" && t.push(new V(`layers.${n}`, null, "property \"renderingMode\" must be either \"2d\" or \"3d\"")), t;
 }
-var iy = (e) => e.type === "custom", ay = class extends Nl {
+var ay = (e) => e.type === "custom", oy = class extends Nl {
 	constructor(e, t) {
 		super(e, {}, t), this.onAdd = (e) => {
 			this.implementation.onAdd && this.implementation.onAdd(e, e.painter.context.gl);
@@ -17701,22 +17701,22 @@ var iy = (e) => e.type === "custom", ay = class extends Nl {
 		throw Error("Custom layers cannot be serialized");
 	}
 };
-function oy(e, t) {
-	if (e.type === "custom") return new ay(e, t);
+function sy(e, t) {
+	if (e.type === "custom") return new oy(e, t);
 	switch (e.type) {
-		case "background": return new ny(e, t);
+		case "background": return new ry(e, t);
 		case "circle": return new _f(e, t);
 		case "color-relief": return new Gf(e, t);
 		case "fill": return new mm(e, t);
 		case "fill-extrusion": return new _h(e, t);
 		case "heatmap": return new jf(e, t);
 		case "hillshade": return new If(e, t);
-		case "line": return new Bh(e, t);
+		case "line": return new Vh(e, t);
 		case "raster": return new Rl(e, t);
-		case "symbol": return new Xv(e, t);
+		case "symbol": return new Zv(e, t);
 	}
 }
-function sy(e) {
+function cy(e) {
 	let t = [];
 	if (typeof e == "string") t.push({
 		id: "default",
@@ -17734,7 +17734,7 @@ function sy(e) {
 	}
 	return t;
 }
-function cy(e, t, n) {
+function ly(e, t, n) {
 	try {
 		let r = new URL(e);
 		return r.pathname += `${t}${n}`, r.toString();
@@ -17742,16 +17742,16 @@ function cy(e, t, n) {
 		throw Error(`Invalid sprite URL "${e}", must be absolute. Modify style specification directly or use TransformStyleFunction to correct the issue dynamically`);
 	}
 }
-async function ly(e, t, n, r) {
-	let i = sy(e), a = n > 1 ? "@2x" : "", o = {}, s = {};
+async function uy(e, t, n, r) {
+	let i = cy(e), a = n > 1 ? "@2x" : "", o = {}, s = {};
 	for (let { id: e, url: n } of i) {
-		o[e] = Ln(await t.transformRequest(cy(n, a, ".json"), "SpriteJSON"), r);
-		let i = await t.transformRequest(cy(n, a, ".png"), "SpriteImage");
+		o[e] = Ln(await t.transformRequest(ly(n, a, ".json"), "SpriteJSON"), r);
+		let i = await t.transformRequest(ly(n, a, ".png"), "SpriteImage");
 		s[e] = Yc.getImage(i, r);
 	}
-	return await Promise.all([...Object.values(o), ...Object.values(s)]), uy(o, s);
+	return await Promise.all([...Object.values(o), ...Object.values(s)]), dy(o, s);
 }
-async function uy(e, t) {
+async function dy(e, t) {
 	let n = {};
 	for (let r in e) {
 		n[r] = {};
@@ -17781,7 +17781,7 @@ async function uy(e, t) {
 	}
 	return n;
 }
-var dy = class extends Wn {
+var fy = class extends Wn {
 	constructor() {
 		super(), this.images = {}, this.updateVersion = 0, this.loaded = !1, this.requestors = [], this.missingImageResolver = null, this._spriteImagesIds = {}, this._imagesIds = null, this._renderCallbacksDispatchedThisFrame = {};
 	}
@@ -17917,7 +17917,7 @@ var dy = class extends Wn {
 			if (this._renderCallbacksDispatchedThisFrame[t]) continue;
 			this._renderCallbacksDispatchedThisFrame[t] = !0;
 			let e = this.getImage(t);
-			e || L(`Image with ID: "${t}" was not found`), jee(e) && this.updateImage(t, e);
+			e || L(`Image with ID: "${t}" was not found`), kee(e) && this.updateImage(t, e);
 		}
 	}
 	cloneImages() {
@@ -17931,7 +17931,7 @@ var dy = class extends Wn {
 		}
 		return e;
 	}
-}, fy = class {
+}, py = class {
 	constructor(e) {
 		this._imageManager = e, this._entries = {}, this._image = new Ef({
 			width: 1,
@@ -17964,7 +17964,7 @@ var dy = class extends Wn {
 			};
 			this._entries[e] = {
 				bin: n,
-				position: new v_(n, t),
+				position: new b_(n, t),
 				image: t
 			};
 		} else if (n.position.version !== t.version) n.position.version = t.version;
@@ -17985,7 +17985,7 @@ var dy = class extends Wn {
 		for (let e in this._entries) this._imageManager.getImage(e) || delete this._entries[e];
 		let e = [];
 		for (let t in this._entries) e.push(this._entries[t].bin);
-		let { w: t, h: n } = __(e), r = this._image;
+		let { w: t, h: n } = y_(e), r = this._image;
 		r.resize({
 			width: t || 1,
 			height: n || 1
@@ -18041,31 +18041,31 @@ var dy = class extends Wn {
 		}
 		this._dirty = !0;
 	}
-}, py = 1114111, my = {
+}, my = 1114111, hy = {
 	start: 0,
-	end: py
-}, hy = 0;
-function gy(e) {
+	end: my
+}, gy = 0;
+function _y(e) {
 	let t = /^u\+([0-9a-f]*)(\?+)$/i.exec(e);
 	if (t) {
 		let [, e, n] = t;
-		return e.length + n.length > 6 ? null : _y(parseInt(`${e}${"0".repeat(n.length)}`, 16), parseInt(`${e}${"f".repeat(n.length)}`, 16));
+		return e.length + n.length > 6 ? null : vy(parseInt(`${e}${"0".repeat(n.length)}`, 16), parseInt(`${e}${"f".repeat(n.length)}`, 16));
 	}
 	let n = /^u\+([0-9a-f]{1,6})(?:-([0-9a-f]{1,6}))?$/i.exec(e);
 	if (!n) return null;
 	let r = parseInt(n[1], 16);
-	return _y(r, n[2] === void 0 ? r : parseInt(n[2], 16));
-}
-function _y(e, t) {
-	return e > t || e > py ? null : {
-		start: e,
-		end: Math.min(t, py)
-	};
+	return vy(r, n[2] === void 0 ? r : parseInt(n[2], 16));
 }
 function vy(e, t) {
+	return e > t || e > my ? null : {
+		start: e,
+		end: Math.min(t, my)
+	};
+}
+function yy(e, t) {
 	return e.ranges.some(({ start: e, end: n }) => t >= e && t <= n);
 }
-var yy = class {
+var by = class {
 	constructor(e) {
 		this.requestManager = e, this._faces = {}, this._registered = /* @__PURE__ */ new Set();
 	}
@@ -18081,7 +18081,7 @@ var yy = class {
 	}
 	async getFontFamily(e, t, n) {
 		for (let r of e.split(",")) for (let e of this._faces[r.trim()] ?? []) {
-			if (!vy(e, t)) continue;
+			if (!yy(e, t)) continue;
 			e.loads.normal ??= this._loadFontFace(e, "normal");
 			let r = e.data, i = await e.loads.normal;
 			if (i) return n === "normal" ? i : (e.loads[n] ??= this._loadFontFace(e, n, r), e.loads[n]);
@@ -18091,16 +18091,16 @@ var yy = class {
 	_declareFontFace(e, t) {
 		let n = typeof t == "string" ? { url: t } : t;
 		if (typeof n?.url != "string") return L(`Ignoring the font face declared for "${e}": it has no URL.`), null;
-		let r = `maplibre-gl-font-face-${hy++}`, i = n["unicode-range"];
+		let r = `maplibre-gl-font-face-${gy++}`, i = n["unicode-range"];
 		if (!i?.length) return {
 			url: n.url,
-			ranges: [my],
+			ranges: [hy],
 			family: r,
 			loads: {}
 		};
 		let a = [];
 		for (let e of i) {
-			let t = gy(e);
+			let t = _y(e);
 			t ? a.push(t) : L(`Ignoring the unicode range "${e}" of the font face at ${n.url}: it is not a valid range.`);
 		}
 		return a.length ? {
@@ -18140,13 +18140,13 @@ var yy = class {
 	destroy() {
 		this._unregisterAll(), this._faces = {};
 	}
-}, by = 0x56bc75e2d63100000, xy = /* @__PURE__ */ new Float64Array(256);
+}, xy = 0x56bc75e2d63100000, Sy = /* @__PURE__ */ new Float64Array(256);
 for (let e = 0; e < 256; e++) {
 	let t = .5 - (e / 255) ** (1 / 2.2);
-	xy[e] = t * Math.abs(t);
+	Sy[e] = t * Math.abs(t);
 }
-xy[255] = -0x56bc75e2d63100000;
-var Sy = class {
+Sy[255] = -0x56bc75e2d63100000;
+var Cy = class {
 	constructor({ fontSize: e = 24, buffer: t = 3, radius: n = 8, cutoff: r = .25, fontFamily: i = "sans-serif", fontWeight: a = "normal", fontStyle: o = "normal", lang: s = null } = {}) {
 		t = this.buffer = Math.round(t), this.radius = n, this.cutoff = r, this.lang = s;
 		let c = this.size = Math.ceil(e) + t * 4, l = this._createCanvas(c), u = this.ctx = l.getContext("2d", { willReadFrequently: !0 });
@@ -18174,38 +18174,38 @@ var Sy = class {
 		let { ctx: h, buffer: g, gridInner: _, gridOuter: v } = this;
 		h.clearRect(g, g, c, l), h.fillText(e, g - s, g + o);
 		let y = h.getImageData(g, g, c, l);
-		v.fill(by, 0, f), _.fill(0, 0, f);
+		v.fill(xy, 0, f), _.fill(0, 0, f);
 		let b = 3;
 		for (let e = 0; e < l; e++) {
 			let t = (e + g) * u + g;
 			for (let e = 0; e < c; e++, b += 4, t++) {
 				let e = y.data[b];
 				if (e === 0) continue;
-				let n = xy[e];
+				let n = Sy[e];
 				v[t] = Math.max(0, n), _[t] = Math.max(0, -n);
 			}
 		}
-		Cy(v, 0, 0, u, d, u, this.f, this.v, this.z, g);
+		wy(v, 0, 0, u, d, u, this.f, this.v, this.z, g);
 		let x = Math.min(g, 1);
-		Cy(_, g - x, g - x, c + 2 * x, l + 2 * x, u, this.f, this.v, this.z);
+		wy(_, g - x, g - x, c + 2 * x, l + 2 * x, u, this.f, this.v, this.z);
 		let S = 255 / this.radius, C = 255 * (1 - this.cutoff);
 		for (let e = 0; e < f; e++) p[e] = C - S * (Math.sqrt(v[e]) - Math.sqrt(_[e]));
 		return m;
 	}
 };
-function Cy(e, t, n, r, i, a, o, s, c, l = 0) {
-	for (let u = t + l; u < t + r - l; u++) wy(e, n * a + u, a, i, o, s, c);
-	for (let l = n; l < n + i; l++) wy(e, l * a + t, 1, r, o, s, c);
+function wy(e, t, n, r, i, a, o, s, c, l = 0) {
+	for (let u = t + l; u < t + r - l; u++) Ty(e, n * a + u, a, i, o, s, c);
+	for (let l = n; l < n + i; l++) Ty(e, l * a + t, 1, r, o, s, c);
 }
-function wy(e, t, n, r, i, a, o) {
-	a[0] = 0, o[0] = -0x56bc75e2d63100000, o[1] = by, i[0] = e[t];
+function Ty(e, t, n, r, i, a, o) {
+	a[0] = 0, o[0] = -0x56bc75e2d63100000, o[1] = xy, i[0] = e[t];
 	for (let s = 1, c = 0; s < r; s++) {
 		let r = i[s] = e[t + s * n], l = s * s, u;
 		do {
 			let e = a[c];
 			u = (r - i[e] + l - e * e) / (s - e) / 2;
 		} while (u <= o[c] && --c > -1);
-		c++, a[c] = s, o[c] = u, o[c + 1] = by;
+		c++, a[c] = s, o[c] = u, o[c + 1] = xy;
 	}
 	for (let s = 0, c = 0; s < r; s++) {
 		for (; o[c + 1] < s;) c++;
@@ -18213,16 +18213,16 @@ function wy(e, t, n, r, i, a, o) {
 		e[t + s * n] = i[r] + l * l;
 	}
 }
-var Ty = B.layout_symbol["text-font"].default.join(","), Ey = (e, t) => {
-	let n = new Sy(e);
+var Ey = B.layout_symbol["text-font"].default.join(","), Dy = (e, t) => {
+	let n = new Cy(e);
 	return n.buffer = t, n;
-}, Dy = { vertical: "vert" };
-function Oy(e, t) {
+}, Oy = { vertical: "vert" };
+function ky(e, t) {
 	return e.bitmap.width === t.bitmap.width && e.bitmap.height === t.bitmap.height && e.metrics.width === t.metrics.width && e.metrics.height === t.metrics.height && e.metrics.left === t.metrics.left && e.metrics.top === t.metrics.top && e.metrics.advance === t.metrics.advance && e.bitmap.data.every((e, n) => e === t.bitmap.data[n]);
 }
-var ky = class {
-	constructor(e, t, n, r = Ey) {
-		this.rasterizedGlyphs = /* @__PURE__ */ new WeakMap(), this.requestManager = e, this.localIdeographFontFamily = t, this.entries = {}, this.lang = n, this.fontFaceManager = new yy(e), this.createRasterizer = r;
+var Ay = class {
+	constructor(e, t, n, r = Dy) {
+		this.rasterizedGlyphs = /* @__PURE__ */ new WeakMap(), this.requestManager = e, this.localIdeographFontFamily = t, this.entries = {}, this.lang = n, this.fontFaceManager = new by(e), this.createRasterizer = r;
 	}
 	setURL(e) {
 		this.url = e;
@@ -18232,7 +18232,7 @@ var ky = class {
 	}
 	async getGlyphs(e) {
 		let t = [], n = this.fontFaceManager.hasFontFaces();
-		for (let r in e) for (let i in e[r]) if (!Dy[i] || n) for (let n of e[r][i]) t.push(this._getAndCacheGlyphsPromise(r, n, i));
+		for (let r in e) for (let i in e[r]) if (!Oy[i] || n) for (let n of e[r][i]) t.push(this._getAndCacheGlyphsPromise(r, n, i));
 		let r = await Promise.all(t), i = {};
 		for (let { stack: e, id: t, variant: n, glyph: a } of r) i[e] ||= {}, i[e][n] ||= {}, i[e][n][t] = a && {
 			id: a.id,
@@ -18254,7 +18254,7 @@ var ky = class {
 			glyph: a
 		};
 		if (n !== "default") {
-			let o = Dy[n];
+			let o = Oy[n];
 			return a = o ? await this._drawAlternateGlyph(r, e, t, o) : null, i[t] = a, {
 				stack: e,
 				id: t,
@@ -18268,7 +18268,7 @@ var ky = class {
 			id: t,
 			variant: n,
 			glyph: a
-		}) : !this.url || Pg(t) || this._charUsesLocalIdeographFontFamily(o) || Zh(o) ? (a = await this._drawGlyph(r, e, t), i[t] = a, {
+		}) : !this.url || Fg(t) || this._charUsesLocalIdeographFontFamily(o) || Qh(o) ? (a = await this._drawGlyph(r, e, t), i[t] = a, {
 			stack: e,
 			id: t,
 			variant: n,
@@ -18286,7 +18286,7 @@ var ky = class {
 		let o = await this._getFontFaceTinySDF(e, t, n, "normal");
 		if (!o || this.entries[t] !== e) return null;
 		let s = this._createGlyph(n, a);
-		return Oy(this._getRasterizedGlyph(o, n), s) ? null : s;
+		return ky(this._getRasterizedGlyph(o, n), s) ? null : s;
 	}
 	async _downloadAndCacheRangePromise(e, t) {
 		let n = t.codePointAt(0), r = this.entries[e], i = Math.floor(n / 256);
@@ -18311,7 +18311,7 @@ var ky = class {
 		let n = t * 256, r = n + 255, i = await Rn(await this.requestManager.transformRequest(this.url.replace("{fontstack}", e).replace("{range}", `${n}-${r}`), "Glyphs"), new AbortController());
 		if (!i?.data) throw Error(`Could not load glyph range. range: ${t}, ${n}-${r}`);
 		let a = {};
-		for (let e of Aee(i.data)) a[e.id] = e;
+		for (let e of Oee(i.data)) a[e.id] = e;
 		return a;
 	}
 	_warnOnMissingGlyphRange(e, t, n, r) {
@@ -18319,7 +18319,7 @@ var ky = class {
 		L(`Unable to load glyph range ${t}, ${i}-${i + 255}. Rendering codepoint U+${n.toString(16).padStart(4, "0").toUpperCase()} locally instead. ${r}`);
 	}
 	_charUsesLocalIdeographFontFamily(e) {
-		return !!this.localIdeographFontFamily && Qh(e);
+		return !!this.localIdeographFontFamily && $h(e);
 	}
 	async _drawGlyph(e, t, n, r) {
 		let i = await this._getTinySDF(e, t, n, r);
@@ -18353,12 +18353,12 @@ var ky = class {
 		return !i || this.entries[t] !== e ? null : this._getTinySDF(e, t, n, i);
 	}
 	_getTinySDF(e, t, n, r) {
-		let i = Pg(n);
+		let i = Fg(n);
 		if (r) {
 			let t = i ? "clusterTinySDFs" : "fontFaceTinySDFs";
 			return e[t] ??= {}, e[t][r] ||= this._createTinySDF(r, !1, i ? 3 : 1), e[t][r];
 		}
-		let a = t === Ty && this.localIdeographFontFamily !== "" && this._charUsesLocalIdeographFontFamily(n.codePointAt(0)), o = a ? this.localIdeographFontFamily : t;
+		let a = t === Ey && this.localIdeographFontFamily !== "" && this._charUsesLocalIdeographFontFamily(n.codePointAt(0)), o = a ? this.localIdeographFontFamily : t;
 		if (i) return e.clusterTinySDFs ??= {}, e.clusterTinySDFs[o] ||= this._createTinySDF(o, !0, 3), e.clusterTinySDFs[o];
 		let s = a ? "ideographTinySDF" : "tinySDF";
 		return e[s] ||= this._createTinySDF(o), e[s];
@@ -18416,14 +18416,14 @@ var ky = class {
 		}
 		this.entries = {}, this.fontFaceManager.destroy();
 	}
-}, Ay, jy = () => Ay ||= new Al({
+}, jy, My = () => jy ||= new Al({
 	anchor: new q(B.light.anchor, "anchor"),
 	position: new q(B.light.position, "position"),
 	color: new q(B.light.color, "color"),
 	intensity: new q(B.light.intensity, "intensity")
-}), My = class extends Wn {
+}), Ny = class extends Wn {
 	constructor(e, t) {
-		super(), this._transitionable = new yl(jy(), "light", t), this.setLight(e), this._transitioning = this._transitionable.untransitioned(), this.recalculate(new gl(0));
+		super(), this._transitionable = new yl(My(), "light", t), this.setLight(e), this._transitioning = this._transitionable.untransitioned(), this.recalculate(new gl(0));
 	}
 	getLight() {
 		return this._transitionable.serialize();
@@ -18454,7 +18454,7 @@ var ky = class {
 	_validate(e, t, n) {
 		return ml(this, e, { value: t }, n);
 	}
-}, Ny, Py = () => Ny ||= new Al({
+}, Py, Fy = () => Py ||= new Al({
 	"sky-color": new q(B.sky["sky-color"], "sky-color"),
 	"horizon-color": new q(B.sky["horizon-color"], "horizon-color"),
 	"fog-color": new q(B.sky["fog-color"], "fog-color"),
@@ -18462,9 +18462,9 @@ var ky = class {
 	"horizon-fog-blend": new q(B.sky["horizon-fog-blend"], "horizon-fog-blend"),
 	"sky-horizon-blend": new q(B.sky["sky-horizon-blend"], "sky-horizon-blend"),
 	"atmosphere-blend": new q(B.sky["atmosphere-blend"], "atmosphere-blend")
-}), Fy = class extends Wn {
+}), Iy = class extends Wn {
 	constructor(e, t) {
-		super(), this._transitionable = new yl(Py(), "sky", t), this.setSky(e), this._transitioning = this._transitionable.untransitioned(), this.recalculate(new gl(0));
+		super(), this._transitionable = new yl(Fy(), "sky", t), this.setSky(e), this._transitioning = this._transitionable.untransitioned(), this.recalculate(new gl(0));
 	}
 	setSky(e, t = {}) {
 		return !this._validate(ll.sky, e, t) && (e ||= {
@@ -18505,10 +18505,10 @@ var ky = class {
 		};
 	}
 };
-function Iy(e) {
+function Ly(e) {
 	return e < 60 ? 0 : e < 70 ? (e - 60) / 10 : 1;
 }
-var Ly = class {
+var Ry = class {
 	constructor(e, t) {
 		this.width = e, this.height = t, this.nextRow = 0, this.data = new Uint8Array(this.width * this.height), this.dashEntry = {};
 	}
@@ -18586,7 +18586,7 @@ var Ly = class {
 		let t = e.gl;
 		this.texture ? (t.bindTexture(t.TEXTURE_2D, this.texture), this.dirty && (this.dirty = !1, t.texSubImage2D(t.TEXTURE_2D, 0, 0, 0, this.width, this.height, t.ALPHA, t.UNSIGNED_BYTE, this.data))) : (this.texture = t.createTexture(), t.bindTexture(t.TEXTURE_2D, this.texture), t.texParameteri(t.TEXTURE_2D, t.TEXTURE_WRAP_S, t.REPEAT), t.texParameteri(t.TEXTURE_2D, t.TEXTURE_WRAP_T, t.REPEAT), t.texParameteri(t.TEXTURE_2D, t.TEXTURE_MIN_FILTER, t.LINEAR), t.texParameteri(t.TEXTURE_2D, t.TEXTURE_MAG_FILTER, t.LINEAR), t.texImage2D(t.TEXTURE_2D, 0, t.ALPHA, this.width, this.height, 0, t.ALPHA, t.UNSIGNED_BYTE, this.data));
 	}
-}, Ry = class extends Wn {
+}, zy = class extends Wn {
 	constructor(e, t) {
 		super(), this.workerPool = e, this.actors = [], this.currentActor = 0, this.id = t, this.removed = !1, this.workerErrorSubscriptions = [], this.actorsPromise = this.initActors(t);
 	}
@@ -18629,7 +18629,7 @@ var Ly = class {
 		for (let n of t) n.unregisterMessageHandler(e);
 	}
 };
-function zy(e, t) {
+function By(e, t) {
 	let n = O();
 	M(n, n, [
 		1,
@@ -18643,7 +18643,7 @@ function zy(e, t) {
 	let r = e.getFastPathSimpleProjectionMatrix(t);
 	return r ? te(n, n, r) : n;
 }
-function By(e, t, n) {
+function Vy(e, t, n) {
 	if (e) for (let r of e) {
 		let e = t[r];
 		if (e?.source === n && e.type === "fill-extrusion") return !0;
@@ -18654,20 +18654,20 @@ function By(e, t, n) {
 	}
 	return !1;
 }
-function Vy(e, t, n, r, i, a, o) {
-	let s = By(i?.layers ?? null, t, e.id), c = a.maxPitchScaleFactor(), l = e.tilesIn(r, c, s);
-	l.sort(Wy);
+function Hy(e, t, n, r, i, a, o) {
+	let s = Vy(i?.layers ?? null, t, e.id), c = a.maxPitchScaleFactor(), l = e.tilesIn(r, c, s);
+	l.sort(Gy);
 	let u = [];
 	for (let r of l) u.push({
 		wrappedTileID: r.tileID.wrapped().key,
-		queryResults: r.tile.queryRenderedFeatures(t, n, e.getState(), r.queryGeometry, r.cameraQueryGeometry, r.scale, i, a, c, zy(a, r.tileID), o ? (e, t) => o(r.tileID, e, t) : void 0)
+		queryResults: r.tile.queryRenderedFeatures(t, n, e.getState(), r.queryGeometry, r.cameraQueryGeometry, r.scale, i, a, c, By(a, r.tileID), o ? (e, t) => o(r.tileID, e, t) : void 0)
 	});
-	return Ky(Gy(u), e);
+	return qy(Ky(u), e);
 }
-function Hy(e, t, n, r, i, a, o) {
+function Uy(e, t, n, r, i, a, o) {
 	let s = {}, c = a.queryRenderedSymbols(r), l = [];
 	for (let e of Object.keys(c).map(Number)) l.push(o[e]);
-	l.sort(Wy);
+	l.sort(Gy);
 	for (let n of l) {
 		let r = n.featureIndex.lookupSymbolFeatures(c[n.bucketInstanceId], t, n.bucketIndex, n.sourceLayerIndex, {
 			filterSpec: i.filter,
@@ -18688,9 +18688,9 @@ function Hy(e, t, n, r, i, a, o) {
 			for (let n of t) s[e].push(n);
 		}
 	}
-	return qy(s, e, n);
+	return Jy(s, e, n);
 }
-function Uy(e, t) {
+function Wy(e, t) {
 	let n = e.getRenderableIds().map((t) => e.getTileByID(t)), r = [], i = {};
 	for (let e of n) {
 		let n = e.tileID.canonical.key;
@@ -18698,11 +18698,11 @@ function Uy(e, t) {
 	}
 	return r;
 }
-function Wy(e, t) {
+function Gy(e, t) {
 	let n = e.tileID, r = t.tileID;
 	return n.overscaledZ - r.overscaledZ || n.canonical.y - r.canonical.y || n.wrap - r.wrap || n.canonical.x - r.canonical.x;
 }
-function Gy(e) {
+function Ky(e) {
 	let t = {}, n = {};
 	for (let { queryResults: r, wrappedTileID: i } of e) {
 		n[i] ||= {};
@@ -18717,22 +18717,22 @@ function Gy(e) {
 	}
 	return t;
 }
-function Ky(e, t) {
-	for (let n in e) for (let r of e[n]) Jy(r, t);
+function qy(e, t) {
+	for (let n in e) for (let r of e[n]) Yy(r, t);
 	return e;
 }
-function qy(e, t, n) {
+function Jy(e, t, n) {
 	for (let r in e) for (let i of e[r]) {
 		let e = n[t[r].source];
-		Jy(i, e);
+		Yy(i, e);
 	}
 	return e;
 }
-function Jy(e, t) {
+function Yy(e, t) {
 	let n = e.feature, r = t.getFeatureState(n.layer["source-layer"], n.id);
 	n.source = n.layer.source, n.layer["source-layer"] && (n.sourceLayer = n.layer["source-layer"]), n.state = r;
 }
-async function Yy(e, t, n, r) {
+async function Xy(e, t, n, r) {
 	let i = e;
 	if (e.url ? i = (await Ln(await t.transformRequest(e.url, "Source"), n)).data : await bn.frameAsync(n, r), !i) return null;
 	let a = Ot(I(i, e), [
@@ -18747,7 +18747,7 @@ async function Yy(e, t, n, r) {
 	]);
 	return "vector_layers" in i && i.vector_layers && (a.vectorLayerIds = i.vector_layers.map((e) => e.id)), a;
 }
-var Xy = class e {
+var Zy = class e {
 	constructor(e, t) {
 		e && (t ? this.setSouthWest(e).setNorthEast(t) : Array.isArray(e) && (e.length === 4 ? this.setSouthWest([e[0], e[1]]).setNorthEast([e[2], e[3]]) : this.setSouthWest(e[0]).setNorthEast(e[1])));
 	}
@@ -18835,9 +18835,9 @@ var Xy = class e {
 		let t = new Z(this._sw.lng, this._sw.lat), n = new Z(this._ne.lng, this._ne.lat);
 		return t.lng > n.lng ? new e(t, new Z(n.lng + 360, n.lat)) : new e(t, n);
 	}
-}, Zy = class {
+}, Qy = class {
 	constructor(e, t, n, r) {
-		this.bounds = Xy.convert(this.validateBounds(e)), this.minzoom = t || 0, this.maxzoom = n || 24, this._worldBox = Ym(r, this.bounds.getWest(), this.bounds.getSouth(), this.bounds.getEast(), this.bounds.getNorth());
+		this.bounds = Zy.convert(this.validateBounds(e)), this.minzoom = t || 0, this.maxzoom = n || 24, this._worldBox = Ym(r, this.bounds.getWest(), this.bounds.getSouth(), this.bounds.getEast(), this.bounds.getNorth());
 	}
 	validateBounds(e) {
 		return !Array.isArray(e) || e.length !== 4 ? [
@@ -18861,7 +18861,7 @@ var Xy = class e {
 		};
 		return e.x >= n.minX && e.x < n.maxX && e.y >= n.minY && e.y < n.maxY;
 	}
-}, Qy = class extends Wn {
+}, $y = class extends Wn {
 	constructor(e, t, n, r) {
 		if (super(), this.id = e, this.dispatcher = n, this.type = "vector", this.minzoom = 0, this.maxzoom = 22, this.scheme = "xyz", this.tileSize = 512, this.reparseOverscaled = !0, this.isTileClipped = !0, this._loaded = !1, I(this, Ot(t, [
 			"url",
@@ -18875,8 +18875,8 @@ var Xy = class e {
 	async load(e = !1) {
 		this._loaded = !1, this.fire(new el("dataloading")), this._tileJSONRequest = new AbortController();
 		try {
-			let t = await Yy(this._options, this.map._requestManager, this._tileJSONRequest, this.map._ownerWindow);
-			this._tileJSONRequest = null, this._loaded = !0, t && (I(this, t), t.bounds && (this.tileBounds = new Zy(t.bounds, this.minzoom, this.maxzoom, this.map.style.projection.worldCoordinateHelper)), this.fire(new el("data", { sourceDataType: "metadata" })), this.fire(new el("data", {
+			let t = await Xy(this._options, this.map._requestManager, this._tileJSONRequest, this.map._ownerWindow);
+			this._tileJSONRequest = null, this._loaded = !0, t && (I(this, t), t.bounds && (this.tileBounds = new Qy(t.bounds, this.minzoom, this.maxzoom, this.map.style.projection.worldCoordinateHelper)), this.fire(new el("data", { sourceDataType: "metadata" })), this.fire(new el("data", {
 				sourceDataType: "content",
 				sourceDataChanged: e
 			})));
@@ -18991,7 +18991,7 @@ var Xy = class e {
 	hasTransition() {
 		return !1;
 	}
-}, $y = class extends Wn {
+}, eb = class extends Wn {
 	constructor(e, t, n, r) {
 		super(), this.id = e, this.dispatcher = n, this.setEventedParent(r), this.type = "raster", this.minzoom = 0, this.maxzoom = 22, this.roundZoom = !0, this.scheme = "xyz", this.tileSize = 512, this._loaded = !1, this._premultiplyAlpha = !0, this._options = I({ type: "raster" }, t), I(this, Ot(t, [
 			"url",
@@ -19002,8 +19002,8 @@ var Xy = class e {
 	async load(e = !1) {
 		this._loaded = !1, this.fire(new el("dataloading")), this._tileJSONRequest = new AbortController();
 		try {
-			let t = await Yy(this._options, this.map._requestManager, this._tileJSONRequest, this.map._ownerWindow);
-			this._tileJSONRequest = null, this._loaded = !0, t && (I(this, t), t.bounds && (this.tileBounds = new Zy(t.bounds, this.minzoom, this.maxzoom, this.map.style.projection.worldCoordinateHelper)), this.fire(new el("data", { sourceDataType: "metadata" })), this.fire(new el("data", {
+			let t = await Xy(this._options, this.map._requestManager, this._tileJSONRequest, this.map._ownerWindow);
+			this._tileJSONRequest = null, this._loaded = !0, t && (I(this, t), t.bounds && (this.tileBounds = new Qy(t.bounds, this.minzoom, this.maxzoom, this.map.style.projection.worldCoordinateHelper)), this.fire(new el("data", { sourceDataType: "metadata" })), this.fire(new el("data", {
 				sourceDataType: "content",
 				sourceDataChanged: e
 			})));
@@ -19085,24 +19085,24 @@ var Xy = class e {
 		return !1;
 	}
 };
-function eb(e, t, n) {
+function tb(e, t, n) {
 	return !(e < 0 || e > 25 || n < 0 || n >= 2 ** e || t < 0 || t >= 2 ** e);
 }
-function tb(e, t, n) {
+function nb(e, t, n) {
 	let { x: r, y: i } = n.worldFromLngLat(t.lng, t.lat);
 	return !(e < 0 || e > 25 || i < 0 || i >= 1 || r < 0 || r >= 1);
 }
-var nb = class {
+var rb = class {
 	constructor(e, t, n) {
-		if (!eb(e, t, n)) throw Error(`x=${t}, y=${n}, z=${e} outside of bounds. 0<=x<${2 ** e}, 0<=y<${2 ** e} 0<=z<=25 `);
-		this.z = e, this.x = t, this.y = n, this.key = ab(0, e, e, t, n);
+		if (!tb(e, t, n)) throw Error(`x=${t}, y=${n}, z=${e} outside of bounds. 0<=x<${2 ** e}, 0<=y<${2 ** e} 0<=z<=25 `);
+		this.z = e, this.x = t, this.y = n, this.key = ob(0, e, e, t, n);
 	}
 	equals(e) {
 		return this.z === e.z && this.x === e.x && this.y === e.y;
 	}
 	url(e, t, n, r = Em) {
-		let i = sb(this.z, this.x, this.y);
-		return e[(this.x + this.y) % e.length].replace(/{prefix}/g, (this.x % 16).toString(16) + (this.y % 16).toString(16)).replace(/{z}/g, String(this.z)).replace(/{x}/g, String(this.x)).replace(/{y}/g, String(n === "tms" ? 2 ** this.z - this.y - 1 : this.y)).replace(/{ratio}/g, t > 1 ? "@2x" : "").replace(/{quadkey}/g, i).replace(/{bbox-epsg-3857}/g, () => ob(this.x, this.y, this.z, Em)).replace(/{bbox}/g, () => ob(this.x, this.y, this.z, r));
+		let i = cb(this.z, this.x, this.y);
+		return e[(this.x + this.y) % e.length].replace(/{prefix}/g, (this.x % 16).toString(16) + (this.y % 16).toString(16)).replace(/{z}/g, String(this.z)).replace(/{x}/g, String(this.x)).replace(/{y}/g, String(n === "tms" ? 2 ** this.z - this.y - 1 : this.y)).replace(/{ratio}/g, t > 1 ? "@2x" : "").replace(/{quadkey}/g, i).replace(/{bbox-epsg-3857}/g, () => sb(this.x, this.y, this.z, Em)).replace(/{bbox}/g, () => sb(this.x, this.y, this.z, r));
 	}
 	isChildOf(e) {
 		let t = this.z - e.z;
@@ -19115,14 +19115,14 @@ var nb = class {
 	toString() {
 		return `${this.z}/${this.x}/${this.y}`;
 	}
-}, rb = class {
+}, ib = class {
 	constructor(e, t) {
-		this.wrap = e, this.canonical = t, this.key = ab(e, t.z, t.z, t.x, t.y);
+		this.wrap = e, this.canonical = t, this.key = ob(e, t.z, t.z, t.x, t.y);
 	}
-}, ib = class e {
+}, ab = class e {
 	constructor(e, t, n, r, i) {
 		if (this.terrainRttPosMatrix32f = null, e < n) throw Error(`overscaledZ should be >= z; overscaledZ = ${e}; z = ${n}`);
-		this.overscaledZ = e, this.wrap = t, this.canonical = new nb(n, +r, +i), this.key = ab(t, e, n, r, i);
+		this.overscaledZ = e, this.wrap = t, this.canonical = new rb(n, +r, +i), this.key = ob(t, e, n, r, i);
 	}
 	clone() {
 		return new e(this.overscaledZ, this.wrap, this.canonical.z, this.canonical.x, this.canonical.y);
@@ -19141,7 +19141,7 @@ var nb = class {
 	calculateScaledKey(e, t) {
 		if (e > this.overscaledZ) throw Error(`targetZ > this.overscaledZ; targetZ = ${e}; overscaledZ = ${this.overscaledZ}`);
 		let n = this.canonical.z - e;
-		return e > this.canonical.z ? ab(this.wrap * +t, e, this.canonical.z, this.canonical.x, this.canonical.y) : ab(this.wrap * +t, e, e, this.canonical.x >> n, this.canonical.y >> n);
+		return e > this.canonical.z ? ob(this.wrap * +t, e, this.canonical.z, this.canonical.x, this.canonical.y) : ob(this.wrap * +t, e, e, this.canonical.x >> n, this.canonical.y >> n);
 	}
 	isChildOf(e) {
 		if (e.wrap !== this.wrap || this.overscaledZ - e.overscaledZ <= 0) return !1;
@@ -19172,7 +19172,7 @@ var nb = class {
 		return 2 ** (this.overscaledZ - this.canonical.z);
 	}
 	toUnwrapped() {
-		return new rb(this.wrap, this.canonical);
+		return new ib(this.wrap, this.canonical);
 	}
 	toString() {
 		return `${this.overscaledZ}/${this.canonical.x}/${this.canonical.y}`;
@@ -19196,16 +19196,16 @@ var nb = class {
 		};
 	}
 };
-function ab(e, t, n, r, i) {
+function ob(e, t, n, r, i) {
 	e *= 2, e < 0 && (e = e * -1 - 1);
 	let a = 1 << n;
 	return (a * a * e + a * i + r).toString(36) + n.toString(36) + t.toString(36);
 }
-function ob(e, t, n, r) {
+function sb(e, t, n, r) {
 	let i = 2 ** n, a = r.extentAtZoom0 / i, [o, s] = r.origin, c = s - r.extentAtZoom0, l = i - t - 1;
 	return `${o + e * a},${c + l * a},${o + (e + 1) * a},${c + (l + 1) * a}`;
 }
-function sb(e, t, n) {
+function cb(e, t, n) {
 	let r = "";
 	for (let i = e; i > 0; i--) {
 		let e = 1 << i - 1;
@@ -19213,12 +19213,12 @@ function sb(e, t, n) {
 	}
 	return r;
 }
-function cb(e, t) {
+function lb(e, t) {
 	let n = Math.abs(e.wrap * 2) - +(e.wrap < 0), r = Math.abs(t.wrap * 2) - +(t.wrap < 0);
 	return e.overscaledZ - t.overscaledZ || r - n || t.canonical.y - e.canonical.y || t.canonical.x - e.canonical.x;
 }
-G("CanonicalTileID", nb), G("OverscaledTileID", ib, { omit: ["terrainRttPosMatrix32f"] });
-var lb = class extends $y {
+G("CanonicalTileID", rb), G("OverscaledTileID", ab, { omit: ["terrainRttPosMatrix32f"] });
+var ub = class extends eb {
 	constructor(e, t, n, r) {
 		super(e, t, n, r), this.type = "raster-dem", this.maxzoom = 22, this._options = I({ type: "raster-dem" }, t), this.encoding = t.encoding || "mapbox", this.redFactor = t.redFactor, this.greenFactor = t.greenFactor, this.blueFactor = t.blueFactor, this.baseShift = t.baseShift;
 	}
@@ -19275,7 +19275,7 @@ var lb = class extends $y {
 	}
 	_getNeighboringTiles(e) {
 		let t = e.canonical, n = 2 ** t.z, r = (t.x - 1 + n) % n, i = t.x === 0 ? e.wrap - 1 : e.wrap, a = (t.x + 1 + n) % n, o = t.x + 1 === n ? e.wrap + 1 : e.wrap, s = {};
-		return s[new ib(e.overscaledZ, i, t.z, r, t.y).key] = { backfilled: !1 }, s[new ib(e.overscaledZ, o, t.z, a, t.y).key] = { backfilled: !1 }, t.y > 0 && (s[new ib(e.overscaledZ, i, t.z, r, t.y - 1).key] = { backfilled: !1 }, s[new ib(e.overscaledZ, e.wrap, t.z, t.x, t.y - 1).key] = { backfilled: !1 }, s[new ib(e.overscaledZ, o, t.z, a, t.y - 1).key] = { backfilled: !1 }), t.y + 1 < n && (s[new ib(e.overscaledZ, i, t.z, r, t.y + 1).key] = { backfilled: !1 }, s[new ib(e.overscaledZ, e.wrap, t.z, t.x, t.y + 1).key] = { backfilled: !1 }, s[new ib(e.overscaledZ, o, t.z, a, t.y + 1).key] = { backfilled: !1 }), s;
+		return s[new ab(e.overscaledZ, i, t.z, r, t.y).key] = { backfilled: !1 }, s[new ab(e.overscaledZ, o, t.z, a, t.y).key] = { backfilled: !1 }, t.y > 0 && (s[new ab(e.overscaledZ, i, t.z, r, t.y - 1).key] = { backfilled: !1 }, s[new ab(e.overscaledZ, e.wrap, t.z, t.x, t.y - 1).key] = { backfilled: !1 }, s[new ab(e.overscaledZ, o, t.z, a, t.y - 1).key] = { backfilled: !1 }), t.y + 1 < n && (s[new ab(e.overscaledZ, i, t.z, r, t.y + 1).key] = { backfilled: !1 }, s[new ab(e.overscaledZ, e.wrap, t.z, t.x, t.y + 1).key] = { backfilled: !1 }, s[new ab(e.overscaledZ, o, t.z, a, t.y + 1).key] = { backfilled: !1 }), s;
 	}
 	async unloadTile(e) {
 		e.demTexture && this.map.painter.saveTileTexture(e.demTexture), e.fbo && (e.fbo.destroy(), delete e.fbo), e.dem && delete e.dem, delete e.neighboringTiles, e.state = "unloaded", e.actor && await e.actor.sendAsync({
@@ -19288,27 +19288,27 @@ var lb = class extends $y {
 		});
 	}
 };
-function ub(e, t) {
+function db(e, t) {
 	return t ? e.properties[t] : e.id;
 }
-function db(e, t) {
+function fb(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	if (e == null || e.type == null) return n;
 	if (e.type === "Feature") {
-		let r = ub(e, t);
+		let r = db(e, t);
 		return r == null ? void 0 : (n.set(r, e), n);
 	}
 	if (e.type === "FeatureCollection") {
 		let r = /* @__PURE__ */ new Set();
 		for (let i of e.features) {
-			let e = ub(i, t);
+			let e = db(i, t);
 			if (e == null || r.has(e)) return;
 			r.add(e), n.set(e, i);
 		}
 		return n;
 	}
 }
-function fb(e, t, n) {
+function pb(e, t, n) {
 	let r = [];
 	if (t.removeAll) e.clear();
 	else if (t.remove) for (let n of t.remove) {
@@ -19316,7 +19316,7 @@ function fb(e, t, n) {
 		t && (r.push(t.geometry), e.delete(n));
 	}
 	if (t.add) for (let i of t.add) {
-		let t = ub(i, n);
+		let t = db(i, n);
 		if (t == null) continue;
 		let a = e.get(t);
 		a && r.push(a.geometry), r.push(i.geometry), e.set(t, i);
@@ -19335,25 +19335,25 @@ function fb(e, t, n) {
 	}
 	return r;
 }
-function pb(e, t, n) {
+function mb(e, t, n) {
 	if (!e) return t || {};
 	if (!t) return e || {};
-	let r = gb(e, n), i = gb(t, n);
-	mb(r, i);
+	let r = _b(e, n), i = _b(t, n);
+	hb(r, i);
 	let a = {};
 	if ((r.removeAll || i.removeAll) && (a.removeAll = !0), a.remove = /* @__PURE__ */ new Set([...r.remove, ...i.remove]), a.add = new Map([...r.add, ...i.add]), a.update = new Map([...r.update, ...i.update]), a.remove.size && a.add.size) for (let e of a.add.keys()) a.remove.delete(e);
-	return _b(a);
+	return vb(a);
 }
-function mb(e, t) {
+function hb(e, t) {
 	t.removeAll && (e.add.clear(), e.update.clear(), e.remove.clear(), t.remove.clear());
 	for (let n of t.remove) e.add.delete(n), e.update.delete(n);
 	for (let n of t.add.keys()) e.update.delete(n);
 	for (let [n, r] of t.update) {
 		let i = e.update.get(n);
-		i && (t.update.set(n, hb(i, r)), e.update.delete(n));
+		i && (t.update.set(n, gb(i, r)), e.update.delete(n));
 	}
 }
-function hb(e, t) {
+function gb(e, t) {
 	let n = { id: e.id };
 	if (t.removeAllProperties && (delete e.removeProperties, delete e.addOrUpdateProperties, delete t.removeProperties), t.removeProperties && e.addOrUpdateProperties) {
 		let n = new Set(t.removeProperties);
@@ -19361,31 +19361,31 @@ function hb(e, t) {
 	}
 	return (e.removeAllProperties || t.removeAllProperties) && (n.removeAllProperties = !0), (e.removeProperties || t.removeProperties) && (n.removeProperties = [...e.removeProperties || [], ...t.removeProperties || []]), (e.addOrUpdateProperties || t.addOrUpdateProperties) && (n.addOrUpdateProperties = [...e.addOrUpdateProperties || [], ...t.addOrUpdateProperties || []]), (e.newGeometry || t.newGeometry) && (n.newGeometry = t.newGeometry || e.newGeometry), n;
 }
-function gb(e, t) {
+function _b(e, t) {
 	if (!e) return {};
 	let n = {};
-	return n.removeAll = e.removeAll, n.remove = new Set(e.remove || []), n.add = new Map(e.add?.map((e) => [ub(e, t), e])), n.update = new Map(e.update?.map((e) => [e.id, e])), n;
+	return n.removeAll = e.removeAll, n.remove = new Set(e.remove || []), n.add = new Map(e.add?.map((e) => [db(e, t), e])), n.update = new Map(e.update?.map((e) => [e.id, e])), n;
 }
-function _b(e) {
+function vb(e) {
 	let t = {};
 	return e.removeAll && (t.removeAll = e.removeAll), e.remove && (t.remove = Array.from(e.remove)), e.add && (t.add = Array.from(e.add.values())), e.update && (t.update = Array.from(e.update.values())), t;
 }
-function vb(e) {
-	return !e || e.length === 0 ? [] : typeof e[0] == "number" ? [e] : e.flatMap((e) => vb(e));
-}
 function yb(e) {
-	return e ? e.type === "GeometryCollection" ? e.geometries.flatMap((e) => yb(e)) : vb(e.coordinates) : [];
+	return !e || e.length === 0 ? [] : typeof e[0] == "number" ? [e] : e.flatMap((e) => yb(e));
 }
 function bb(e) {
-	let t = new Xy(), n;
+	return e ? e.type === "GeometryCollection" ? e.geometries.flatMap((e) => bb(e)) : yb(e.coordinates) : [];
+}
+function xb(e) {
+	let t = new Zy(), n;
 	switch (e.type) {
 		case "FeatureCollection":
-			n = e.features.flatMap((e) => yb(e.geometry));
+			n = e.features.flatMap((e) => bb(e.geometry));
 			break;
 		case "Feature":
-			n = yb(e.geometry);
+			n = bb(e.geometry);
 			break;
-		default: n = yb(e);
+		default: n = bb(e);
 	}
 	if (n.length === 0) return t;
 	for (let e of n) {
@@ -19394,11 +19394,11 @@ function bb(e) {
 	}
 	return t;
 }
-function xb({ x: e, y: t, z: n }, r, i) {
+function Sb({ x: e, y: t, z: n }, r, i) {
 	let a = 2 ** n, { west: o, south: s, east: c, north: l } = Xm(i, (e - r) / a, (t - r) / a, (e + 1 + r) / a, (t + 1 + r) / a);
-	return new Xy([o, s], [c, l]);
+	return new Zy([o, s], [c, l]);
 }
-var Sb = class {
+var Cb = class {
 	constructor(e) {
 		this._waiting = [], this._sending = !1, this._replacedWhileSending = !1, this._handlers = e;
 	}
@@ -19454,7 +19454,7 @@ var Sb = class {
 			this._handlers.onError(e, t);
 		}
 	}
-}, Cb = class {
+}, wb = class {
 	constructor(e) {
 		this.wraps = !1, this._crs = e, this._originX = e.tileMatrixSet.origin[0], this._originY = e.tileMatrixSet.origin[1], this._extent = e.tileMatrixSet.extentAtZoom0;
 	}
@@ -19519,33 +19519,33 @@ var Sb = class {
 		let [n, r] = this._crs.projection.forward([e, t]), [i, a] = this._crs.projection.forward([e, t >= 0 ? t - .01 : t + .01]);
 		return Math.hypot(i - n, a - r);
 	}
-}, wb = class {
+}, Tb = class {
 	forward(e) {
 		return [e[0], e[1]];
 	}
 	inverse(e) {
 		return [e[0], e[1]];
 	}
-}, Tb = new class {
+}, Eb = new class {
 	constructor() {
-		this.name = "identity", this.projection = new wb(), this.tileMatrixSet = {
+		this.name = "identity", this.projection = new Tb(), this.tileMatrixSet = {
 			origin: [-90, 90],
 			extentAtZoom0: 180
 		};
 	}
-}(), Eb = /* @__PURE__ */ new Map([[Tb.name, Tb]]);
-function Db(e) {
-	return typeof e == "string" ? Eb.get(e) : void 0;
-}
+}(), Db = /* @__PURE__ */ new Map([[Eb.name, Eb]]);
 function Ob(e) {
-	if (!e.name.includes(":")) throw Error(`The projection name "${e.name}" needs a colon, like "EPSG:2193" or "custom:equal-earth": names without one are reserved for built-in projections.`);
-	if (Eb.has(e.name)) throw Error(`A projection called "${e.name}" already exists.`);
-	if (!(e.tileMatrixSet.extentAtZoom0 > 0)) throw Error(`The projection "${e.name}" needs a tileMatrixSet.extentAtZoom0 greater than zero.`);
-	Eb.set(e.name, e);
+	return typeof e == "string" ? Db.get(e) : void 0;
 }
-var kb = class extends Wn {
+function kb(e) {
+	if (!e.name.includes(":")) throw Error(`The projection name "${e.name}" needs a colon, like "EPSG:2193" or "custom:equal-earth": names without one are reserved for built-in projections.`);
+	if (Db.has(e.name)) throw Error(`A projection called "${e.name}" already exists.`);
+	if (!(e.tileMatrixSet.extentAtZoom0 > 0)) throw Error(`The projection "${e.name}" needs a tileMatrixSet.extentAtZoom0 greater than zero.`);
+	Db.set(e.name, e);
+}
+var Ab = class extends Wn {
 	constructor(e, t, n, r) {
-		super(), this.id = e, this.type = "geojson", this.minzoom = 0, this.maxzoom = 18, this.tileSize = 512, this.isTileClipped = !0, this.reparseOverscaled = !0, this._removed = !1, this._workerUpdates = new Sb({
+		super(), this.id = e, this.type = "geojson", this.minzoom = 0, this.maxzoom = 18, this.tileSize = 512, this.isTileClipped = !0, this.reparseOverscaled = !0, this._removed = !1, this._workerUpdates = new Cb({
 			send: (e) => this._sendWorkerUpdate(e),
 			onResult: (e, t, n) => this._onWorkerUpdateResult(e, t, n),
 			onError: (e, t) => this._onWorkerUpdateError(t)
@@ -19597,7 +19597,7 @@ var kb = class extends Wn {
 	}
 	updateData(e) {
 		let t = this._getWaitingWorkerChange();
-		return t ? t.diff = pb(t.diff, e, this._promoteIdKey) : this._workerUpdates.enqueue({ diff: e }), this._workerUpdates.flush();
+		return t ? t.diff = mb(t.diff, e, this._promoteIdKey) : this._workerUpdates.enqueue({ diff: e }), this._workerUpdates.flush();
 	}
 	async getData() {
 		for (; this._data.url;) await this.once("data");
@@ -19607,7 +19607,7 @@ var kb = class extends Wn {
 		};
 	}
 	async getBounds() {
-		return bb(await this.getData());
+		return xb(await this.getData());
 	}
 	setClusterOptions(e) {
 		if (this.workerOptions.geojsonVtOptions.cluster = e.cluster, e.clusterRadius !== void 0 && (this.workerOptions.geojsonVtOptions.clusterOptions.radius = this._pixelsToTileUnits(e.clusterRadius)), e.clusterMaxZoom !== void 0 && (this.workerOptions.geojsonVtOptions.clusterOptions.maxZoom = this._getClusterMaxZoom(e.clusterMaxZoom)), !this._workerUpdates.some((e) => "data" in e)) {
@@ -19668,8 +19668,8 @@ var kb = class extends Wn {
 		return n && (t.crs = n), "data" in e ? typeof e.data == "string" ? (t.request = await this.map._requestManager.transformRequest(bn.resolveURL(e.data), "Source"), t.request.collectResourceTiming = this._collectResourceTiming, t) : (t.data = e.data, t) : (e.diff && (t.dataDiff = e.diff), e.updateCluster && (t.updateCluster = !0), t);
 	}
 	_getCRSParameters() {
-		let e = Db(this.map?.style?.projection?.name);
-		if (e) if (!e.definition && e !== Tb) L(`GeoJSON source "${this.id}" is drawn in the wrong place: the projection "${e.name}" has no \`definition\` to project its data with.`);
+		let e = Ob(this.map?.style?.projection?.name);
+		if (e) if (!e.definition && e !== Eb) L(`GeoJSON source "${this.id}" is drawn in the wrong place: the projection "${e.name}" has no \`definition\` to project its data with.`);
 		else return {
 			name: e.name,
 			definition: e.definition,
@@ -19714,21 +19714,21 @@ var kb = class extends Wn {
 		if (!e) return;
 		let t = this._promoteIdKey;
 		if (!this._data.url && !this._data.updateable) {
-			let e = db(this._data.geojson, t);
+			let e = fb(this._data.geojson, t);
 			if (!e) throw Error(`GeoJSONSource "${this.id}": GeoJSON data is not compatible with updateData`);
 			this._data = { updateable: e };
 		}
 		if (!this._data.updateable) return;
-		let n = fb(this._data.updateable, e, t);
+		let n = pb(this._data.updateable, e, t);
 		if (!(e.removeAll || this.workerOptions.geojsonVtOptions.cluster)) return n;
 	}
 	_getShouldReloadTileOptions(e) {
-		if (e) return { affectedBounds: e.filter(Boolean).map((e) => bb(e)) };
+		if (e) return { affectedBounds: e.filter(Boolean).map((e) => xb(e)) };
 	}
 	shouldReloadTile(e, { affectedBounds: t }) {
 		if (e.state === "loading") return !0;
 		if (e.state === "unloaded") return !1;
-		let { buffer: n, extent: r } = this.workerOptions.geojsonVtOptions, i = xb(e.tileID.canonical, n / r, this.map.style.projection.worldCoordinateHelper);
+		let { buffer: n, extent: r } = this.workerOptions.geojsonVtOptions, i = Sb(e.tileID.canonical, n / r, this.map.style.projection.worldCoordinateHelper);
 		for (let e of t) if (i.intersects(e)) return !0;
 		return !1;
 	}
@@ -19797,11 +19797,11 @@ var kb = class extends Wn {
 	hasTransition() {
 		return !1;
 	}
-}, Ab = [
+}, jb = [
 	0,
 	0,
 	1
-], jb = (e, t) => ({
+], Mb = (e, t) => ({
 	u_tl_parent: new sd(e, t.u_tl_parent),
 	u_scale_parent: new X(e, t.u_scale_parent),
 	u_buffer_scale: new X(e, t.u_buffer_scale),
@@ -19817,7 +19817,7 @@ var kb = class extends Wn {
 	u_spin_weights: new cd(e, t.u_spin_weights),
 	u_coords_top: new ld(e, t.u_coords_top),
 	u_coords_bottom: new ld(e, t.u_coords_bottom)
-}), Mb = (e, t, n, r, i, a) => ({
+}), Nb = (e, t, n, r, i, a) => ({
 	u_tl_parent: e,
 	u_scale_parent: t,
 	u_buffer_scale: 1,
@@ -19828,9 +19828,9 @@ var kb = class extends Wn {
 	u_image1: 1,
 	u_brightness_low: r.paint.get("raster-brightness-min"),
 	u_brightness_high: r.paint.get("raster-brightness-max"),
-	u_saturation_factor: Fb(r.paint.get("raster-saturation")),
-	u_contrast_factor: Pb(r.paint.get("raster-contrast")),
-	u_spin_weights: Nb(r.paint.get("raster-hue-rotate")),
+	u_saturation_factor: Ib(r.paint.get("raster-saturation")),
+	u_contrast_factor: Fb(r.paint.get("raster-contrast")),
+	u_spin_weights: Pb(r.paint.get("raster-hue-rotate")),
 	u_coords_top: [
 		i[0].x,
 		i[0].y,
@@ -19844,7 +19844,7 @@ var kb = class extends Wn {
 		i[2].y
 	]
 });
-function Nb(e) {
+function Pb(e) {
 	e *= Math.PI / 180;
 	let t = Math.sin(e), n = Math.cos(e);
 	return [
@@ -19853,35 +19853,35 @@ function Nb(e) {
 		(Math.sqrt(3) * t - n + 1) / 3
 	];
 }
-function Pb(e) {
+function Fb(e) {
 	return e > 0 ? 1 / (1 - e) : 1 + e;
 }
-function Fb(e) {
+function Ib(e) {
 	return e > 0 ? 1 - 1 / (1.001 - e) : -e;
 }
-var Ib = class {
+var Lb = class {
 	constructor(e, t, n) {
 		this.vertexBuffer = e, this.indexBuffer = t, this.segments = n;
 	}
 	destroy() {
 		this.vertexBuffer.destroy(), this.indexBuffer.destroy(), this.segments.destroy(), this.vertexBuffer = null, this.indexBuffer = null, this.segments = null;
 	}
-}, Lb = Hl([{
+}, Rb = Hl([{
 	name: "a_pos",
 	type: "Int16",
 	components: 2
 }]);
-function Rb(e, t) {
-	let n = zb(t, "16bit"), r = Du.deserialize({
+function zb(e, t) {
+	let n = Bb(t, "16bit"), r = Du.deserialize({
 		arrayBuffer: n.vertices,
 		length: n.vertices.byteLength / 2 / 2
 	}), i = Wu.deserialize({
 		arrayBuffer: n.indices,
 		length: n.indices.byteLength / 2 / 3
 	});
-	return new Ib(e.createVertexBuffer(r, Lb.members), e.createIndexBuffer(i), Yu.simpleSegment(0, 0, r.length, i.length));
+	return new Lb(e.createVertexBuffer(r, Rb.members), e.createIndexBuffer(i), Yu.simpleSegment(0, 0, r.length, i.length));
 }
-function zb(e, t) {
+function Bb(e, t) {
 	let n = e.granularity === void 0 ? 1 : Math.max(e.granularity, 1), r = n + (e.generateBorders ? 2 : 0), i = n + (e.extendToNorthPole || e.generateBorders ? 1 : 0) + (e.extendToSouthPole || e.generateBorders ? 1 : 0), a = r + 1, o = i + 1, s = e.generateBorders ? -1 : 0, c = e.generateBorders || e.extendToNorthPole ? -1 : 0, l = n + +!!e.generateBorders, u = n + (e.generateBorders || e.extendToSouthPole ? 1 : 0), d = a * o, f = r * i * 6, p = a * o > 65536;
 	if (p && t === "16bit") throw Error("Granularity is too large and meshes would not fit inside 16 bit vertex indices.");
 	let m = p || t === "32bit", h = new Int16Array(d * 2), g = 0;
@@ -19902,9 +19902,9 @@ function zb(e, t) {
 		uses32bitIndices: m
 	};
 }
-var Bb = class extends Wn {
+var Vb = class extends Wn {
 	constructor(e, t, n, r) {
-		super(), this.imageWarp = Ab, this.flippedWindingOrder = !1, this._warp = "auto", this._imageDirty = !1, this._subdividedQuad = !1, this._subdividedMesh = null, this.id = e, this.dispatcher = n, this.coordinates = t.coordinates, this.type = "image", this.minzoom = 0, this.maxzoom = 22, this.tileSize = 512, this.tiles = {}, this._loaded = !1, this.setEventedParent(r), this.options = t;
+		super(), this.imageWarp = jb, this.flippedWindingOrder = !1, this._warp = "auto", this._imageDirty = !1, this._subdividedQuad = !1, this._subdividedMesh = null, this.id = e, this.dispatcher = n, this.coordinates = t.coordinates, this.type = "image", this.minzoom = 0, this.maxzoom = 22, this.tileSize = 512, this.tiles = {}, this._loaded = !1, this.setEventedParent(r), this.options = t;
 	}
 	async load(e) {
 		if (this.options.url === void 0) this._loaded = !0, this._finishLoading();
@@ -19929,7 +19929,7 @@ var Bb = class extends Wn {
 		this.image = e, this._imageDirty = !0;
 	}
 	getMesh(e, t) {
-		return !this._subdividedQuad || t ? null : (this._subdividedMesh ??= Rb(e, { granularity: 16 }), this._subdividedMesh);
+		return !this._subdividedQuad || t ? null : (this._subdividedMesh ??= zb(e, { granularity: 16 }), this._subdividedMesh);
 	}
 	_disposeTexture() {
 		this.texture?.destroy(), this.texture = null;
@@ -19959,7 +19959,7 @@ var Bb = class extends Wn {
 			let n = Z.convert(e);
 			return t.worldFromLngLat(n.lng, n.lat);
 		});
-		return this.tileID = Vb(n), this.terrainTileRanges = this._getOverlappingTileRanges(n), this.minzoom = this.maxzoom = this.tileID.z, this.tileCoords = n.map((e) => this.tileID.getTilePoint(e)._round()), this.imageWarp = Ub(this.tileCoords, this._warp), this._subdividedQuad = this.imageWarp[2] > 0 && !Gb(this.tileCoords), this.flippedWindingOrder = Hb(this.tileCoords), this.fire(new el("data", { sourceDataType: "content" })), this;
+		return this.tileID = Hb(n), this.terrainTileRanges = this._getOverlappingTileRanges(n), this.minzoom = this.maxzoom = this.tileID.z, this.tileCoords = n.map((e) => this.tileID.getTilePoint(e)._round()), this.imageWarp = Wb(this.tileCoords, this._warp), this._subdividedQuad = this.imageWarp[2] > 0 && !Kb(this.tileCoords), this.flippedWindingOrder = Ub(this.tileCoords), this.fire(new el("data", { sourceDataType: "content" })), this;
 	}
 	prepare() {
 		if (Object.keys(this.tiles).length === 0 || !this.image) return;
@@ -20004,16 +20004,16 @@ var Bb = class extends Wn {
 		return a;
 	}
 };
-function Vb(e) {
-	let t = jd.fromPoints(e), n = t.width(), r = t.height(), i = Math.max(0, Math.floor(-Math.log(Math.max(n, r)) / Math.LN2)), a = 2 ** i;
-	return new nb(i, Math.floor((t.minX + t.maxX) / 2 * a), Math.floor((t.minY + t.maxY) / 2 * a));
-}
 function Hb(e) {
+	let t = jd.fromPoints(e), n = t.width(), r = t.height(), i = Math.max(0, Math.floor(-Math.log(Math.max(n, r)) / Math.LN2)), a = 2 ** i;
+	return new rb(i, Math.floor((t.minX + t.maxX) / 2 * a), Math.floor((t.minY + t.maxY) / 2 * a));
+}
+function Ub(e) {
 	let t = e[1].x - e[0].x, n = e[1].y - e[0].y, r = e[2].x - e[0].x;
 	return t * (e[2].y - e[0].y) - n * r < 0;
 }
-function Ub(e, t) {
-	if (t === "flat" || Gb(e)) return Ab;
+function Wb(e, t) {
+	if (t === "flat" || Kb(e)) return jb;
 	let [n, r, i, a] = e, o = n.x - r.x + i.x - a.x, s = n.y - r.y + i.y - a.y, c = [
 		r.x - i.x,
 		r.y - i.y,
@@ -20024,22 +20024,22 @@ function Ub(e, t) {
 		1 + m,
 		1 + m + h,
 		1 + h
-	], _ = Math.max(...g) / Math.min(...g), v = t === "perspective" ? 0 : Wb(_);
-	return !(_ >= 1 && _ <= 512) || v >= 1 ? Ab : [
+	], _ = Math.max(...g) / Math.min(...g), v = t === "perspective" ? 0 : Gb(_);
+	return !(_ >= 1 && _ <= 512) || v >= 1 ? jb : [
 		m,
 		h,
 		v
 	];
 }
-function Wb(e) {
+function Gb(e) {
 	let t = (1 - 4 / e) / (1 - 4 / 512);
 	return Math.max(0, t);
 }
-function Gb(e) {
+function Kb(e) {
 	let [t, n, r, i] = e;
 	return t.x + r.x === n.x + i.x && t.y + r.y === n.y + i.y;
 }
-var Kb = class extends Bb {
+var qb = class extends Vb {
 	constructor(e, t, n, r) {
 		super(e, t, n, r), this._onPlayingHandler = () => {
 			this.map?.triggerRepaint();
@@ -20103,7 +20103,7 @@ var Kb = class extends Bb {
 	hasTransition() {
 		return this.video && !this.video.paused;
 	}
-}, qb = class extends Bb {
+}, Jb = class extends Vb {
 	constructor(e, t, n, r) {
 		super(e, t, n, r), t.coordinates ? (!Array.isArray(t.coordinates) || t.coordinates.length !== 4 || t.coordinates.some((e) => !Array.isArray(e) || e.length !== 2 || e.some((e) => typeof e != "number"))) && this.fire(new z(new V(`sources.${e}`, null, "\"coordinates\" property must be an array of 4 longitude/latitude array pairs"))) : this.fire(new z(new V(`sources.${e}`, null, "missing required property \"coordinates\""))), t.animate && typeof t.animate != "boolean" && this.fire(new z(new V(`sources.${e}`, null, "optional \"animate\" property must be a boolean value"))), t.canvas ? typeof t.canvas != "string" && !(t.canvas instanceof HTMLCanvasElement) && this.fire(new z(new V(`sources.${e}`, null, "\"canvas\" must be either a string representing the ID of the canvas element from which to read, or an HTMLCanvasElement instance"))) : this.fire(new z(new V(`sources.${e}`, null, "missing required property \"canvas\""))), this.options = t, this.animate = t.animate === void 0 || t.animate;
 	}
@@ -20153,23 +20153,23 @@ var Kb = class extends Bb {
 		for (let e of [this.canvas.width, this.canvas.height]) if (isNaN(e) || e <= 0) return !0;
 		return !1;
 	}
-}, Jb = {}, Yb = (e, t, n, r) => {
-	let i = new (Xb(t.type))(e, t, n, r);
+}, Yb = {}, Xb = (e, t, n, r) => {
+	let i = new (Zb(t.type))(e, t, n, r);
 	if (i.id !== e) throw Error(`Expected Source id to be ${e} instead of ${i.id}`);
 	return i;
-}, Xb = (e) => {
+}, Zb = (e) => {
 	switch (e) {
-		case "geojson": return kb;
-		case "image": return Bb;
-		case "raster": return $y;
-		case "raster-dem": return lb;
-		case "vector": return Qy;
-		case "video": return Kb;
-		case "canvas": return qb;
+		case "geojson": return Ab;
+		case "image": return Vb;
+		case "raster": return eb;
+		case "raster-dem": return ub;
+		case "vector": return $y;
+		case "video": return qb;
+		case "canvas": return Jb;
 	}
-	return Jb[e];
+	return Yb[e];
 };
-function Zb(e, t) {
+function Qb(e, t) {
 	let n = {};
 	if (!t) return n;
 	for (let r of e) {
@@ -20181,7 +20181,7 @@ function Zb(e, t) {
 	}
 	return n;
 }
-var Qb = "_geojsonTileLayer", $b = class {
+var $b = "_geojsonTileLayer", ex = class {
 	constructor(e) {
 		this._stringToNumber = {}, this._numberToString = [];
 		for (let t = 0; t < e.length; t++) {
@@ -20196,7 +20196,7 @@ var Qb = "_geojsonTileLayer", $b = class {
 		if (e >= this._numberToString.length) throw Error(`Out of bounds. Index requested n=${e} can't be >= this._numberToString.length ${this._numberToString.length}`);
 		return this._numberToString[e];
 	}
-}, ex = class e {
+}, tx = class e {
 	static {
 		this.worldCoordinateHelpers = /* @__PURE__ */ new WeakMap();
 	}
@@ -20267,7 +20267,7 @@ var Qb = "_geojsonTileLayer", $b = class {
 		for (let t in this) t !== "_geometry" && t !== "_vectorTileFeature" && t !== "_x" && t !== "_y" && t !== "_z" && (e[t] = this[t]);
 		return e;
 	}
-}, tx = class {
+}, nx = class {
 	constructor(e, t, n) {
 		this._name = e, this.dataBuffer = t, typeof n == "number" ? this._size = n : (this.nullabilityBuffer = n, this._size = n.size());
 	}
@@ -20283,33 +20283,33 @@ var Qb = "_geojsonTileLayer", $b = class {
 	get size() {
 		return this._size;
 	}
-}, nx = class extends tx {}, rx = class extends nx {
+}, rx = class extends nx {}, ix = class extends rx {
 	getValueFromBuffer(e) {
 		return this.dataBuffer[e];
 	}
-}, ix = class extends nx {
+}, ax = class extends rx {
 	getValueFromBuffer(e) {
 		return this.dataBuffer[e];
 	}
-}, ax = class extends tx {
+}, ox = class extends nx {
 	constructor(e, t, n, r) {
 		super(e, t, r), this.delta = n;
 	}
-}, ox = class extends ax {
+}, sx = class extends ox {
 	constructor(e, t, n, r, i) {
 		super(e, i ? Int32Array.of(t) : Uint32Array.of(t), n, r);
 	}
 	getValueFromBuffer(e) {
 		return this.dataBuffer[0] + e * this.delta;
 	}
-}, sx = class extends tx {
+}, cx = class extends nx {
 	constructor(e, t, n, r) {
 		super(e, r ? Int32Array.of(t) : Uint32Array.of(t), n);
 	}
 	getValueFromBuffer(e) {
 		return this.dataBuffer[0];
 	}
-}, cx = class {
+}, lx = class {
 	constructor(e, t, n, r, i = 4096) {
 		if (this._name = e, this._geometryVector = t, this._idVector = n, this._propertyVectors = r, this._extent = i, e.length === 0) throw Error("Missing layer name");
 	}
@@ -20360,12 +20360,12 @@ var Qb = "_geojsonTileLayer", $b = class {
 		return e;
 	}
 	containsMaxSafeIntegerValues(e) {
-		return e instanceof rx || e instanceof sx || e instanceof ox || e instanceof ix;
+		return e instanceof ix || e instanceof cx || e instanceof sx || e instanceof ax;
 	}
-}, lx = {
+}, ux = {
 	FEATURE: 0,
 	VERTEX: 1
-}, ux = {
+}, dx = {
 	BOOLEAN: 0,
 	INT_8: 1,
 	UINT_8: 2,
@@ -20376,11 +20376,11 @@ var Qb = "_geojsonTileLayer", $b = class {
 	FLOAT: 7,
 	DOUBLE: 8,
 	STRING: 9
-}, dx = {
+}, fx = {
 	GEOMETRY: 0,
 	STRUCT: 1,
 	MAP: 2
-}, fx = { ID: 0 }, px = class {
+}, px = { ID: 0 }, mx = class {
 	constructor(e) {
 		this.value = e;
 	}
@@ -20396,146 +20396,146 @@ var Qb = "_geojsonTileLayer", $b = class {
 	add(e) {
 		this.value += e;
 	}
-}, mx;
+}, hx;
 (function(e) {
 	e.NONE = "NONE", e.DELTA = "DELTA", e.COMPONENTWISE_DELTA = "COMPONENTWISE_DELTA", e.RLE = "RLE", e.MORTON = "MORTON";
-})(mx ||= {});
-var hx;
+})(hx ||= {});
+var gx;
 (function(e) {
 	e.NONE = "NONE", e.FAST_PFOR = "FAST_PFOR", e.VARINT = "VARINT";
-})(hx ||= {});
-var gx = /* @__PURE__ */ new Uint32Array(33);
-gx[0] = 0;
-for (let e = 1; e <= 32; e++) gx[e] = e === 32 ? 4294967295 : 4294967295 >>> 32 - e;
-var _x = gx, vx = 65536;
-function yx(e, t) {
+})(gx ||= {});
+var _x = /* @__PURE__ */ new Uint32Array(33);
+_x[0] = 0;
+for (let e = 1; e <= 32; e++) _x[e] = e === 32 ? 4294967295 : 4294967295 >>> 32 - e;
+var vx = _x, yx = 65536;
+function bx(e, t) {
 	return e - e % t;
 }
-function bx(e) {
-	return yx(e + 31, 32);
-}
 function xx(e) {
-	if (!Number.isFinite(e) || e <= 0) return vx;
-	let t = yx(Math.floor(e), 256);
-	return t === 0 ? 256 : t;
+	return bx(e + 31, 32);
 }
 function Sx(e) {
+	if (!Number.isFinite(e) || e <= 0) return yx;
+	let t = bx(Math.floor(e), 256);
+	return t === 0 ? 256 : t;
+}
+function Cx(e) {
 	let t = e >>> 0;
 	return ((t & 255) << 24 | (t & 65280) << 8 | t >>> 8 & 65280 | t >>> 24 & 255) >>> 0;
 }
-function Cx(e, t, n, r) {
+function wx(e, t, n, r) {
 	let i = r, a = e[t] >>> 0, o = e[t + 1] >>> 0;
 	n[i++] = a >>> 0 & 3, n[i++] = a >>> 2 & 3, n[i++] = a >>> 4 & 3, n[i++] = a >>> 6 & 3, n[i++] = a >>> 8 & 3, n[i++] = a >>> 10 & 3, n[i++] = a >>> 12 & 3, n[i++] = a >>> 14 & 3, n[i++] = a >>> 16 & 3, n[i++] = a >>> 18 & 3, n[i++] = a >>> 20 & 3, n[i++] = a >>> 22 & 3, n[i++] = a >>> 24 & 3, n[i++] = a >>> 26 & 3, n[i++] = a >>> 28 & 3, n[i++] = a >>> 30 & 3, n[i++] = o >>> 0 & 3, n[i++] = o >>> 2 & 3, n[i++] = o >>> 4 & 3, n[i++] = o >>> 6 & 3, n[i++] = o >>> 8 & 3, n[i++] = o >>> 10 & 3, n[i++] = o >>> 12 & 3, n[i++] = o >>> 14 & 3, n[i++] = o >>> 16 & 3, n[i++] = o >>> 18 & 3, n[i++] = o >>> 20 & 3, n[i++] = o >>> 22 & 3, n[i++] = o >>> 24 & 3, n[i++] = o >>> 26 & 3, n[i++] = o >>> 28 & 3, n[i] = o >>> 30 & 3;
 }
-function wx(e, t, n, r) {
+function Tx(e, t, n, r) {
 	let i = r, a = e[t] >>> 0, o = e[t + 1] >>> 0, s = e[t + 2] >>> 0;
 	n[i++] = a >>> 0 & 7, n[i++] = a >>> 3 & 7, n[i++] = a >>> 6 & 7, n[i++] = a >>> 9 & 7, n[i++] = a >>> 12 & 7, n[i++] = a >>> 15 & 7, n[i++] = a >>> 18 & 7, n[i++] = a >>> 21 & 7, n[i++] = a >>> 24 & 7, n[i++] = a >>> 27 & 7, n[i++] = (a >>> 30 | (o & 1) << 2) & 7, n[i++] = o >>> 1 & 7, n[i++] = o >>> 4 & 7, n[i++] = o >>> 7 & 7, n[i++] = o >>> 10 & 7, n[i++] = o >>> 13 & 7, n[i++] = o >>> 16 & 7, n[i++] = o >>> 19 & 7, n[i++] = o >>> 22 & 7, n[i++] = o >>> 25 & 7, n[i++] = o >>> 28 & 7, n[i++] = (o >>> 31 | (s & 3) << 1) & 7, n[i++] = s >>> 2 & 7, n[i++] = s >>> 5 & 7, n[i++] = s >>> 8 & 7, n[i++] = s >>> 11 & 7, n[i++] = s >>> 14 & 7, n[i++] = s >>> 17 & 7, n[i++] = s >>> 20 & 7, n[i++] = s >>> 23 & 7, n[i++] = s >>> 26 & 7, n[i] = s >>> 29 & 7;
 }
-function Tx(e, t, n, r) {
+function Ex(e, t, n, r) {
 	let i = r, a = e[t] >>> 0, o = e[t + 1] >>> 0, s = e[t + 2] >>> 0, c = e[t + 3] >>> 0;
 	n[i++] = a >>> 0 & 15, n[i++] = a >>> 4 & 15, n[i++] = a >>> 8 & 15, n[i++] = a >>> 12 & 15, n[i++] = a >>> 16 & 15, n[i++] = a >>> 20 & 15, n[i++] = a >>> 24 & 15, n[i++] = a >>> 28 & 15, n[i++] = o >>> 0 & 15, n[i++] = o >>> 4 & 15, n[i++] = o >>> 8 & 15, n[i++] = o >>> 12 & 15, n[i++] = o >>> 16 & 15, n[i++] = o >>> 20 & 15, n[i++] = o >>> 24 & 15, n[i++] = o >>> 28 & 15, n[i++] = s >>> 0 & 15, n[i++] = s >>> 4 & 15, n[i++] = s >>> 8 & 15, n[i++] = s >>> 12 & 15, n[i++] = s >>> 16 & 15, n[i++] = s >>> 20 & 15, n[i++] = s >>> 24 & 15, n[i++] = s >>> 28 & 15, n[i++] = c >>> 0 & 15, n[i++] = c >>> 4 & 15, n[i++] = c >>> 8 & 15, n[i++] = c >>> 12 & 15, n[i++] = c >>> 16 & 15, n[i++] = c >>> 20 & 15, n[i++] = c >>> 24 & 15, n[i] = c >>> 28 & 15;
 }
-function Ex(e, t, n, r) {
+function Dx(e, t, n, r) {
 	let i = r, a = e[t] >>> 0, o = e[t + 1] >>> 0, s = e[t + 2] >>> 0, c = e[t + 3] >>> 0, l = e[t + 4] >>> 0;
 	n[i++] = a >>> 0 & 31, n[i++] = a >>> 5 & 31, n[i++] = a >>> 10 & 31, n[i++] = a >>> 15 & 31, n[i++] = a >>> 20 & 31, n[i++] = a >>> 25 & 31, n[i++] = (a >>> 30 | (o & 7) << 2) & 31, n[i++] = o >>> 3 & 31, n[i++] = o >>> 8 & 31, n[i++] = o >>> 13 & 31, n[i++] = o >>> 18 & 31, n[i++] = o >>> 23 & 31, n[i++] = (o >>> 28 | (s & 1) << 4) & 31, n[i++] = s >>> 1 & 31, n[i++] = s >>> 6 & 31, n[i++] = s >>> 11 & 31, n[i++] = s >>> 16 & 31, n[i++] = s >>> 21 & 31, n[i++] = s >>> 26 & 31, n[i++] = (s >>> 31 | (c & 15) << 1) & 31, n[i++] = c >>> 4 & 31, n[i++] = c >>> 9 & 31, n[i++] = c >>> 14 & 31, n[i++] = c >>> 19 & 31, n[i++] = c >>> 24 & 31, n[i++] = (c >>> 29 | (l & 3) << 3) & 31, n[i++] = l >>> 2 & 31, n[i++] = l >>> 7 & 31, n[i++] = l >>> 12 & 31, n[i++] = l >>> 17 & 31, n[i++] = l >>> 22 & 31, n[i] = l >>> 27 & 31;
 }
-function Dx(e, t, n, r) {
+function Ox(e, t, n, r) {
 	let i = r, a = e[t] >>> 0, o = e[t + 1] >>> 0, s = e[t + 2] >>> 0, c = e[t + 3] >>> 0, l = e[t + 4] >>> 0, u = e[t + 5] >>> 0;
 	n[i++] = a >>> 0 & 63, n[i++] = a >>> 6 & 63, n[i++] = a >>> 12 & 63, n[i++] = a >>> 18 & 63, n[i++] = a >>> 24 & 63, n[i++] = (a >>> 30 | (o & 15) << 2) & 63, n[i++] = o >>> 4 & 63, n[i++] = o >>> 10 & 63, n[i++] = o >>> 16 & 63, n[i++] = o >>> 22 & 63, n[i++] = (o >>> 28 | (s & 3) << 4) & 63, n[i++] = s >>> 2 & 63, n[i++] = s >>> 8 & 63, n[i++] = s >>> 14 & 63, n[i++] = s >>> 20 & 63, n[i++] = s >>> 26 & 63, n[i++] = c >>> 0 & 63, n[i++] = c >>> 6 & 63, n[i++] = c >>> 12 & 63, n[i++] = c >>> 18 & 63, n[i++] = c >>> 24 & 63, n[i++] = (c >>> 30 | (l & 15) << 2) & 63, n[i++] = l >>> 4 & 63, n[i++] = l >>> 10 & 63, n[i++] = l >>> 16 & 63, n[i++] = l >>> 22 & 63, n[i++] = (l >>> 28 | (u & 3) << 4) & 63, n[i++] = u >>> 2 & 63, n[i++] = u >>> 8 & 63, n[i++] = u >>> 14 & 63, n[i++] = u >>> 20 & 63, n[i] = u >>> 26 & 63;
 }
-function Ox(e, t, n, r) {
+function kx(e, t, n, r) {
 	let i = r, a = e[t] >>> 0, o = e[t + 1] >>> 0, s = e[t + 2] >>> 0, c = e[t + 3] >>> 0, l = e[t + 4] >>> 0, u = e[t + 5] >>> 0, d = e[t + 6] >>> 0;
 	n[i++] = a >>> 0 & 127, n[i++] = a >>> 7 & 127, n[i++] = a >>> 14 & 127, n[i++] = a >>> 21 & 127, n[i++] = (a >>> 28 | (o & 7) << 4) & 127, n[i++] = o >>> 3 & 127, n[i++] = o >>> 10 & 127, n[i++] = o >>> 17 & 127, n[i++] = o >>> 24 & 127, n[i++] = (o >>> 31 | (s & 63) << 1) & 127, n[i++] = s >>> 6 & 127, n[i++] = s >>> 13 & 127, n[i++] = s >>> 20 & 127, n[i++] = (s >>> 27 | (c & 3) << 5) & 127, n[i++] = c >>> 2 & 127, n[i++] = c >>> 9 & 127, n[i++] = c >>> 16 & 127, n[i++] = c >>> 23 & 127, n[i++] = (c >>> 30 | (l & 31) << 2) & 127, n[i++] = l >>> 5 & 127, n[i++] = l >>> 12 & 127, n[i++] = l >>> 19 & 127, n[i++] = (l >>> 26 | (u & 1) << 6) & 127, n[i++] = u >>> 1 & 127, n[i++] = u >>> 8 & 127, n[i++] = u >>> 15 & 127, n[i++] = u >>> 22 & 127, n[i++] = (u >>> 29 | (d & 15) << 3) & 127, n[i++] = d >>> 4 & 127, n[i++] = d >>> 11 & 127, n[i++] = d >>> 18 & 127, n[i] = d >>> 25 & 127;
 }
-function kx(e, t, n, r) {
+function Ax(e, t, n, r) {
 	let i = r, a = e[t] >>> 0, o = e[t + 1] >>> 0, s = e[t + 2] >>> 0, c = e[t + 3] >>> 0, l = e[t + 4] >>> 0, u = e[t + 5] >>> 0, d = e[t + 6] >>> 0, f = e[t + 7] >>> 0;
 	n[i++] = a >>> 0 & 255, n[i++] = a >>> 8 & 255, n[i++] = a >>> 16 & 255, n[i++] = a >>> 24 & 255, n[i++] = o >>> 0 & 255, n[i++] = o >>> 8 & 255, n[i++] = o >>> 16 & 255, n[i++] = o >>> 24 & 255, n[i++] = s >>> 0 & 255, n[i++] = s >>> 8 & 255, n[i++] = s >>> 16 & 255, n[i++] = s >>> 24 & 255, n[i++] = c >>> 0 & 255, n[i++] = c >>> 8 & 255, n[i++] = c >>> 16 & 255, n[i++] = c >>> 24 & 255, n[i++] = l >>> 0 & 255, n[i++] = l >>> 8 & 255, n[i++] = l >>> 16 & 255, n[i++] = l >>> 24 & 255, n[i++] = u >>> 0 & 255, n[i++] = u >>> 8 & 255, n[i++] = u >>> 16 & 255, n[i++] = u >>> 24 & 255, n[i++] = d >>> 0 & 255, n[i++] = d >>> 8 & 255, n[i++] = d >>> 16 & 255, n[i++] = d >>> 24 & 255, n[i++] = f >>> 0 & 255, n[i++] = f >>> 8 & 255, n[i++] = f >>> 16 & 255, n[i] = f >>> 24 & 255;
 }
-function Ax(e, t, n, r) {
+function jx(e, t, n, r) {
 	let i = r, a = e[t] >>> 0, o = e[t + 1] >>> 0, s = e[t + 2] >>> 0, c = e[t + 3] >>> 0, l = e[t + 4] >>> 0, u = e[t + 5] >>> 0, d = e[t + 6] >>> 0, f = e[t + 7] >>> 0, p = e[t + 8] >>> 0;
 	n[i++] = a >>> 0 & 511, n[i++] = a >>> 9 & 511, n[i++] = a >>> 18 & 511, n[i++] = (a >>> 27 | (o & 15) << 5) & 511, n[i++] = o >>> 4 & 511, n[i++] = o >>> 13 & 511, n[i++] = o >>> 22 & 511, n[i++] = (o >>> 31 | (s & 255) << 1) & 511, n[i++] = s >>> 8 & 511, n[i++] = s >>> 17 & 511, n[i++] = (s >>> 26 | (c & 7) << 6) & 511, n[i++] = c >>> 3 & 511, n[i++] = c >>> 12 & 511, n[i++] = c >>> 21 & 511, n[i++] = (c >>> 30 | (l & 127) << 2) & 511, n[i++] = l >>> 7 & 511, n[i++] = l >>> 16 & 511, n[i++] = (l >>> 25 | (u & 3) << 7) & 511, n[i++] = u >>> 2 & 511, n[i++] = u >>> 11 & 511, n[i++] = u >>> 20 & 511, n[i++] = (u >>> 29 | (d & 63) << 3) & 511, n[i++] = d >>> 6 & 511, n[i++] = d >>> 15 & 511, n[i++] = (d >>> 24 | (f & 1) << 8) & 511, n[i++] = f >>> 1 & 511, n[i++] = f >>> 10 & 511, n[i++] = f >>> 19 & 511, n[i++] = (f >>> 28 | (p & 31) << 4) & 511, n[i++] = p >>> 5 & 511, n[i++] = p >>> 14 & 511, n[i] = p >>> 23 & 511;
 }
-function jx(e, t, n, r) {
+function Mx(e, t, n, r) {
 	let i = r, a = e[t] >>> 0, o = e[t + 1] >>> 0, s = e[t + 2] >>> 0, c = e[t + 3] >>> 0, l = e[t + 4] >>> 0, u = e[t + 5] >>> 0, d = e[t + 6] >>> 0, f = e[t + 7] >>> 0, p = e[t + 8] >>> 0, m = e[t + 9] >>> 0;
 	n[i++] = a >>> 0 & 1023, n[i++] = a >>> 10 & 1023, n[i++] = a >>> 20 & 1023, n[i++] = (a >>> 30 | (o & 255) << 2) & 1023, n[i++] = o >>> 8 & 1023, n[i++] = o >>> 18 & 1023, n[i++] = (o >>> 28 | (s & 63) << 4) & 1023, n[i++] = s >>> 6 & 1023, n[i++] = s >>> 16 & 1023, n[i++] = (s >>> 26 | (c & 15) << 6) & 1023, n[i++] = c >>> 4 & 1023, n[i++] = c >>> 14 & 1023, n[i++] = (c >>> 24 | (l & 3) << 8) & 1023, n[i++] = l >>> 2 & 1023, n[i++] = l >>> 12 & 1023, n[i++] = l >>> 22 & 1023, n[i++] = u >>> 0 & 1023, n[i++] = u >>> 10 & 1023, n[i++] = u >>> 20 & 1023, n[i++] = (u >>> 30 | (d & 255) << 2) & 1023, n[i++] = d >>> 8 & 1023, n[i++] = d >>> 18 & 1023, n[i++] = (d >>> 28 | (f & 63) << 4) & 1023, n[i++] = f >>> 6 & 1023, n[i++] = f >>> 16 & 1023, n[i++] = (f >>> 26 | (p & 15) << 6) & 1023, n[i++] = p >>> 4 & 1023, n[i++] = p >>> 14 & 1023, n[i++] = (p >>> 24 | (m & 3) << 8) & 1023, n[i++] = m >>> 2 & 1023, n[i++] = m >>> 12 & 1023, n[i] = m >>> 22 & 1023;
 }
-function Mx(e, t, n, r) {
+function Nx(e, t, n, r) {
 	let i = r, a = e[t] >>> 0, o = e[t + 1] >>> 0, s = e[t + 2] >>> 0, c = e[t + 3] >>> 0, l = e[t + 4] >>> 0, u = e[t + 5] >>> 0, d = e[t + 6] >>> 0, f = e[t + 7] >>> 0, p = e[t + 8] >>> 0, m = e[t + 9] >>> 0, h = e[t + 10] >>> 0;
 	n[i++] = a >>> 0 & 2047, n[i++] = a >>> 11 & 2047, n[i++] = (a >>> 22 | (o & 1) << 10) & 2047, n[i++] = o >>> 1 & 2047, n[i++] = o >>> 12 & 2047, n[i++] = (o >>> 23 | (s & 3) << 9) & 2047, n[i++] = s >>> 2 & 2047, n[i++] = s >>> 13 & 2047, n[i++] = (s >>> 24 | (c & 7) << 8) & 2047, n[i++] = c >>> 3 & 2047, n[i++] = c >>> 14 & 2047, n[i++] = (c >>> 25 | (l & 15) << 7) & 2047, n[i++] = l >>> 4 & 2047, n[i++] = l >>> 15 & 2047, n[i++] = (l >>> 26 | (u & 31) << 6) & 2047, n[i++] = u >>> 5 & 2047, n[i++] = u >>> 16 & 2047, n[i++] = (u >>> 27 | (d & 63) << 5) & 2047, n[i++] = d >>> 6 & 2047, n[i++] = d >>> 17 & 2047, n[i++] = (d >>> 28 | (f & 127) << 4) & 2047, n[i++] = f >>> 7 & 2047, n[i++] = f >>> 18 & 2047, n[i++] = (f >>> 29 | (p & 255) << 3) & 2047, n[i++] = p >>> 8 & 2047, n[i++] = p >>> 19 & 2047, n[i++] = (p >>> 30 | (m & 511) << 2) & 2047, n[i++] = m >>> 9 & 2047, n[i++] = m >>> 20 & 2047, n[i++] = (m >>> 31 | (h & 1023) << 1) & 2047, n[i++] = h >>> 10 & 2047, n[i] = h >>> 21 & 2047;
 }
-function Nx(e, t, n, r) {
+function Px(e, t, n, r) {
 	let i = r, a = e[t] >>> 0, o = e[t + 1] >>> 0, s = e[t + 2] >>> 0, c = e[t + 3] >>> 0, l = e[t + 4] >>> 0, u = e[t + 5] >>> 0, d = e[t + 6] >>> 0, f = e[t + 7] >>> 0, p = e[t + 8] >>> 0, m = e[t + 9] >>> 0, h = e[t + 10] >>> 0, g = e[t + 11] >>> 0;
 	n[i++] = a >>> 0 & 4095, n[i++] = a >>> 12 & 4095, n[i++] = (a >>> 24 | (o & 15) << 8) & 4095, n[i++] = o >>> 4 & 4095, n[i++] = o >>> 16 & 4095, n[i++] = (o >>> 28 | (s & 255) << 4) & 4095, n[i++] = s >>> 8 & 4095, n[i++] = s >>> 20 & 4095, n[i++] = c >>> 0 & 4095, n[i++] = c >>> 12 & 4095, n[i++] = (c >>> 24 | (l & 15) << 8) & 4095, n[i++] = l >>> 4 & 4095, n[i++] = l >>> 16 & 4095, n[i++] = (l >>> 28 | (u & 255) << 4) & 4095, n[i++] = u >>> 8 & 4095, n[i++] = u >>> 20 & 4095, n[i++] = d >>> 0 & 4095, n[i++] = d >>> 12 & 4095, n[i++] = (d >>> 24 | (f & 15) << 8) & 4095, n[i++] = f >>> 4 & 4095, n[i++] = f >>> 16 & 4095, n[i++] = (f >>> 28 | (p & 255) << 4) & 4095, n[i++] = p >>> 8 & 4095, n[i++] = p >>> 20 & 4095, n[i++] = m >>> 0 & 4095, n[i++] = m >>> 12 & 4095, n[i++] = (m >>> 24 | (h & 15) << 8) & 4095, n[i++] = h >>> 4 & 4095, n[i++] = h >>> 16 & 4095, n[i++] = (h >>> 28 | (g & 255) << 4) & 4095, n[i++] = g >>> 8 & 4095, n[i] = g >>> 20 & 4095;
 }
-function Px(e, t, n, r) {
+function Fx(e, t, n, r) {
 	let i = r, a = e[t] >>> 0, o = e[t + 1] >>> 0, s = e[t + 2] >>> 0, c = e[t + 3] >>> 0, l = e[t + 4] >>> 0, u = e[t + 5] >>> 0, d = e[t + 6] >>> 0, f = e[t + 7] >>> 0, p = e[t + 8] >>> 0, m = e[t + 9] >>> 0, h = e[t + 10] >>> 0, g = e[t + 11] >>> 0, _ = e[t + 12] >>> 0, v = e[t + 13] >>> 0, y = e[t + 14] >>> 0, b = e[t + 15] >>> 0;
 	n[i++] = a >>> 0 & 65535, n[i++] = a >>> 16 & 65535, n[i++] = o >>> 0 & 65535, n[i++] = o >>> 16 & 65535, n[i++] = s >>> 0 & 65535, n[i++] = s >>> 16 & 65535, n[i++] = c >>> 0 & 65535, n[i++] = c >>> 16 & 65535, n[i++] = l >>> 0 & 65535, n[i++] = l >>> 16 & 65535, n[i++] = u >>> 0 & 65535, n[i++] = u >>> 16 & 65535, n[i++] = d >>> 0 & 65535, n[i++] = d >>> 16 & 65535, n[i++] = f >>> 0 & 65535, n[i++] = f >>> 16 & 65535, n[i++] = p >>> 0 & 65535, n[i++] = p >>> 16 & 65535, n[i++] = m >>> 0 & 65535, n[i++] = m >>> 16 & 65535, n[i++] = h >>> 0 & 65535, n[i++] = h >>> 16 & 65535, n[i++] = g >>> 0 & 65535, n[i++] = g >>> 16 & 65535, n[i++] = _ >>> 0 & 65535, n[i++] = _ >>> 16 & 65535, n[i++] = v >>> 0 & 65535, n[i++] = v >>> 16 & 65535, n[i++] = y >>> 0 & 65535, n[i++] = y >>> 16 & 65535, n[i++] = b >>> 0 & 65535, n[i] = b >>> 16 & 65535;
 }
-function Fx(e, t, n, r) {
+function Ix(e, t, n, r) {
 	let i = r, a = t;
 	for (let t = 0; t < 8; t++) {
 		let t = e[a++] >>> 0;
 		n[i++] = t >>> 0 & 1, n[i++] = t >>> 1 & 1, n[i++] = t >>> 2 & 1, n[i++] = t >>> 3 & 1, n[i++] = t >>> 4 & 1, n[i++] = t >>> 5 & 1, n[i++] = t >>> 6 & 1, n[i++] = t >>> 7 & 1, n[i++] = t >>> 8 & 1, n[i++] = t >>> 9 & 1, n[i++] = t >>> 10 & 1, n[i++] = t >>> 11 & 1, n[i++] = t >>> 12 & 1, n[i++] = t >>> 13 & 1, n[i++] = t >>> 14 & 1, n[i++] = t >>> 15 & 1, n[i++] = t >>> 16 & 1, n[i++] = t >>> 17 & 1, n[i++] = t >>> 18 & 1, n[i++] = t >>> 19 & 1, n[i++] = t >>> 20 & 1, n[i++] = t >>> 21 & 1, n[i++] = t >>> 22 & 1, n[i++] = t >>> 23 & 1, n[i++] = t >>> 24 & 1, n[i++] = t >>> 25 & 1, n[i++] = t >>> 26 & 1, n[i++] = t >>> 27 & 1, n[i++] = t >>> 28 & 1, n[i++] = t >>> 29 & 1, n[i++] = t >>> 30 & 1, n[i++] = t >>> 31 & 1;
 	}
 }
-function Ix(e, t, n, r) {
+function Lx(e, t, n, r) {
 	let i = r, a = t;
 	for (let t = 0; t < 8; t++) {
 		let t = e[a++] >>> 0, r = e[a++] >>> 0;
 		n[i++] = t >>> 0 & 3, n[i++] = t >>> 2 & 3, n[i++] = t >>> 4 & 3, n[i++] = t >>> 6 & 3, n[i++] = t >>> 8 & 3, n[i++] = t >>> 10 & 3, n[i++] = t >>> 12 & 3, n[i++] = t >>> 14 & 3, n[i++] = t >>> 16 & 3, n[i++] = t >>> 18 & 3, n[i++] = t >>> 20 & 3, n[i++] = t >>> 22 & 3, n[i++] = t >>> 24 & 3, n[i++] = t >>> 26 & 3, n[i++] = t >>> 28 & 3, n[i++] = t >>> 30 & 3, n[i++] = r >>> 0 & 3, n[i++] = r >>> 2 & 3, n[i++] = r >>> 4 & 3, n[i++] = r >>> 6 & 3, n[i++] = r >>> 8 & 3, n[i++] = r >>> 10 & 3, n[i++] = r >>> 12 & 3, n[i++] = r >>> 14 & 3, n[i++] = r >>> 16 & 3, n[i++] = r >>> 18 & 3, n[i++] = r >>> 20 & 3, n[i++] = r >>> 22 & 3, n[i++] = r >>> 24 & 3, n[i++] = r >>> 26 & 3, n[i++] = r >>> 28 & 3, n[i++] = r >>> 30 & 3;
 	}
 }
-function Lx(e, t, n, r) {
+function Rx(e, t, n, r) {
 	let i = r, a = t;
 	for (let t = 0; t < 8; t++) {
 		let t = e[a++] >>> 0, r = e[a++] >>> 0, o = e[a++] >>> 0;
 		n[i++] = t >>> 0 & 7, n[i++] = t >>> 3 & 7, n[i++] = t >>> 6 & 7, n[i++] = t >>> 9 & 7, n[i++] = t >>> 12 & 7, n[i++] = t >>> 15 & 7, n[i++] = t >>> 18 & 7, n[i++] = t >>> 21 & 7, n[i++] = t >>> 24 & 7, n[i++] = t >>> 27 & 7, n[i++] = (t >>> 30 | (r & 1) << 2) & 7, n[i++] = r >>> 1 & 7, n[i++] = r >>> 4 & 7, n[i++] = r >>> 7 & 7, n[i++] = r >>> 10 & 7, n[i++] = r >>> 13 & 7, n[i++] = r >>> 16 & 7, n[i++] = r >>> 19 & 7, n[i++] = r >>> 22 & 7, n[i++] = r >>> 25 & 7, n[i++] = r >>> 28 & 7, n[i++] = (r >>> 31 | (o & 3) << 1) & 7, n[i++] = o >>> 2 & 7, n[i++] = o >>> 5 & 7, n[i++] = o >>> 8 & 7, n[i++] = o >>> 11 & 7, n[i++] = o >>> 14 & 7, n[i++] = o >>> 17 & 7, n[i++] = o >>> 20 & 7, n[i++] = o >>> 23 & 7, n[i++] = o >>> 26 & 7, n[i++] = o >>> 29 & 7;
 	}
 }
-function Rx(e, t, n, r) {
+function zx(e, t, n, r) {
 	let i = r, a = t;
 	for (let t = 0; t < 8; t++) {
 		let t = e[a++] >>> 0, r = e[a++] >>> 0, o = e[a++] >>> 0, s = e[a++] >>> 0;
 		n[i++] = t >>> 0 & 15, n[i++] = t >>> 4 & 15, n[i++] = t >>> 8 & 15, n[i++] = t >>> 12 & 15, n[i++] = t >>> 16 & 15, n[i++] = t >>> 20 & 15, n[i++] = t >>> 24 & 15, n[i++] = t >>> 28 & 15, n[i++] = r >>> 0 & 15, n[i++] = r >>> 4 & 15, n[i++] = r >>> 8 & 15, n[i++] = r >>> 12 & 15, n[i++] = r >>> 16 & 15, n[i++] = r >>> 20 & 15, n[i++] = r >>> 24 & 15, n[i++] = r >>> 28 & 15, n[i++] = o >>> 0 & 15, n[i++] = o >>> 4 & 15, n[i++] = o >>> 8 & 15, n[i++] = o >>> 12 & 15, n[i++] = o >>> 16 & 15, n[i++] = o >>> 20 & 15, n[i++] = o >>> 24 & 15, n[i++] = o >>> 28 & 15, n[i++] = s >>> 0 & 15, n[i++] = s >>> 4 & 15, n[i++] = s >>> 8 & 15, n[i++] = s >>> 12 & 15, n[i++] = s >>> 16 & 15, n[i++] = s >>> 20 & 15, n[i++] = s >>> 24 & 15, n[i++] = s >>> 28 & 15;
 	}
 }
-function zx(e, t, n, r) {
+function Bx(e, t, n, r) {
 	let i = r, a = t;
 	for (let t = 0; t < 8; t++) {
 		let t = e[a++] >>> 0, r = e[a++] >>> 0, o = e[a++] >>> 0, s = e[a++] >>> 0, c = e[a++] >>> 0;
 		n[i++] = t >>> 0 & 31, n[i++] = t >>> 5 & 31, n[i++] = t >>> 10 & 31, n[i++] = t >>> 15 & 31, n[i++] = t >>> 20 & 31, n[i++] = t >>> 25 & 31, n[i++] = (t >>> 30 | (r & 7) << 2) & 31, n[i++] = r >>> 3 & 31, n[i++] = r >>> 8 & 31, n[i++] = r >>> 13 & 31, n[i++] = r >>> 18 & 31, n[i++] = r >>> 23 & 31, n[i++] = (r >>> 28 | (o & 1) << 4) & 31, n[i++] = o >>> 1 & 31, n[i++] = o >>> 6 & 31, n[i++] = o >>> 11 & 31, n[i++] = o >>> 16 & 31, n[i++] = o >>> 21 & 31, n[i++] = o >>> 26 & 31, n[i++] = (o >>> 31 | (s & 15) << 1) & 31, n[i++] = s >>> 4 & 31, n[i++] = s >>> 9 & 31, n[i++] = s >>> 14 & 31, n[i++] = s >>> 19 & 31, n[i++] = s >>> 24 & 31, n[i++] = (s >>> 29 | (c & 3) << 3) & 31, n[i++] = c >>> 2 & 31, n[i++] = c >>> 7 & 31, n[i++] = c >>> 12 & 31, n[i++] = c >>> 17 & 31, n[i++] = c >>> 22 & 31, n[i++] = c >>> 27 & 31;
 	}
 }
-function Bx(e, t, n, r) {
+function Vx(e, t, n, r) {
 	let i = r, a = t;
 	for (let t = 0; t < 8; t++) {
 		let t = e[a++] >>> 0, r = e[a++] >>> 0, o = e[a++] >>> 0, s = e[a++] >>> 0, c = e[a++] >>> 0, l = e[a++] >>> 0;
 		n[i++] = t >>> 0 & 63, n[i++] = t >>> 6 & 63, n[i++] = t >>> 12 & 63, n[i++] = t >>> 18 & 63, n[i++] = t >>> 24 & 63, n[i++] = (t >>> 30 | (r & 15) << 2) & 63, n[i++] = r >>> 4 & 63, n[i++] = r >>> 10 & 63, n[i++] = r >>> 16 & 63, n[i++] = r >>> 22 & 63, n[i++] = (r >>> 28 | (o & 3) << 4) & 63, n[i++] = o >>> 2 & 63, n[i++] = o >>> 8 & 63, n[i++] = o >>> 14 & 63, n[i++] = o >>> 20 & 63, n[i++] = o >>> 26 & 63, n[i++] = s >>> 0 & 63, n[i++] = s >>> 6 & 63, n[i++] = s >>> 12 & 63, n[i++] = s >>> 18 & 63, n[i++] = s >>> 24 & 63, n[i++] = (s >>> 30 | (c & 15) << 2) & 63, n[i++] = c >>> 4 & 63, n[i++] = c >>> 10 & 63, n[i++] = c >>> 16 & 63, n[i++] = c >>> 22 & 63, n[i++] = (c >>> 28 | (l & 3) << 4) & 63, n[i++] = l >>> 2 & 63, n[i++] = l >>> 8 & 63, n[i++] = l >>> 14 & 63, n[i++] = l >>> 20 & 63, n[i++] = l >>> 26 & 63;
 	}
 }
-function Vx(e, t, n, r) {
+function Hx(e, t, n, r) {
 	let i = r, a = t;
 	for (let t = 0; t < 8; t++) {
 		let t = e[a++] >>> 0, r = e[a++] >>> 0, o = e[a++] >>> 0, s = e[a++] >>> 0, c = e[a++] >>> 0, l = e[a++] >>> 0, u = e[a++] >>> 0;
 		n[i++] = t >>> 0 & 127, n[i++] = t >>> 7 & 127, n[i++] = t >>> 14 & 127, n[i++] = t >>> 21 & 127, n[i++] = (t >>> 28 | (r & 7) << 4) & 127, n[i++] = r >>> 3 & 127, n[i++] = r >>> 10 & 127, n[i++] = r >>> 17 & 127, n[i++] = r >>> 24 & 127, n[i++] = (r >>> 31 | (o & 63) << 1) & 127, n[i++] = o >>> 6 & 127, n[i++] = o >>> 13 & 127, n[i++] = o >>> 20 & 127, n[i++] = (o >>> 27 | (s & 3) << 5) & 127, n[i++] = s >>> 2 & 127, n[i++] = s >>> 9 & 127, n[i++] = s >>> 16 & 127, n[i++] = s >>> 23 & 127, n[i++] = (s >>> 30 | (c & 31) << 2) & 127, n[i++] = c >>> 5 & 127, n[i++] = c >>> 12 & 127, n[i++] = c >>> 19 & 127, n[i++] = (c >>> 26 | (l & 1) << 6) & 127, n[i++] = l >>> 1 & 127, n[i++] = l >>> 8 & 127, n[i++] = l >>> 15 & 127, n[i++] = l >>> 22 & 127, n[i++] = (l >>> 29 | (u & 15) << 3) & 127, n[i++] = u >>> 4 & 127, n[i++] = u >>> 11 & 127, n[i++] = u >>> 18 & 127, n[i++] = u >>> 25 & 127;
 	}
 }
-function Hx(e, t, n, r) {
+function Ux(e, t, n, r) {
 	let i = r, a = t;
 	for (let t = 0; t < 8; t++) {
 		let t = e[a++] >>> 0, r = e[a++] >>> 0, o = e[a++] >>> 0, s = e[a++] >>> 0, c = e[a++] >>> 0, l = e[a++] >>> 0, u = e[a++] >>> 0, d = e[a++] >>> 0;
 		n[i++] = t >>> 0 & 255, n[i++] = t >>> 8 & 255, n[i++] = t >>> 16 & 255, n[i++] = t >>> 24 & 255, n[i++] = r >>> 0 & 255, n[i++] = r >>> 8 & 255, n[i++] = r >>> 16 & 255, n[i++] = r >>> 24 & 255, n[i++] = o >>> 0 & 255, n[i++] = o >>> 8 & 255, n[i++] = o >>> 16 & 255, n[i++] = o >>> 24 & 255, n[i++] = s >>> 0 & 255, n[i++] = s >>> 8 & 255, n[i++] = s >>> 16 & 255, n[i++] = s >>> 24 & 255, n[i++] = c >>> 0 & 255, n[i++] = c >>> 8 & 255, n[i++] = c >>> 16 & 255, n[i++] = c >>> 24 & 255, n[i++] = l >>> 0 & 255, n[i++] = l >>> 8 & 255, n[i++] = l >>> 16 & 255, n[i++] = l >>> 24 & 255, n[i++] = u >>> 0 & 255, n[i++] = u >>> 8 & 255, n[i++] = u >>> 16 & 255, n[i++] = u >>> 24 & 255, n[i++] = d >>> 0 & 255, n[i++] = d >>> 8 & 255, n[i++] = d >>> 16 & 255, n[i++] = d >>> 24 & 255;
 	}
 }
-function Ux(e, t, n, r) {
+function Wx(e, t, n, r) {
 	let i = r, a = t;
 	for (let t = 0; t < 128; t++) {
 		let t = e[a++] >>> 0;
 		n[i++] = t & 65535, n[i++] = t >>> 16 & 65535;
 	}
 }
-function Wx(e, t, n, r, i) {
-	let a = _x[i] >>> 0, o = t, s = 0, c = e[o] >>> 0, l = r;
+function Gx(e, t, n, r, i) {
+	let a = vx[i] >>> 0, o = t, s = 0, c = e[o] >>> 0, l = r;
 	for (let t = 0; t < 8; t++) {
 		for (let t = 0; t < 32; t++) if (s + i <= 32) {
 			let r = c >>> s & a;
@@ -20549,9 +20549,9 @@ function Wx(e, t, n, r, i) {
 		l += 32, s = 0, t < 7 && (c = e[o] >>> 0);
 	}
 }
-var Gx = xx(vx), Kx = 3 * Gx / 256 + Gx | 0;
-function qx() {
-	let e = new Uint8Array(Kx);
+var Kx = Sx(yx), qx = 3 * Kx / 256 + Kx | 0;
+function Jx() {
+	let e = new Uint8Array(qx);
 	return {
 		dataToBePacked: Array(33),
 		dataPointers: /* @__PURE__ */ new Int32Array(33),
@@ -20560,20 +20560,20 @@ function qx() {
 		exceptionSizes: /* @__PURE__ */ new Int32Array(33)
 	};
 }
-function Jx(e = 16) {
+function Yx(e = 16) {
 	if (e < 0) throw RangeError(`initialEncodedWordCapacity must be >= 0, got ${e}`);
 	let t = Math.max(16, e | 0);
 	return {
 		encodedWords: new Uint32Array(t),
-		decoderWorkspace: qx()
+		decoderWorkspace: Jx()
 	};
 }
-function Yx(e, t) {
+function Xx(e, t) {
 	if (t <= e.encodedWords.length) return e.encodedWords;
 	let n = new Uint32Array(Math.max(16, t * 2));
 	return e.encodedWords = n, n;
 }
-function Xx(e, t, n, r) {
+function Zx(e, t, n, r) {
 	r.byteContainer.length < n && (r.byteContainer = new Uint8Array(n * 2), r.byteContainerI32 = void 0);
 	let i = r.byteContainer, a = n >>> 2;
 	if (i.byteOffset & 3) for (let n = 0; n < a; n = n + 1 | 0) {
@@ -20591,56 +20591,56 @@ function Xx(e, t, n, r) {
 	}
 	return i;
 }
-function Zx(e, t, n) {
+function Qx(e, t, n) {
 	let r = e[t++] | 0, i = n.dataToBePacked;
 	for (let a = 2; a <= 32; a = a + 1 | 0) {
 		if (!(r >>> a - 1 & 1)) continue;
 		if (t >= e.length) throw Error(`FastPFOR decode: truncated exception stream header (bitWidth=${a}, streamWordIndex=${t}, needWords=1, availableWords=${e.length - t}, encodedWords=${e.length})`);
-		let o = e[t++] >>> 0, s = bx(o), c = o * a + 31 >>> 5;
+		let o = e[t++] >>> 0, s = xx(o), c = o * a + 31 >>> 5;
 		if (t + c > e.length) throw Error(`FastPFOR decode: truncated exception stream (bitWidth=${a}, size=${o}, streamWordIndex=${t}, needWords=${c}, availableWords=${e.length - t}, encodedWords=${e.length})`);
 		let l = i[a];
 		(!l || l.length < s) && (l = i[a] = new Uint32Array(s));
 		let u = 0;
-		for (; u < o; u = u + 32 | 0) sS(e, t, l, u, a), t = t + a | 0;
+		for (; u < o; u = u + 32 | 0) cS(e, t, l, u, a), t = t + a | 0;
 		let d = u - o | 0;
 		t = t - (d * a >>> 5) | 0, n.exceptionSizes[a] = o;
 	}
 	return t;
 }
-function Qx(e, t, n, r, i) {
+function $x(e, t, n, r, i) {
 	switch (i) {
 		case 1:
-			Fx(e, t, n, r);
-			break;
-		case 2:
 			Ix(e, t, n, r);
 			break;
-		case 3:
+		case 2:
 			Lx(e, t, n, r);
 			break;
-		case 4:
+		case 3:
 			Rx(e, t, n, r);
 			break;
-		case 5:
+		case 4:
 			zx(e, t, n, r);
 			break;
-		case 6:
+		case 5:
 			Bx(e, t, n, r);
 			break;
-		case 7:
+		case 6:
 			Vx(e, t, n, r);
 			break;
-		case 8:
+		case 7:
 			Hx(e, t, n, r);
 			break;
-		case 16:
+		case 8:
 			Ux(e, t, n, r);
 			break;
-		default: Wx(e, t, n, r, i);
+		case 16:
+			Wx(e, t, n, r);
+			break;
+		default: Gx(e, t, n, r, i);
 	}
 	return t + (i << 3) | 0;
 }
-function $x(e, t, n, r) {
+function eS(e, t, n, r) {
 	if (n + 2 > t) throw Error(`FastPFOR decode: byteContainer underflow at block=${r} (need 2 bytes for [bitWidth, exceptionCount], bytePos=${n}, byteSize=${t})`);
 	let i = e[n++], a = e[n++];
 	if (i > 32) throw Error(`FastPFOR decode: invalid bitWidth=${i} at block=${r} (expected 0..32). This likely indicates corrupted or truncated input.`);
@@ -20650,7 +20650,7 @@ function $x(e, t, n, r) {
 		bytePosIn: n
 	};
 }
-function eS(e, t, n, r, i, a) {
+function tS(e, t, n, r, i, a) {
 	if (n + 1 > t) throw Error(`FastPFOR decode: exception header underflow at block=${a} (need 1 byte for maxBits, bytePos=${n}, byteSize=${t})`);
 	let o = e[n++];
 	if (o < r || o > 32) throw Error(`FastPFOR decode: invalid maxBits=${o} at block=${a} (bitWidth=${r}, expected ${r}..32)`);
@@ -20663,8 +20663,8 @@ function eS(e, t, n, r, i, a) {
 		bytePosIn: n
 	};
 }
-function tS(e, t, n, r, i, a, o, s, c) {
-	let { maxBits: l, exceptionBitWidth: u, bytePosIn: d } = eS(i, a, o, n, r, c);
+function nS(e, t, n, r, i, a, o, s, c) {
+	let { maxBits: l, exceptionBitWidth: u, bytePosIn: d } = tS(i, a, o, n, r, c);
 	if (o = d, u === 1) {
 		let a = 1 << n;
 		for (let n = 0; n < r; n = n + 1 | 0) {
@@ -20683,10 +20683,10 @@ function tS(e, t, n, r, i, a, o, s, c) {
 	}
 	return p[u] = m, o;
 }
-function nS(e, t, n, r, i, a, o, s, c, l) {
+function rS(e, t, n, r, i, a, o, s, c, l) {
 	let u = n | 0, d = 0;
 	for (let t = 0; t < o; t = t + 1 | 0) {
-		let n = $x(s, c, d, t);
+		let n = eS(s, c, d, t);
 		d = n.bytePosIn;
 		let r = n.bitWidth, o = n.exceptionCount, f = a + t * 256 | 0;
 		switch (r) {
@@ -20697,29 +20697,29 @@ function nS(e, t, n, r, i, a, o, s, c, l) {
 				for (let t = 0; t < 256; t = t + 1 | 0) i[f + t | 0] = e[u + t | 0] | 0;
 				u = u + 256 | 0;
 				break;
-			default: u = Qx(e, u, i, f, r);
+			default: u = $x(e, u, i, f, r);
 		}
-		o > 0 && (d = tS(i, f, r, o, s, c, d, l, t));
+		o > 0 && (d = nS(i, f, r, o, s, c, d, l, t));
 	}
 	if (u !== r) throw Error(`FastPFOR decode: packed region mismatch (pageStart=${t}, packedStart=${n}, consumedPackedEnd=${u}, expectedPackedEnd=${r}, packedWords=${r - n}, encoded.length=${e.length})`);
 }
-function rS(e, t, n, r, i, a) {
+function iS(e, t, n, r, i, a) {
 	let o = n | 0, s = e[o] | 0;
 	if (s <= 0 || o + s > e.length - 1) throw Error(`FastPFOR decode: invalid whereMeta=${s} at pageStart=${o} (expected > 0 and pageStart+whereMeta < encoded.length=${e.length})`);
 	let c = o + 1 | 0, l = o + s | 0, u = e[l] >>> 0, d = u + 3 >>> 2, f = l + 1, p = f + d;
 	if (p >= e.length) throw Error(`FastPFOR decode: invalid byteSize=${u} (metaInts=${d}, pageStart=${o}, packedEnd=${l}, byteContainerStart=${f}) causes bitmapPos=${p} out of bounds (encoded.length=${e.length})`);
-	let m = Xx(e, f, u, a), h = u, g = Zx(e, p, a);
-	return a.dataPointers.fill(0), nS(e, o, c, l, t, r | 0, i / 256 | 0, m, h, a), g;
+	let m = Zx(e, f, u, a), h = u, g = Qx(e, p, a);
+	return a.dataPointers.fill(0), rS(e, o, c, l, t, r | 0, i / 256 | 0, m, h, a), g;
 }
-function iS(e, t, n, r, i, a) {
-	let o = r + yx(i, 256), s = r, c = n;
+function aS(e, t, n, r, i, a) {
+	let o = r + bx(i, 256), s = r, c = n;
 	for (; s !== o;) {
-		let n = Math.min(Gx, o - s);
-		c = rS(e, t, c, s, n, a), s = s + n | 0;
+		let n = Math.min(Kx, o - s);
+		c = iS(e, t, c, s, n, a), s = s + n | 0;
 	}
 	return c;
 }
-function aS(e, t, n, r, i, a) {
+function oS(e, t, n, r, i, a) {
 	if (a === 0) return t;
 	let o = 0, s = t, c = t + n, l = i, u = i, d = i + a, f = 0, p = 0;
 	for (; s < c && u < d;) {
@@ -20730,71 +20730,71 @@ function aS(e, t, n, r, i, a) {
 	if (u !== d) throw Error(`FastPFOR VByte: truncated stream (decoded=${u - l}, expected=${a}, consumedWords=${s - t}/${n}, vbyteStart=${t}, vbyteEnd=${c})`);
 	return s;
 }
-function oS(e, t, n) {
-	let r = 0, i = 0, a = new Uint32Array(t), o = n ?? qx();
+function sS(e, t, n) {
+	let r = 0, i = 0, a = new Uint32Array(t), o = n ?? Jx();
 	if (e.length > 0) {
 		let t = e[r] | 0;
 		if (r = r + 1 | 0, t & 255) throw Error(`FastPFOR decode: invalid alignedLength=${t} (expected multiple of 256)`);
 		if (i + t > a.length) throw Error(`FastPFOR decode: output buffer too small (outPos=${i}, alignedLength=${t}, out.length=${a.length})`);
-		r = iS(e, a, r, i, t, o), i = i + t | 0;
+		r = aS(e, a, r, i, t, o), i = i + t | 0;
 	}
 	let s = e.length - r | 0, c = t - i | 0;
-	return aS(e, r, s, a, i, c), a;
+	return oS(e, r, s, a, i, c), a;
 }
-function sS(e, t, n, r, i) {
+function cS(e, t, n, r, i) {
 	switch (i) {
 		case 2:
-			Cx(e, t, n, r);
-			return;
-		case 3:
 			wx(e, t, n, r);
 			return;
-		case 4:
+		case 3:
 			Tx(e, t, n, r);
 			return;
-		case 5:
+		case 4:
 			Ex(e, t, n, r);
 			return;
-		case 6:
+		case 5:
 			Dx(e, t, n, r);
 			return;
-		case 7:
+		case 6:
 			Ox(e, t, n, r);
 			return;
-		case 8:
+		case 7:
 			kx(e, t, n, r);
 			return;
-		case 9:
+		case 8:
 			Ax(e, t, n, r);
 			return;
-		case 10:
+		case 9:
 			jx(e, t, n, r);
 			return;
-		case 11:
+		case 10:
 			Mx(e, t, n, r);
 			return;
-		case 12:
+		case 11:
 			Nx(e, t, n, r);
 			return;
-		case 16:
+		case 12:
 			Px(e, t, n, r);
+			return;
+		case 16:
+			Fx(e, t, n, r);
 			return;
 		case 32:
 			for (let i = 0; i < 32; i = i + 1 | 0) n[r + i | 0] = e[t + i | 0] | 0;
 			return;
 	}
-	let a = _x[i] >>> 0, o = t, s = 0, c = e[o] >>> 0;
+	let a = vx[i] >>> 0, o = t, s = 0, c = e[o] >>> 0;
 	for (let t = 0; t < 32; t++) if (s + i <= 32) {
 		let l = c >>> s & a;
 		n[r + t] = l | 0, s += i, s === 32 && (s = 0, o++, t !== 31 && (c = e[o] >>> 0));
 	} else {
 		let l = 32 - s, u = c >>> s;
 		o++, c = e[o] >>> 0;
-		let d = _x[i - l] >>> 0, f = (u | (c & d) << l) & a;
+		let d = vx[i - l] >>> 0, f = (u | (c & d) << l) & a;
 		n[r + t] = f | 0, s = i - l;
 	}
 }
-function cS(e, t, n, r) {
+function lS(e, t, n, r) {
 	if (t < 0 || n < 0 || t + n > e.length) throw RangeError(`decodeBigEndianInt32sInto: out of bounds (offset=${t}, byteLength=${n}, bytes.length=${e.length})`);
 	let i = Math.floor(n / 4), a = n % 4 != 0, o = a ? i + 1 : i;
 	if (r.length < o) throw RangeError(`decodeBigEndianInt32sInto: out.length=${r.length} < ${o}`);
@@ -20806,7 +20806,7 @@ function cS(e, t, n, r) {
 		}
 		else {
 			let t = new Uint32Array(e.buffer, n, i);
-			for (let e = 0; e < i; e++) r[e] = Sx(t[e]) | 0;
+			for (let e = 0; e < i; e++) r[e] = Cx(t[e]) | 0;
 		}
 	}
 	if (a) {
@@ -20816,7 +20816,7 @@ function cS(e, t, n, r) {
 	}
 	return o;
 }
-function lS(e, t, n) {
+function uS(e, t, n) {
 	let r = new Uint32Array(n), i = 0, a = t.get();
 	for (let t = 0; t < r.length; t++) {
 		let t = e[a++], n = t & 127;
@@ -20824,12 +20824,12 @@ function lS(e, t, n) {
 	}
 	return t.set(a), r;
 }
-function uS(e, t, n) {
+function dS(e, t, n) {
 	let r = new BigUint64Array(n);
-	for (let n = 0; n < r.length; n++) r[n] = dS(e, t);
+	for (let n = 0; n < r.length; n++) r[n] = fS(e, t);
 	return r;
 }
-function dS(e, t) {
+function fS(e, t) {
 	let n = 0n, r = 0, i = t.get();
 	for (; i < e.length;) {
 		let t = e[i++];
@@ -20838,54 +20838,54 @@ function dS(e, t) {
 	}
 	return t.set(i), n;
 }
-function fS(e, t, n) {
+function pS(e, t, n) {
 	let r = new Float64Array(n);
-	for (let i = 0; i < n; i++) r[i] = pS(e, t);
+	for (let i = 0; i < n; i++) r[i] = mS(e, t);
 	return r;
 }
-function pS(e, t) {
+function mS(e, t) {
 	let n, r;
-	return r = e[t.get()], t.increment(), n = r & 127, r < 128 || (r = e[t.get()], t.increment(), n |= (r & 127) << 7, r < 128) || (r = e[t.get()], t.increment(), n |= (r & 127) << 14, r < 128) || (r = e[t.get()], t.increment(), n |= (r & 127) << 21, r < 128) ? n : (r = e[t.get()], n |= (r & 15) << 28, mS(n, e, t));
+	return r = e[t.get()], t.increment(), n = r & 127, r < 128 || (r = e[t.get()], t.increment(), n |= (r & 127) << 7, r < 128) || (r = e[t.get()], t.increment(), n |= (r & 127) << 14, r < 128) || (r = e[t.get()], t.increment(), n |= (r & 127) << 21, r < 128) ? n : (r = e[t.get()], n |= (r & 15) << 28, hS(n, e, t));
 }
-function mS(e, t, n) {
+function hS(e, t, n) {
 	let r, i;
 	if (i = t[n.get()], n.increment(), r = (i & 112) >> 4, i < 128 || (i = t[n.get()], n.increment(), r |= (i & 127) << 3, i < 128) || (i = t[n.get()], n.increment(), r |= (i & 127) << 10, i < 128) || (i = t[n.get()], n.increment(), r |= (i & 127) << 17, i < 128) || (i = t[n.get()], n.increment(), r |= (i & 127) << 24, i < 128) || (i = t[n.get()], n.increment(), r |= (i & 1) << 31, i < 128)) return r * 4294967296 + (e >>> 0);
 	throw Error("Expected varint not more than 10 bytes");
 }
-function hS(e, t, n, r) {
-	return gS(e, t, n, r, Jx(n >>> 2));
+function gS(e, t, n, r) {
+	return _S(e, t, n, r, Yx(n >>> 2));
 }
-function gS(e, t, n, r, i) {
+function _S(e, t, n, r, i) {
 	let a = r.get();
 	if (n & 3) throw Error(`FastPFOR: invalid encodedByteLength=${n} at offset=${a} (encodedBytes.length=${e.length}; expected a multiple of 4 bytes for an int32 big-endian word stream)`);
-	let o = n >>> 2, s = Yx(i, o);
-	cS(e, a, n, s);
-	let c = oS(s.subarray(0, o), t, i.decoderWorkspace);
+	let o = n >>> 2, s = Xx(i, o);
+	lS(e, a, n, s);
+	let c = sS(s.subarray(0, o), t, i.decoderWorkspace);
 	return r.add(n), c;
 }
-function _S(e) {
+function vS(e) {
 	return e >>> 1 ^ -(e & 1);
 }
-function vS(e) {
+function yS(e) {
 	return e >> 1n ^ -(e & 1n);
 }
-function yS(e) {
+function bS(e) {
 	return e % 2 == 1 ? (e + 1) / -2 : e / 2;
 }
-function bS(e) {
-	let t = new Int32Array(e.length);
-	for (let n = 0; n < e.length; n++) t[n] = _S(e[n]);
-	return t;
-}
 function xS(e) {
-	let t = new BigInt64Array(e.length);
+	let t = new Int32Array(e.length);
 	for (let n = 0; n < e.length; n++) t[n] = vS(e[n]);
 	return t;
 }
 function SS(e) {
-	for (let t = 0; t < e.length; t++) e[t] = yS(e[t]);
+	let t = new BigInt64Array(e.length);
+	for (let n = 0; n < e.length; n++) t[n] = yS(e[n]);
+	return t;
 }
-function CS(e, t, n) {
+function CS(e) {
+	for (let t = 0; t < e.length; t++) e[t] = bS(e[t]);
+}
+function wS(e, t, n) {
 	if (n === void 0) {
 		n = 0;
 		for (let r = 0; r < t; r++) n += e[r];
@@ -20897,7 +20897,7 @@ function CS(e, t, n) {
 	}
 	return r;
 }
-function wS(e, t, n) {
+function TS(e, t, n) {
 	if (n === void 0) {
 		n = 0;
 		for (let r = 0; r < t; r++) n += Number(e[r]);
@@ -20909,7 +20909,7 @@ function wS(e, t, n) {
 	}
 	return r;
 }
-function TS(e, t, n) {
+function ES(e, t, n) {
 	let r = new Float64Array(n), i = 0;
 	for (let n = 0; n < t; n++) {
 		let a = e[n], o = e[n + t];
@@ -20917,38 +20917,38 @@ function TS(e, t, n) {
 	}
 	return r;
 }
-function ES(e) {
-	let t = new Int32Array(e.length);
-	t[0] = _S(e[0]);
-	let n = e.length / 4 * 4, r = 1;
-	if (n >= 4) for (; r < n - 4; r += 4) {
-		let n = e[r], i = e[r + 1], a = e[r + 2], o = e[r + 3];
-		t[r] = _S(n) + t[r - 1], t[r + 1] = _S(i) + t[r], t[r + 2] = _S(a) + t[r + 1], t[r + 3] = _S(o) + t[r + 2];
-	}
-	for (; r !== e.length; ++r) t[r] = _S(e[r]) + t[r - 1];
-	return t;
-}
 function DS(e) {
-	let t = new BigInt64Array(e.length);
+	let t = new Int32Array(e.length);
 	t[0] = vS(e[0]);
 	let n = e.length / 4 * 4, r = 1;
 	if (n >= 4) for (; r < n - 4; r += 4) {
 		let n = e[r], i = e[r + 1], a = e[r + 2], o = e[r + 3];
 		t[r] = vS(n) + t[r - 1], t[r + 1] = vS(i) + t[r], t[r + 2] = vS(a) + t[r + 1], t[r + 3] = vS(o) + t[r + 2];
 	}
-	for (; r !== t.length; ++r) t[r] = vS(e[r]) + t[r - 1];
+	for (; r !== e.length; ++r) t[r] = vS(e[r]) + t[r - 1];
 	return t;
 }
 function OS(e) {
-	e[0] = yS(e[0]);
+	let t = new BigInt64Array(e.length);
+	t[0] = yS(e[0]);
+	let n = e.length / 4 * 4, r = 1;
+	if (n >= 4) for (; r < n - 4; r += 4) {
+		let n = e[r], i = e[r + 1], a = e[r + 2], o = e[r + 3];
+		t[r] = yS(n) + t[r - 1], t[r + 1] = yS(i) + t[r], t[r + 2] = yS(a) + t[r + 1], t[r + 3] = yS(o) + t[r + 2];
+	}
+	for (; r !== t.length; ++r) t[r] = yS(e[r]) + t[r - 1];
+	return t;
+}
+function kS(e) {
+	e[0] = bS(e[0]);
 	let t = e.length / 4 * 4, n = 1;
 	if (t >= 4) for (; n < t - 4; n += 4) {
 		let t = e[n], r = e[n + 1], i = e[n + 2], a = e[n + 3];
-		e[n] = yS(t) + e[n - 1], e[n + 1] = yS(r) + e[n], e[n + 2] = yS(i) + e[n + 1], e[n + 3] = yS(a) + e[n + 2];
+		e[n] = bS(t) + e[n - 1], e[n + 1] = bS(r) + e[n], e[n + 2] = bS(i) + e[n + 1], e[n + 3] = bS(a) + e[n + 2];
 	}
-	for (; n !== e.length; ++n) e[n] = yS(e[n]) + e[n - 1];
+	for (; n !== e.length; ++n) e[n] = bS(e[n]) + e[n - 1];
 }
-function kS(e, t, n) {
+function AS(e, t, n) {
 	if (n === void 0) {
 		n = 0;
 		for (let r = 0; r < t; r++) n += e[r];
@@ -20956,11 +20956,11 @@ function kS(e, t, n) {
 	let r = new Int32Array(n), i = 0;
 	for (let n = 0; n < t; n++) {
 		let a = e[n], o = e[n + t];
-		o = _S(o), r.fill(o, i, i + a), i += a;
+		o = vS(o), r.fill(o, i, i + a), i += a;
 	}
 	return r;
 }
-function AS(e, t, n) {
+function jS(e, t, n) {
 	if (n === void 0) {
 		n = 0;
 		for (let r = 0; r < t; r++) n += Number(e[r]);
@@ -20968,79 +20968,79 @@ function AS(e, t, n) {
 	let r = new BigInt64Array(n), i = 0;
 	for (let n = 0; n < t; n++) {
 		let a = Number(e[n]), o = e[n + t];
-		o = vS(o), r.fill(o, i, i + a), i += a;
-	}
-	return r;
-}
-function jS(e, t, n) {
-	let r = new Float64Array(n), i = 0;
-	for (let n = 0; n < t; n++) {
-		let a = e[n], o = e[n + t];
 		o = yS(o), r.fill(o, i, i + a), i += a;
 	}
 	return r;
 }
-function MS(e) {
+function MS(e, t, n) {
+	let r = new Float64Array(n), i = 0;
+	for (let n = 0; n < t; n++) {
+		let a = e[n], o = e[n + t];
+		o = bS(o), r.fill(o, i, i + a), i += a;
+	}
+	return r;
+}
+function NS(e) {
 	let t = e.length / 4 * 4, n = 1;
 	if (t >= 4) for (let r = e[0]; n < t - 4; n += 4) r = e[n] += r, r = e[n + 1] += r, r = e[n + 2] += r, r = e[n + 3] += r;
 	for (; n !== e.length;) e[n] += e[n - 1], ++n;
 }
-function NS(e) {
+function PS(e) {
 	let t = 0;
 	for (let n = 0; n < e.length; n++) e[n] += t, t = e[n];
 }
-function PS(e) {
+function FS(e) {
 	if (e.length < 2) return new Int32Array(e);
 	let t = new Int32Array(e.length);
-	t[0] = _S(e[0]), t[1] = _S(e[1]);
+	t[0] = vS(e[0]), t[1] = vS(e[1]);
 	let n = e.length / 4 * 4, r = 2;
 	if (n >= 4) for (; r < n - 4; r += 4) {
 		let n = e[r], i = e[r + 1], a = e[r + 2], o = e[r + 3];
-		t[r] = _S(n) + t[r - 2], t[r + 1] = _S(i) + t[r - 1], t[r + 2] = _S(a) + t[r], t[r + 3] = _S(o) + t[r + 1];
+		t[r] = vS(n) + t[r - 2], t[r + 1] = vS(i) + t[r - 1], t[r + 2] = vS(a) + t[r], t[r + 3] = vS(o) + t[r + 1];
 	}
-	for (; r !== e.length; r += 2) t[r] = _S(e[r]) + t[r - 2], t[r + 1] = _S(e[r + 1]) + t[r - 1];
+	for (; r !== e.length; r += 2) t[r] = vS(e[r]) + t[r - 2], t[r + 1] = vS(e[r + 1]) + t[r - 1];
 	return t;
 }
-function FS(e, t, n, r) {
+function IS(e, t, n, r) {
 	if (e.length < 2) return new Int32Array(e);
-	let i = new Int32Array(e.length), a = _S(e[0]), o = _S(e[1]);
-	i[0] = IS(Math.round(a * t), n, r), i[1] = IS(Math.round(o * t), n, r);
+	let i = new Int32Array(e.length), a = vS(e[0]), o = vS(e[1]);
+	i[0] = LS(Math.round(a * t), n, r), i[1] = LS(Math.round(o * t), n, r);
 	let s = e.length / 16, c = 2;
 	if (s >= 4) for (; c < s - 4; c += 4) {
-		let s = e[c], l = e[c + 1], u = _S(s) + a, d = _S(l) + o;
-		i[c] = IS(Math.round(u * t), n, r), i[c + 1] = IS(Math.round(d * t), n, r);
+		let s = e[c], l = e[c + 1], u = vS(s) + a, d = vS(l) + o;
+		i[c] = LS(Math.round(u * t), n, r), i[c + 1] = LS(Math.round(d * t), n, r);
 		let f = e[c + 2], p = e[c + 3];
-		a = _S(f) + u, o = _S(p) + d, i[c + 2] = IS(Math.round(a * t), n, r), i[c + 3] = IS(Math.round(o * t), n, r);
+		a = vS(f) + u, o = vS(p) + d, i[c + 2] = LS(Math.round(a * t), n, r), i[c + 3] = LS(Math.round(o * t), n, r);
 	}
-	for (; c !== e.length; c += 2) a += _S(e[c]), o += _S(e[c + 1]), i[c] = IS(Math.round(a * t), n, r), i[c + 1] = IS(Math.round(o * t), n, r);
+	for (; c !== e.length; c += 2) a += vS(e[c]), o += vS(e[c + 1]), i[c] = LS(Math.round(a * t), n, r), i[c + 1] = LS(Math.round(o * t), n, r);
 	return i;
 }
-function IS(e, t, n) {
+function LS(e, t, n) {
 	return Math.min(n, Math.max(t, e));
 }
-function LS(e) {
+function RS(e) {
 	let t = new Int32Array(e.length + 1);
-	t[0] = 0, t[1] = _S(e[0]);
+	t[0] = 0, t[1] = vS(e[0]);
 	let n = t[1];
 	for (let r = 2; r !== t.length; ++r) {
-		let i = e[r - 1], a = _S(i);
+		let i = e[r - 1], a = vS(i);
 		n += a, t[r] = t[r - 1] + n;
 	}
 	return new Uint32Array(t);
 }
-function RS(e, t, n) {
+function zS(e, t, n) {
 	let r = new Int32Array(n + 1);
 	r[0] = 0;
 	let i = 1, a = r[0];
 	for (let n = 0; n < t; n++) {
 		let o = e[n], s = e[n + t];
-		s = _S(s);
+		s = vS(s);
 		for (let e = i; e < i + o; e++) r[e] = s + a, a = r[e];
 		i += o;
 	}
 	return r;
 }
-function zS(e, t, n) {
+function BS(e, t, n) {
 	let r = new Uint32Array(n + 1);
 	r[0] = 0;
 	let i = 1, a = r[0];
@@ -21051,129 +21051,129 @@ function zS(e, t, n) {
 	}
 	return r;
 }
-function BS(e, t, n) {
+function VS(e, t, n) {
 	let r = new Int32Array(n), i = 0, a = 0;
 	for (let n = 0; n < t; n++) {
-		let o = e[n], s = e[n + t], c = _S(s);
+		let o = e[n], s = e[n + t], c = vS(s);
 		for (let e = 0; e < o; e++) a += c, r[i++] = a;
 	}
 	return r;
 }
-function VS(e, t, n) {
+function HS(e, t, n) {
 	let r = new BigInt64Array(n), i = 0, a = 0n;
 	for (let n = 0; n < t; n++) {
-		let o = Number(e[n]), s = e[n + t], c = vS(s);
+		let o = Number(e[n]), s = e[n + t], c = yS(s);
 		for (let e = 0; e < o; e++) a += c, r[i++] = a;
 	}
 	return r;
 }
-function HS(e) {
-	let t = new Uint32Array(e.length);
-	t[0] = _S(e[0]) >>> 0;
-	for (let n = 1; n < e.length; n++) t[n] = t[n - 1] + _S(e[n]) >>> 0;
-	return t;
-}
 function US(e) {
-	let t = new BigUint64Array(e.length);
-	t[0] = BigInt.asUintN(64, vS(e[0]));
-	for (let n = 1; n < e.length; n++) t[n] = BigInt.asUintN(64, t[n - 1] + vS(e[n]));
+	let t = new Uint32Array(e.length);
+	t[0] = vS(e[0]) >>> 0;
+	for (let n = 1; n < e.length; n++) t[n] = t[n - 1] + vS(e[n]) >>> 0;
 	return t;
 }
 function WS(e) {
-	if (e.length < 2) return new Uint32Array(e);
-	let t = new Uint32Array(e.length);
-	t[0] = _S(e[0]) >>> 0, t[1] = _S(e[1]) >>> 0;
-	for (let n = 2; n < e.length; n += 2) t[n] = t[n - 2] + _S(e[n]) >>> 0, t[n + 1] = t[n - 1] + _S(e[n + 1]) >>> 0;
+	let t = new BigUint64Array(e.length);
+	t[0] = BigInt.asUintN(64, yS(e[0]));
+	for (let n = 1; n < e.length; n++) t[n] = BigInt.asUintN(64, t[n - 1] + yS(e[n]));
 	return t;
 }
-function GS(e, t, n, r) {
-	let i = FS(e, t, n, r);
+function GS(e) {
+	if (e.length < 2) return new Uint32Array(e);
+	let t = new Uint32Array(e.length);
+	t[0] = vS(e[0]) >>> 0, t[1] = vS(e[1]) >>> 0;
+	for (let n = 2; n < e.length; n += 2) t[n] = t[n - 2] + vS(e[n]) >>> 0, t[n + 1] = t[n - 1] + vS(e[n + 1]) >>> 0;
+	return t;
+}
+function KS(e, t, n, r) {
+	let i = IS(e, t, n, r);
 	return new Uint32Array(i);
 }
-function KS(e) {
-	return e[1];
-}
 function qS(e) {
-	return _S(e[1]);
+	return e[1];
 }
 function JS(e) {
-	if (e.length === 2) {
-		let t = _S(e[1]);
-		return [t, t];
-	}
-	return [_S(e[2]), _S(e[3])];
-}
-function YS(e) {
-	return e[1];
-}
-function XS(e) {
 	return vS(e[1]);
 }
-function ZS(e) {
+function YS(e) {
 	if (e.length === 2) {
 		let t = vS(e[1]);
 		return [t, t];
 	}
 	return [vS(e[2]), vS(e[3])];
 }
-var QS;
-(function(e) {
-	e.PRESENT = "PRESENT", e.DATA = "DATA", e.OFFSET = "OFFSET", e.LENGTH = "LENGTH";
-})(QS ||= {});
+function XS(e) {
+	return e[1];
+}
+function ZS(e) {
+	return yS(e[1]);
+}
+function QS(e) {
+	if (e.length === 2) {
+		let t = yS(e[1]);
+		return [t, t];
+	}
+	return [yS(e[2]), yS(e[3])];
+}
 var $S;
 (function(e) {
-	e.NONE = "NONE", e.SINGLE = "SINGLE", e.SHARED = "SHARED", e.VERTEX = "VERTEX", e.MORTON = "MORTON", e.FSST = "FSST";
+	e.PRESENT = "PRESENT", e.DATA = "DATA", e.OFFSET = "OFFSET", e.LENGTH = "LENGTH";
 })($S ||= {});
 var eC;
 (function(e) {
-	e.VERTEX = "VERTEX", e.INDEX = "INDEX", e.STRING = "STRING", e.KEY = "KEY";
+	e.NONE = "NONE", e.SINGLE = "SINGLE", e.SHARED = "SHARED", e.VERTEX = "VERTEX", e.MORTON = "MORTON", e.FSST = "FSST";
 })(eC ||= {});
 var tC;
 (function(e) {
-	e.VAR_BINARY = "VAR_BINARY", e.GEOMETRIES = "GEOMETRIES", e.PARTS = "PARTS", e.RINGS = "RINGS", e.TRIANGLES = "TRIANGLES", e.SYMBOL = "SYMBOL", e.DICTIONARY = "DICTIONARY";
+	e.VERTEX = "VERTEX", e.INDEX = "INDEX", e.STRING = "STRING", e.KEY = "KEY";
 })(tC ||= {});
-var nC = [
-	QS.PRESENT,
-	QS.DATA,
-	QS.OFFSET,
-	QS.LENGTH
-], rC = [
-	mx.NONE,
-	mx.DELTA,
-	mx.COMPONENTWISE_DELTA,
-	mx.RLE,
-	mx.MORTON
+var nC;
+(function(e) {
+	e.VAR_BINARY = "VAR_BINARY", e.GEOMETRIES = "GEOMETRIES", e.PARTS = "PARTS", e.RINGS = "RINGS", e.TRIANGLES = "TRIANGLES", e.SYMBOL = "SYMBOL", e.DICTIONARY = "DICTIONARY";
+})(nC ||= {});
+var rC = [
+	$S.PRESENT,
+	$S.DATA,
+	$S.OFFSET,
+	$S.LENGTH
 ], iC = [
 	hx.NONE,
-	hx.FAST_PFOR,
-	hx.VARINT
+	hx.DELTA,
+	hx.COMPONENTWISE_DELTA,
+	hx.RLE,
+	hx.MORTON
 ], aC = [
-	$S.NONE,
-	$S.SINGLE,
-	$S.SHARED,
-	$S.VERTEX,
-	$S.MORTON,
-	$S.FSST
+	gx.NONE,
+	gx.FAST_PFOR,
+	gx.VARINT
 ], oC = [
+	eC.NONE,
+	eC.SINGLE,
+	eC.SHARED,
 	eC.VERTEX,
-	eC.INDEX,
-	eC.STRING,
-	eC.KEY
+	eC.MORTON,
+	eC.FSST
 ], sC = [
-	tC.VAR_BINARY,
-	tC.GEOMETRIES,
-	tC.PARTS,
-	tC.RINGS,
-	tC.TRIANGLES,
-	tC.SYMBOL,
-	tC.DICTIONARY
+	tC.VERTEX,
+	tC.INDEX,
+	tC.STRING,
+	tC.KEY
+], cC = [
+	nC.VAR_BINARY,
+	nC.GEOMETRIES,
+	nC.PARTS,
+	nC.RINGS,
+	nC.TRIANGLES,
+	nC.SYMBOL,
+	nC.DICTIONARY
 ];
-function cC(e, t) {
-	let n = dC(e, t);
-	return n.logicalLevelTechnique1 === mx.MORTON ? lC(n, e, t) : (mx.RLE === n.logicalLevelTechnique1 || mx.RLE === n.logicalLevelTechnique2) && hx.NONE !== n.physicalLevelTechnique ? uC(n, e, t) : n;
+function lC(e, t) {
+	let n = fC(e, t);
+	return n.logicalLevelTechnique1 === hx.MORTON ? uC(n, e, t) : (hx.RLE === n.logicalLevelTechnique1 || hx.RLE === n.logicalLevelTechnique2) && gx.NONE !== n.physicalLevelTechnique ? dC(n, e, t) : n;
 }
-function lC(e, t, n) {
-	let r = lS(t, n, 2);
+function uC(e, t, n) {
+	let r = uS(t, n, 2);
 	return {
 		physicalStreamType: e.physicalStreamType,
 		logicalStreamType: e.logicalStreamType,
@@ -21187,8 +21187,8 @@ function lC(e, t, n) {
 		coordinateShift: r[1]
 	};
 }
-function uC(e, t, n) {
-	let r = lS(t, n, 2);
+function dC(e, t, n) {
+	let r = uS(t, n, 2);
 	return {
 		physicalStreamType: e.physicalStreamType,
 		logicalStreamType: e.logicalStreamType,
@@ -21202,21 +21202,21 @@ function uC(e, t, n) {
 		numRleValues: r[1]
 	};
 }
-function dC(e, t) {
-	let n = e[t.get()], r = nC[n >> 4], i = {};
+function fC(e, t) {
+	let n = e[t.get()], r = rC[n >> 4], i = {};
 	switch (r) {
-		case QS.DATA:
-			i = { dictionaryType: aC[n & 15] };
+		case $S.DATA:
+			i = { dictionaryType: oC[n & 15] };
 			break;
-		case QS.OFFSET:
-			i = { offsetType: oC[n & 15] };
+		case $S.OFFSET:
+			i = { offsetType: sC[n & 15] };
 			break;
-		case QS.LENGTH: i = { lengthType: sC[n & 15] };
+		case $S.LENGTH: i = { lengthType: cC[n & 15] };
 	}
 	t.increment();
-	let a = e[t.get()], o = rC[a >> 5], s = rC[a >> 2 & 7], c = iC[a & 3];
+	let a = e[t.get()], o = iC[a >> 5], s = iC[a >> 2 & 7], c = aC[a & 3];
 	t.increment();
-	let l = lS(e, t, 2), u = l[0], d = l[1];
+	let l = uS(e, t, 2), u = l[0], d = l[1];
 	return {
 		physicalStreamType: r,
 		logicalStreamType: i,
@@ -21228,11 +21228,11 @@ function dC(e, t) {
 		decompressedCount: u
 	};
 }
-var fC;
+var pC;
 (function(e) {
 	e[e.FLAT = 0] = "FLAT", e[e.CONST = 1] = "CONST", e[e.SEQUENCE = 2] = "SEQUENCE", e[e.DICTIONARY = 3] = "DICTIONARY", e[e.FSST_DICTIONARY = 4] = "FSST_DICTIONARY";
-})(fC ||= {});
-var pC = class {
+})(pC ||= {});
+var mC = class {
 	constructor(e, t) {
 		this.values = e, this._size = t;
 	}
@@ -21255,32 +21255,32 @@ var pC = class {
 		return this.values;
 	}
 };
-function mC(e, t, n) {
+function hC(e, t, n) {
 	if (!t) return e;
 	let r = t.size(), i = e.constructor, a = new i(r), o = 0;
 	for (let i = 0; i < r; i++) a[i] = t.get(i) ? e[o++] : n;
 	return a;
 }
-function hC(e, t, n) {
+function gC(e, t, n) {
 	if (!n) return e;
-	let r = n.size(), i = new pC(e, t), a = new pC(new Uint8Array(Math.ceil(r / 8)), r), o = 0;
+	let r = n.size(), i = new mC(e, t), a = new mC(new Uint8Array(Math.ceil(r / 8)), r), o = 0;
 	for (let e = 0; e < r; e++) {
 		let t = n.get(e) ? i.get(o++) : !1;
 		a.set(e, t);
 	}
 	return a.getBuffer();
 }
-function gC(e, t, n) {
+function _C(e, t, n) {
 	for (let r = 0; r < e; r++) {
-		let e = cC(t, n);
+		let e = lC(t, n);
 		n.add(e.byteLength);
 	}
 }
-function _C(e, t, n, r, i) {
-	let a = vC(e, Math.ceil(t / 8), n, r);
-	return i ? hC(a, t, i) : a;
+function vC(e, t, n, r, i) {
+	let a = yC(e, Math.ceil(t / 8), n, r);
+	return i ? gC(a, t, i) : a;
 }
-function vC(e, t, n, r) {
+function yC(e, t, n, r) {
 	let i = new Uint8Array(t), a = 0, o = r.get() + n;
 	for (; a < t && !(r.get() >= o);) {
 		let n = e[r.increment()];
@@ -21294,29 +21294,29 @@ function vC(e, t, n, r) {
 	}
 	return r.set(o), i;
 }
-function yC(e, t, n, r) {
-	let i = t.get(), a = i + n * Float32Array.BYTES_PER_ELEMENT, o = new Uint8Array(e.subarray(i, a)).buffer, s = new Float32Array(o);
-	return t.set(a), r ? mC(s, r, 0) : s;
-}
 function bC(e, t, n, r) {
-	let i = t.get(), a = i + n * Float64Array.BYTES_PER_ELEMENT, o = new Uint8Array(e.subarray(i, a)).buffer, s = new Float64Array(o);
-	return t.set(a), r ? mC(s, r, 0) : s;
+	let i = t.get(), a = i + n * Float32Array.BYTES_PER_ELEMENT, o = new Uint8Array(e.subarray(i, a)).buffer, s = new Float32Array(o);
+	return t.set(a), r ? hC(s, r, 0) : s;
 }
-function xC(e, t, n) {
+function xC(e, t, n, r) {
+	let i = t.get(), a = i + n * Float64Array.BYTES_PER_ELEMENT, o = new Uint8Array(e.subarray(i, a)).buffer, s = new Float64Array(o);
+	return t.set(a), r ? hC(s, r, 0) : s;
+}
+function SC(e, t, n) {
 	let r = t.get(), i = n * Uint32Array.BYTES_PER_ELEMENT, a = new DataView(e.buffer, e.byteOffset, e.byteLength), o = new Uint32Array(n);
 	for (let e = 0; e < n; e++) o[e] = a.getUint32(r + e * Uint32Array.BYTES_PER_ELEMENT, !0);
 	return t.add(i), o;
 }
-function SC(e, t, n) {
+function CC(e, t, n) {
 	let r = t.get(), i = n * BigUint64Array.BYTES_PER_ELEMENT, a = new DataView(e.buffer, e.byteOffset, e.byteLength), o = new BigUint64Array(n);
 	for (let e = 0; e < n; e++) o[e] = a.getBigUint64(r + e * BigUint64Array.BYTES_PER_ELEMENT, !0);
 	return t.add(i), o;
 }
-var CC = new TextDecoder();
-function wC(e, t, n) {
-	return n - t >= 12 ? CC.decode(e.subarray(t, n)) : TC(e, t, n);
-}
+var wC = new TextDecoder();
 function TC(e, t, n) {
+	return n - t >= 12 ? wC.decode(e.subarray(t, n)) : EC(e, t, n);
+}
+function EC(e, t, n) {
 	let r = "", i = t;
 	for (; i < n;) {
 		let t = e[i], a = null, o = t > 239 ? 4 : t > 223 ? 3 : t > 191 ? 2 : 1;
@@ -21326,220 +21326,220 @@ function TC(e, t, n) {
 	}
 	return r;
 }
-function EC(e, t, n, r, i) {
-	return VC(kC(e, t, n), n, r, i);
-}
 function DC(e, t, n, r, i) {
-	return HC(kC(e, t, n), n, r, i);
+	return HC(AC(e, t, n), n, r, i);
 }
-function OC(e, t, n) {
-	return KC(kC(e, t, n), n);
+function OC(e, t, n, r, i) {
+	return UC(AC(e, t, n), n, r, i);
 }
 function kC(e, t, n) {
-	let r = n.physicalLevelTechnique;
-	switch (r) {
-		case hx.FAST_PFOR: return hS(e, n.numValues, n.byteLength, t);
-		case hx.VARINT: return lS(e, t, n.numValues);
-		case hx.NONE: return xC(e, t, n.numValues);
-		default: throw Error(`Specified physicalLevelTechnique ${r} is not supported (yet).`);
-	}
+	return qC(AC(e, t, n), n);
 }
 function AC(e, t, n) {
 	let r = n.physicalLevelTechnique;
 	switch (r) {
-		case hx.VARINT: return uS(e, t, n.numValues);
-		case hx.NONE: return SC(e, t, n.numValues);
+		case gx.FAST_PFOR: return gS(e, n.numValues, n.byteLength, t);
+		case gx.VARINT: return uS(e, t, n.numValues);
+		case gx.NONE: return SC(e, t, n.numValues);
 		default: throw Error(`Specified physicalLevelTechnique ${r} is not supported (yet).`);
 	}
 }
 function jC(e, t, n) {
-	let r = kC(e, t, n);
-	return r.length === 1 ? _S(r[0]) : qS(r);
+	let r = n.physicalLevelTechnique;
+	switch (r) {
+		case gx.VARINT: return dS(e, t, n.numValues);
+		case gx.NONE: return CC(e, t, n.numValues);
+		default: throw Error(`Specified physicalLevelTechnique ${r} is not supported (yet).`);
+	}
 }
 function MC(e, t, n) {
-	let r = kC(e, t, n);
-	return r.length === 1 ? n.logicalLevelTechnique1 === mx.DELTA ? _S(r[0]) : r[0] : KS(r);
+	let r = AC(e, t, n);
+	return r.length === 1 ? vS(r[0]) : JS(r);
 }
 function NC(e, t, n) {
-	return JS(kC(e, t, n));
+	let r = AC(e, t, n);
+	return r.length === 1 ? n.logicalLevelTechnique1 === hx.DELTA ? vS(r[0]) : r[0] : qS(r);
 }
 function PC(e, t, n) {
-	return ZS(uS(e, t, n.numValues));
+	return YS(AC(e, t, n));
 }
-function FC(e, t, n, r) {
-	return UC(AC(e, t, n), n, r);
+function FC(e, t, n) {
+	return QS(dS(e, t, n.numValues));
 }
 function IC(e, t, n, r) {
-	return WC(AC(e, t, n), n, r);
+	return WC(jC(e, t, n), n, r);
 }
 function LC(e, t, n, r) {
-	let i = RC(e, t, n, !1);
-	return r ? mC(i, r, 0) : i;
+	return GC(jC(e, t, n), n, r);
 }
 function RC(e, t, n, r) {
-	if (n.physicalLevelTechnique === hx.VARINT) return GC(fS(e, t, n.numValues), n, r);
-	let i = AC(e, t, n), a = r ? UC(i, n) : WC(i, n);
+	let i = zC(e, t, n, !1);
+	return r ? hC(i, r, 0) : i;
+}
+function zC(e, t, n, r) {
+	if (n.physicalLevelTechnique === gx.VARINT) return KC(pS(e, t, n.numValues), n, r);
+	let i = jC(e, t, n), a = r ? WC(i, n) : GC(i, n);
 	return Float64Array.from(a, Number);
 }
-function zC(e, t, n) {
-	let r = AC(e, t, n);
-	return r.length === 1 ? vS(r[0]) : XS(r);
-}
 function BC(e, t, n) {
-	let r = AC(e, t, n);
-	return r.length === 1 ? n.logicalLevelTechnique1 === mx.DELTA ? vS(r[0]) : r[0] : YS(r);
+	let r = jC(e, t, n);
+	return r.length === 1 ? yS(r[0]) : ZS(r);
 }
-function VC(e, t, n, r) {
-	let i;
-	switch (t.logicalLevelTechnique1) {
-		case mx.DELTA:
-			if (t.logicalLevelTechnique2 === mx.RLE) {
-				let n = t;
-				if (!r) return BS(e, n.runs, n.numRleValues);
-				e = CS(e, n.runs, n.numRleValues), i = ES(e);
-			} else i = ES(e);
-			break;
-		case mx.RLE:
-			i = kS(e, t.runs, t.numRleValues);
-			break;
-		case mx.MORTON:
-			MS(e), i = new Int32Array(e);
-			break;
-		case mx.COMPONENTWISE_DELTA:
-			if (n && !r) return FS(e, n.scale, n.min, n.max);
-			i = PS(e);
-			break;
-		case mx.NONE:
-			i = bS(e);
-			break;
-		default: throw Error(`The specified Logical level technique is not supported: ${t.logicalLevelTechnique1}`);
-	}
-	return r ? mC(i, r, 0) : i;
+function VC(e, t, n) {
+	let r = jC(e, t, n);
+	return r.length === 1 ? n.logicalLevelTechnique1 === hx.DELTA ? yS(r[0]) : r[0] : XS(r);
 }
 function HC(e, t, n, r) {
 	let i;
 	switch (t.logicalLevelTechnique1) {
-		case mx.DELTA:
-			if (t.logicalLevelTechnique2 === mx.RLE) {
+		case hx.DELTA:
+			if (t.logicalLevelTechnique2 === hx.RLE) {
 				let n = t;
-				i = HS(CS(e, n.runs, n.numRleValues));
-			} else i = HS(e);
+				if (!r) return VS(e, n.runs, n.numRleValues);
+				e = wS(e, n.runs, n.numRleValues), i = DS(e);
+			} else i = DS(e);
 			break;
-		case mx.RLE:
-			i = CS(e, t.runs, t.numRleValues);
+		case hx.RLE:
+			i = AS(e, t.runs, t.numRleValues);
 			break;
-		case mx.MORTON:
-			MS(e), i = e;
+		case hx.MORTON:
+			NS(e), i = new Int32Array(e);
 			break;
-		case mx.COMPONENTWISE_DELTA:
-			i = n && !r ? GS(e, n.scale, n.min, n.max) : WS(e);
+		case hx.COMPONENTWISE_DELTA:
+			if (n && !r) return IS(e, n.scale, n.min, n.max);
+			i = FS(e);
 			break;
-		case mx.NONE:
+		case hx.NONE:
+			i = xS(e);
+			break;
+		default: throw Error(`The specified Logical level technique is not supported: ${t.logicalLevelTechnique1}`);
+	}
+	return r ? hC(i, r, 0) : i;
+}
+function UC(e, t, n, r) {
+	let i;
+	switch (t.logicalLevelTechnique1) {
+		case hx.DELTA:
+			if (t.logicalLevelTechnique2 === hx.RLE) {
+				let n = t;
+				i = US(wS(e, n.runs, n.numRleValues));
+			} else i = US(e);
+			break;
+		case hx.RLE:
+			i = wS(e, t.runs, t.numRleValues);
+			break;
+		case hx.MORTON:
+			NS(e), i = e;
+			break;
+		case hx.COMPONENTWISE_DELTA:
+			i = n && !r ? KS(e, n.scale, n.min, n.max) : GS(e);
+			break;
+		case hx.NONE:
 			i = e;
 			break;
 		default: throw Error(`The specified Logical level technique is not supported: ${t.logicalLevelTechnique1}`);
 	}
-	return r ? mC(i, r, 0) : i;
-}
-function UC(e, t, n) {
-	let r;
-	switch (t.logicalLevelTechnique1) {
-		case mx.DELTA:
-			if (t.logicalLevelTechnique2 === mx.RLE) {
-				let i = t;
-				if (!n) return VS(e, i.runs, i.numRleValues);
-				e = wS(e, i.runs, i.numRleValues), r = DS(e);
-			} else r = DS(e);
-			break;
-		case mx.RLE:
-			r = AS(e, t.runs, t.numRleValues);
-			break;
-		case mx.NONE:
-			r = xS(e);
-			break;
-		default: throw Error(`The specified Logical level technique is not supported: ${t.logicalLevelTechnique1}`);
-	}
-	return n ? mC(r, n, 0n) : r;
+	return r ? hC(i, r, 0) : i;
 }
 function WC(e, t, n) {
 	let r;
 	switch (t.logicalLevelTechnique1) {
-		case mx.DELTA:
-			if (t.logicalLevelTechnique2 === mx.RLE) {
+		case hx.DELTA:
+			if (t.logicalLevelTechnique2 === hx.RLE) {
+				let i = t;
+				if (!n) return HS(e, i.runs, i.numRleValues);
+				e = TS(e, i.runs, i.numRleValues), r = OS(e);
+			} else r = OS(e);
+			break;
+		case hx.RLE:
+			r = jS(e, t.runs, t.numRleValues);
+			break;
+		case hx.NONE:
+			r = SS(e);
+			break;
+		default: throw Error(`The specified Logical level technique is not supported: ${t.logicalLevelTechnique1}`);
+	}
+	return n ? hC(r, n, 0n) : r;
+}
+function GC(e, t, n) {
+	let r;
+	switch (t.logicalLevelTechnique1) {
+		case hx.DELTA:
+			if (t.logicalLevelTechnique2 === hx.RLE) {
 				let n = t;
-				r = US(wS(e, n.runs, n.numRleValues));
-			} else r = US(e);
+				r = WS(TS(e, n.runs, n.numRleValues));
+			} else r = WS(e);
 			break;
-		case mx.RLE:
-			r = wS(e, t.runs, t.numRleValues);
+		case hx.RLE:
+			r = TS(e, t.runs, t.numRleValues);
 			break;
-		case mx.NONE:
+		case hx.NONE:
 			r = e;
 			break;
 		default: throw Error(`The specified Logical level technique is not supported: ${t.logicalLevelTechnique1}`);
 	}
-	return n ? mC(r, n, 0n) : r;
+	return n ? hC(r, n, 0n) : r;
 }
-function GC(e, t, n) {
+function KC(e, t, n) {
 	switch (t.logicalLevelTechnique1) {
-		case mx.DELTA:
-			if (t.logicalLevelTechnique2 === mx.RLE) {
+		case hx.DELTA:
+			if (t.logicalLevelTechnique2 === hx.RLE) {
 				let n = t;
-				e = TS(e, n.runs, n.numRleValues);
+				e = ES(e, n.runs, n.numRleValues);
 			}
-			return OS(e), e;
-		case mx.RLE: return YC(e, t, n);
-		case mx.NONE: return n && SS(e), e;
+			return kS(e), e;
+		case hx.RLE: return XC(e, t, n);
+		case hx.NONE: return n && CS(e), e;
 		default: throw Error(`The specified Logical level technique is not supported: ${t.logicalLevelTechnique1}`);
 	}
 }
-function KC(e, t) {
-	if (t.logicalLevelTechnique1 === mx.DELTA && t.logicalLevelTechnique2 === mx.NONE) return LS(e);
-	if (t.logicalLevelTechnique1 === mx.RLE && t.logicalLevelTechnique2 === mx.NONE) {
+function qC(e, t) {
+	if (t.logicalLevelTechnique1 === hx.DELTA && t.logicalLevelTechnique2 === hx.NONE) return RS(e);
+	if (t.logicalLevelTechnique1 === hx.RLE && t.logicalLevelTechnique2 === hx.NONE) {
 		let n = t;
-		return zS(e, n.runs, n.numRleValues);
+		return BS(e, n.runs, n.numRleValues);
 	}
-	if (t.logicalLevelTechnique1 === mx.NONE && t.logicalLevelTechnique2 === mx.NONE) {
-		NS(e);
+	if (t.logicalLevelTechnique1 === hx.NONE && t.logicalLevelTechnique2 === hx.NONE) {
+		PS(e);
 		let n = new Uint32Array(t.numValues + 1);
 		return n[0] = 0, n.set(e, 1), n;
 	}
-	if (t.logicalLevelTechnique1 === mx.DELTA && t.logicalLevelTechnique2 === mx.RLE) {
-		let n = t, r = RS(e, n.runs, n.numRleValues);
-		return MS(r), new Uint32Array(r);
+	if (t.logicalLevelTechnique1 === hx.DELTA && t.logicalLevelTechnique2 === hx.RLE) {
+		let n = t, r = zS(e, n.runs, n.numRleValues);
+		return NS(r), new Uint32Array(r);
 	}
 	throw Error("Only delta encoding is supported for transforming length to offset streams yet.");
 }
-function qC(e, t, n, r, i = "int32") {
+function JC(e, t, n, r, i = "int32") {
 	let a = e.logicalLevelTechnique1;
-	if (a === mx.RLE) return e.runs === 1 ? fC.CONST : fC.FLAT;
-	if (a !== mx.DELTA || e.logicalLevelTechnique2 !== mx.RLE) return e.numValues === 1 ? fC.CONST : fC.FLAT;
-	let o = t instanceof pC ? t.size() : t, s = e;
-	if (s.numRleValues !== o) return fC.FLAT;
-	if (s.runs === 1) return fC.SEQUENCE;
-	if (s.runs !== 2) return e.numValues === 1 ? fC.CONST : fC.FLAT;
+	if (a === hx.RLE) return e.runs === 1 ? pC.CONST : pC.FLAT;
+	if (a !== hx.DELTA || e.logicalLevelTechnique2 !== hx.RLE) return e.numValues === 1 ? pC.CONST : pC.FLAT;
+	let o = t instanceof mC ? t.size() : t, s = e;
+	if (s.numRleValues !== o) return pC.FLAT;
+	if (s.runs === 1) return pC.SEQUENCE;
+	if (s.runs !== 2) return e.numValues === 1 ? pC.CONST : pC.FLAT;
 	let c = r.get();
-	if (e.physicalLevelTechnique === hx.VARINT) return JC(n, r, i) ? fC.SEQUENCE : e.numValues === 1 ? fC.CONST : fC.FLAT;
+	if (e.physicalLevelTechnique === gx.VARINT) return YC(n, r, i) ? pC.SEQUENCE : e.numValues === 1 ? pC.CONST : pC.FLAT;
 	let l = r.get(), u = new Int32Array(n.buffer, n.byteOffset + l, 4);
-	return r.set(c), u[2] === 2 && u[3] === 2 ? fC.SEQUENCE : e.numValues === 1 ? fC.CONST : fC.FLAT;
-}
-function JC(e, t, n) {
-	let r = new px(t.get());
-	if (n === "int64") {
-		let t = uS(e, r, 4);
-		return t[2] === 2n && t[3] === 2n;
-	}
-	let i = lS(e, r, 4);
-	return i[2] === 2 && i[3] === 2;
+	return r.set(c), u[2] === 2 && u[3] === 2 ? pC.SEQUENCE : e.numValues === 1 ? pC.CONST : pC.FLAT;
 }
 function YC(e, t, n) {
-	return n ? jS(e, t.runs, t.numRleValues) : TS(e, t.runs, t.numRleValues);
+	let r = new mx(t.get());
+	if (n === "int64") {
+		let t = dS(e, r, 4);
+		return t[2] === 2n && t[3] === 2n;
+	}
+	let i = uS(e, r, 4);
+	return i[2] === 2 && i[3] === 2;
 }
-var XC = class extends nx {
+function XC(e, t, n) {
+	return n ? MS(e, t.runs, t.numRleValues) : ES(e, t.runs, t.numRleValues);
+}
+var ZC = class extends rx {
 	getValueFromBuffer(e) {
 		return this.dataBuffer[e];
 	}
-}, ZC = class extends ax {
+}, QC = class extends ox {
 	constructor(e, t, n, r, i) {
 		super(e, i ? BigInt64Array.of(t) : BigUint64Array.of(t), n, r);
 	}
@@ -21547,40 +21547,40 @@ var XC = class extends nx {
 		return this.dataBuffer[0] + BigInt(e) * this.delta;
 	}
 };
-function QC(e, t, n) {
+function $C(e, t, n) {
 	return {
-		x: $C(e, t) - n,
-		y: $C(e >> 1, t) - n
+		x: ew(e, t) - n,
+		y: ew(e >> 1, t) - n
 	};
 }
-function $C(e, t) {
+function ew(e, t) {
 	let n = 0;
 	for (let r = 0; r < t; r++) n |= (e & 1 << 2 * r) >> r;
 	return n;
 }
-var ew;
-(function(e) {
-	e[e.POINT = 0] = "POINT", e[e.LINESTRING = 1] = "LINESTRING", e[e.POLYGON = 2] = "POLYGON", e[e.MULTIPOINT = 3] = "MULTIPOINT", e[e.MULTILINESTRING = 4] = "MULTILINESTRING", e[e.MULTIPOLYGON = 5] = "MULTIPOLYGON";
-})(ew ||= {});
 var tw;
 (function(e) {
-	e[e.POINT = 0] = "POINT", e[e.LINESTRING = 1] = "LINESTRING", e[e.POLYGON = 2] = "POLYGON";
+	e[e.POINT = 0] = "POINT", e[e.LINESTRING = 1] = "LINESTRING", e[e.POLYGON = 2] = "POLYGON", e[e.MULTIPOINT = 3] = "MULTIPOINT", e[e.MULTILINESTRING = 4] = "MULTILINESTRING", e[e.MULTIPOLYGON = 5] = "MULTIPOLYGON";
 })(tw ||= {});
 var nw;
 (function(e) {
-	e[e.MORTON = 0] = "MORTON", e[e.VEC_2 = 1] = "VEC_2", e[e.VEC_3 = 2] = "VEC_3";
+	e[e.POINT = 0] = "POINT", e[e.LINESTRING = 1] = "LINESTRING", e[e.POLYGON = 2] = "POLYGON";
 })(nw ||= {});
-function rw(e) {
+var rw;
+(function(e) {
+	e[e.MORTON = 0] = "MORTON", e[e.VEC_2 = 1] = "VEC_2", e[e.VEC_3 = 2] = "VEC_3";
+})(rw ||= {});
+function iw(e) {
 	let t = Array(e.numGeometries), n = 1, r = 1, i = 1, a = 0, o = 0, s = 0, c = e.mortonSettings, l = e.topologyVector, u = l.geometryOffsets, d = l.partOffsets, f = l.ringOffsets, m = e.vertexOffsets, h = !m || m.length === 0, g = e.containsPolygonGeometry(), _ = e.vertexBuffer;
 	for (let l = 0; l < e.numGeometries; l++) {
 		let v = e.geometryType(l);
 		switch (v) {
-			case ew.POINT:
+			case tw.POINT:
 				{
 					let l, g;
 					if (h) l = _[o++], g = _[o++];
-					else if (e.vertexBufferType === nw.MORTON) {
-						let e = _[m[s++]], t = QC(e, c.numBits, c.coordinateShift);
+					else if (e.vertexBufferType === rw.MORTON) {
+						let e = _[m[s++]], t = $C(e, c.numBits, c.coordinateShift);
 						l = t.x, g = t.y;
 					} else {
 						let e = m[s++] * 2;
@@ -21589,7 +21589,7 @@ function rw(e) {
 					t[a++] = [[new p(l, g)]], u && i++, d && n++, f && r++;
 				}
 				break;
-			case ew.MULTIPOINT:
+			case tw.MULTIPOINT:
 				{
 					let l = u[i] - u[i - 1];
 					i++;
@@ -21600,46 +21600,46 @@ function rw(e) {
 							let t = _[o++], n = _[o++];
 							d[e] = new p(t, n);
 						}
-					} else d = iw(e.vertexBufferType, _, m, s, l, !1, c), s += l;
+					} else d = aw(e.vertexBufferType, _, m, s, l, !1, c), s += l;
 					t[a++] = d.map((e) => [e]), n += l, r += l;
 				}
 				break;
-			case ew.LINESTRING:
+			case tw.LINESTRING:
 				{
 					let l;
 					g ? (l = f[r] - f[r - 1], r++) : l = d[n] - d[n - 1], n++;
 					let p;
-					h ? (p = aw(_, o, l, !1), o += l * 2) : (p = iw(e.vertexBufferType, _, m, s, l, !1, c), s += l), t[a++] = [p], u && i++;
+					h ? (p = ow(_, o, l, !1), o += l * 2) : (p = aw(e.vertexBufferType, _, m, s, l, !1, c), s += l), t[a++] = [p], u && i++;
 				}
 				break;
-			case ew.POLYGON:
+			case tw.POLYGON:
 				{
 					let l = d[n] - d[n - 1];
 					n++;
 					let p = Array(l - 1), g, v = f[r] - f[r - 1];
 					if (r++, h) {
-						g = aw(_, o, v, !0), o += v * 2;
-						for (let e = 0; e < p.length; e++) v = f[r] - f[r - 1], r++, p[e] = aw(_, o, v, !0), o += v * 2;
+						g = ow(_, o, v, !0), o += v * 2;
+						for (let e = 0; e < p.length; e++) v = f[r] - f[r - 1], r++, p[e] = ow(_, o, v, !0), o += v * 2;
 					} else {
-						g = iw(e.vertexBufferType, _, m, s, v, !0, c), s += v;
-						for (let t = 0; t < p.length; t++) v = f[r] - f[r - 1], r++, p[t] = iw(e.vertexBufferType, _, m, s, v, !0, c), s += v;
+						g = aw(e.vertexBufferType, _, m, s, v, !0, c), s += v;
+						for (let t = 0; t < p.length; t++) v = f[r] - f[r - 1], r++, p[t] = aw(e.vertexBufferType, _, m, s, v, !0, c), s += v;
 					}
 					t[a++] = [g].concat(p), u && i++;
 				}
 				break;
-			case ew.MULTILINESTRING:
+			case tw.MULTILINESTRING:
 				{
 					let l = u[i] - u[i - 1];
 					i++;
 					let p = Array(l);
 					for (let t = 0; t < l; t++) {
 						let i;
-						g ? (i = f[r] - f[r - 1], r++) : i = d[n] - d[n - 1], n++, h ? (p[t] = aw(_, o, i, !1), o += i * 2) : (p[t] = iw(e.vertexBufferType, _, m, s, i, !1, c), s += i);
+						g ? (i = f[r] - f[r - 1], r++) : i = d[n] - d[n - 1], n++, h ? (p[t] = ow(_, o, i, !1), o += i * 2) : (p[t] = aw(e.vertexBufferType, _, m, s, i, !1, c), s += i);
 					}
 					t[a++] = p;
 				}
 				break;
-			case ew.MULTIPOLYGON:
+			case tw.MULTIPOLYGON:
 				{
 					let l = u[i] - u[i - 1];
 					i++;
@@ -21648,10 +21648,10 @@ function rw(e) {
 						let i = d[n] - d[n - 1];
 						n++;
 						let a, l = Array(i - 1), u = f[r] - f[r - 1];
-						r++, h ? (a = aw(_, o, u, !0), o += u * 2) : (a = iw(e.vertexBufferType, _, m, s, u, !0, c), s += u);
+						r++, h ? (a = ow(_, o, u, !0), o += u * 2) : (a = aw(e.vertexBufferType, _, m, s, u, !0, c), s += u);
 						for (let t = 0; t < l.length; t++) {
 							let n = f[r] - f[r - 1];
-							r++, h ? (l[t] = aw(_, o, n, !0), o += n * 2) : (l[t] = iw(e.vertexBufferType, _, m, s, n, !0, c), s += n);
+							r++, h ? (l[t] = ow(_, o, n, !0), o += n * 2) : (l[t] = aw(e.vertexBufferType, _, m, s, n, !0, c), s += n);
 						}
 						p[t] = [a].concat(l);
 					}
@@ -21663,10 +21663,10 @@ function rw(e) {
 	}
 	return t;
 }
-function iw(e, t, n, r, i, a, o) {
-	return e === nw.MORTON ? sw(t, n, r, i, a, o) : ow(t, n, r, i, a);
+function aw(e, t, n, r, i, a, o) {
+	return e === rw.MORTON ? cw(t, n, r, i, a, o) : sw(t, n, r, i, a);
 }
-function aw(e, t, n, r) {
+function ow(e, t, n, r) {
 	let i = Array(r ? n + 1 : n);
 	for (let r = 0; r < n * 2; r += 2) {
 		let n = e[t + r], a = e[t + r + 1];
@@ -21674,7 +21674,7 @@ function aw(e, t, n, r) {
 	}
 	return r && (i[i.length - 1] = i[0]), i;
 }
-function ow(e, t, n, r, i) {
+function sw(e, t, n, r, i) {
 	let a = Array(i ? r + 1 : r);
 	for (let i = 0; i < r * 2; i += 2) {
 		let r = t[n + i / 2] * 2, o = e[r], s = e[r + 1];
@@ -21682,15 +21682,15 @@ function ow(e, t, n, r, i) {
 	}
 	return i && (a[a.length - 1] = a[0]), a;
 }
-function sw(e, t, n, r, i, a) {
+function cw(e, t, n, r, i, a) {
 	let o = Array(i ? r + 1 : r);
 	for (let i = 0; i < r; i++) {
-		let r = e[t[n + i]], s = QC(r, a.numBits, a.coordinateShift);
+		let r = e[t[n + i]], s = $C(r, a.numBits, a.coordinateShift);
 		o[i] = new p(s.x, s.y);
 	}
 	return i && (o[o.length - 1] = o[0]), o;
 }
-var cw = class {
+var lw = class {
 	constructor(e, t, n, r, i) {
 		this._vertexBufferType = e, this._topologyVector = t, this._vertexOffsets = n, this._vertexBuffer = r, this._mortonSettings = i;
 	}
@@ -21712,26 +21712,26 @@ var cw = class {
 	}
 	getVertex(e) {
 		if (this.vertexOffsets && this.mortonSettings) {
-			let t = this.vertexOffsets[e], n = this.vertexBuffer[t], r = QC(n, this.mortonSettings.numBits, this.mortonSettings.coordinateShift);
+			let t = this.vertexOffsets[e], n = this.vertexBuffer[t], r = $C(n, this.mortonSettings.numBits, this.mortonSettings.coordinateShift);
 			return [r.x, r.y];
 		}
 		let t = this.vertexOffsets ? this.vertexOffsets[e] * 2 : e * 2;
 		return [this.vertexBuffer[t], this.vertexBuffer[t + 1]];
 	}
 	getGeometries() {
-		return rw(this);
+		return iw(this);
 	}
 	get mortonSettings() {
 		return this._mortonSettings;
 	}
 };
-function lw(e, t, n, r, i) {
-	return new dw(e, t, nw.VEC_2, n, r, i);
+function uw(e, t, n, r, i) {
+	return new fw(e, t, rw.VEC_2, n, r, i);
 }
-function uw(e, t, n, r, i, a) {
-	return new dw(e, t, nw.MORTON, n, r, i, a);
+function dw(e, t, n, r, i, a) {
+	return new fw(e, t, rw.MORTON, n, r, i, a);
 }
-var dw = class extends cw {
+var fw = class extends lw {
 	constructor(e, t, n, r, i, a, o) {
 		super(n, r, i, a, o), this._numGeometries = e, this._geometryType = t;
 	}
@@ -21742,19 +21742,19 @@ var dw = class extends cw {
 		return this._numGeometries;
 	}
 	containsPolygonGeometry() {
-		return this._geometryType === ew.POLYGON || this._geometryType === ew.MULTIPOLYGON;
+		return this._geometryType === tw.POLYGON || this._geometryType === tw.MULTIPOLYGON;
 	}
 	containsSingleGeometryType() {
 		return !0;
 	}
 };
-function fw(e, t, n, r) {
-	return new mw(nw.VEC_2, e, t, n, r);
+function pw(e, t, n, r) {
+	return new hw(rw.VEC_2, e, t, n, r);
 }
-function pw(e, t, n, r, i) {
-	return new mw(nw.MORTON, e, t, n, r, i);
+function mw(e, t, n, r, i) {
+	return new hw(rw.MORTON, e, t, n, r, i);
 }
-var mw = class extends cw {
+var hw = class extends lw {
 	constructor(e, t, n, r, i, a) {
 		super(e, n, r, i, a), this._geometryTypes = t;
 	}
@@ -21765,13 +21765,13 @@ var mw = class extends cw {
 		return this._geometryTypes.length;
 	}
 	containsPolygonGeometry() {
-		for (let e = 0; e < this.numGeometries; e++) if (this.geometryType(e) === ew.POLYGON || this.geometryType(e) === ew.MULTIPOLYGON) return !0;
+		for (let e = 0; e < this.numGeometries; e++) if (this.geometryType(e) === tw.POLYGON || this.geometryType(e) === tw.MULTIPOLYGON) return !0;
 		return !1;
 	}
 	containsSingleGeometryType() {
 		return !1;
 	}
-}, hw = class {
+}, gw = class {
 	constructor(e, t, n, r) {
 		this._triangleOffsets = e, this._indexBuffer = t, this._vertexBuffer = n, this._topologyVector = r;
 	}
@@ -21791,16 +21791,16 @@ var mw = class extends cw {
 		if (!this._topologyVector) throw Error("Cannot convert GpuVector to coordinates without topology information");
 		let e = new Uint32Array(this.numGeometries);
 		for (let t = 0; t < this.numGeometries; t++) e[t] = this.geometryType(t);
-		return fw(e, this._topologyVector, void 0, this._vertexBuffer).getGeometries();
+		return pw(e, this._topologyVector, void 0, this._vertexBuffer).getGeometries();
 	}
 	[Symbol.iterator]() {
 		return null;
 	}
 };
-function gw(e, t, n, r, i, a) {
-	return new _w(e, t, n, r, i, a);
+function _w(e, t, n, r, i, a) {
+	return new vw(e, t, n, r, i, a);
 }
-var _w = class extends hw {
+var vw = class extends gw {
 	constructor(e, t, n, r, i, a) {
 		super(n, r, i, a), this._numGeometries = e, this._geometryType = t;
 	}
@@ -21814,10 +21814,10 @@ var _w = class extends hw {
 		return !0;
 	}
 };
-function vw(e, t, n, r, i) {
-	return new yw(e, t, n, r, i);
+function yw(e, t, n, r, i) {
+	return new bw(e, t, n, r, i);
 }
-var yw = class extends hw {
+var bw = class extends gw {
 	constructor(e, t, n, r, i) {
 		super(t, n, r, i), this._geometryTypes = e;
 	}
@@ -21831,118 +21831,118 @@ var yw = class extends hw {
 		return !1;
 	}
 };
-function bw(e, t, n, r, i) {
-	let a = cC(e, n), o = qC(a, r, e, n), s, c, l, u;
-	if (o === fC.CONST) {
-		let o = MC(e, n, a), d, f, p, m;
+function xw(e, t, n, r, i) {
+	let a = lC(e, n), o = JC(a, r, e, n), s, c, l, u;
+	if (o === pC.CONST) {
+		let o = NC(e, n, a), d, f, p, m;
 		for (let r = 0; r < t - 1; r++) {
-			let t = cC(e, n);
+			let t = lC(e, n);
 			switch (t.physicalStreamType) {
-				case QS.LENGTH:
+				case $S.LENGTH:
 					switch (t.logicalStreamType.lengthType) {
-						case tC.GEOMETRIES:
-							d = OC(e, n, t);
+						case nC.GEOMETRIES:
+							d = kC(e, n, t);
 							break;
-						case tC.PARTS:
-							f = OC(e, n, t);
+						case nC.PARTS:
+							f = kC(e, n, t);
 							break;
-						case tC.RINGS:
-							p = OC(e, n, t);
+						case nC.RINGS:
+							p = kC(e, n, t);
 							break;
-						case tC.TRIANGLES: m = OC(e, n, t);
+						case nC.TRIANGLES: m = kC(e, n, t);
 					}
 					break;
-				case QS.OFFSET:
+				case $S.OFFSET:
 					switch (t.logicalStreamType.offsetType) {
-						case eC.VERTEX:
-							s = DC(e, n, t);
+						case tC.VERTEX:
+							s = OC(e, n, t);
 							break;
-						case eC.INDEX: u = DC(e, n, t);
+						case tC.INDEX: u = OC(e, n, t);
 					}
 					break;
-				case QS.DATA: if ($S.VERTEX === t.logicalStreamType.dictionaryType) c = EC(e, n, t, i);
+				case $S.DATA: if (eC.VERTEX === t.logicalStreamType.dictionaryType) c = DC(e, n, t, i);
 				else {
 					let r = t;
 					l = {
 						numBits: r.numBits,
 						coordinateShift: r.coordinateShift
-					}, c = DC(e, n, t, i);
+					}, c = OC(e, n, t, i);
 				}
 			}
 		}
-		return u ? d !== void 0 || f !== void 0 ? gw(r, o, m, u, c, {
+		return u ? d !== void 0 || f !== void 0 ? _w(r, o, m, u, c, {
 			geometryOffsets: d,
 			partOffsets: f,
 			ringOffsets: p
-		}) : gw(r, o, m, u, c) : l === void 0 ? lw(r, o, {
+		}) : _w(r, o, m, u, c) : l === void 0 ? uw(r, o, {
 			geometryOffsets: d,
 			partOffsets: f,
 			ringOffsets: p
-		}, s, c) : uw(r, o, {
+		}, s, c) : dw(r, o, {
 			geometryOffsets: d,
 			partOffsets: f,
 			ringOffsets: p
 		}, s, c, l);
 	}
-	let d = DC(e, n, a), f, p, m, h;
+	let d = OC(e, n, a), f, p, m, h;
 	for (let r = 0; r < t - 1; r++) {
-		let t = cC(e, n);
+		let t = lC(e, n);
 		switch (t.physicalStreamType) {
-			case QS.LENGTH:
+			case $S.LENGTH:
 				switch (t.logicalStreamType.lengthType) {
-					case tC.GEOMETRIES:
-						f = DC(e, n, t);
+					case nC.GEOMETRIES:
+						f = OC(e, n, t);
 						break;
-					case tC.PARTS:
-						p = DC(e, n, t);
+					case nC.PARTS:
+						p = OC(e, n, t);
 						break;
-					case tC.RINGS:
-						m = DC(e, n, t);
+					case nC.RINGS:
+						m = OC(e, n, t);
 						break;
-					case tC.TRIANGLES: h = OC(e, n, t);
+					case nC.TRIANGLES: h = kC(e, n, t);
 				}
 				break;
-			case QS.OFFSET:
+			case $S.OFFSET:
 				switch (t.logicalStreamType.offsetType) {
-					case eC.VERTEX:
-						s = DC(e, n, t);
+					case tC.VERTEX:
+						s = OC(e, n, t);
 						break;
-					case eC.INDEX: u = DC(e, n, t);
+					case tC.INDEX: u = OC(e, n, t);
 				}
 				break;
-			case QS.DATA: if ($S.VERTEX === t.logicalStreamType.dictionaryType) c = EC(e, n, t, i);
+			case $S.DATA: if (eC.VERTEX === t.logicalStreamType.dictionaryType) c = DC(e, n, t, i);
 			else {
 				let r = t;
 				l = {
 					numBits: r.numBits,
 					coordinateShift: r.coordinateShift
-				}, c = DC(e, n, t, i);
+				}, c = OC(e, n, t, i);
 			}
 		}
 	}
 	let g, _, v;
-	return f ? (g = xw(d, f, 2), p && m ? (_ = Sw(d, g, p, !1), v = ww(d, g, _, m)) : p && (_ = Cw(d, g, p))) : p && m ? (_ = xw(d, p, 1), v = Sw(d, _, m, !0)) : p && (_ = xw(d, p, 0)), u && !_ ? vw(d, h, u, c) : u ? vw(d, h, u, c, {
+	return f ? (g = Sw(d, f, 2), p && m ? (_ = Cw(d, g, p, !1), v = Tw(d, g, _, m)) : p && (_ = ww(d, g, p))) : p && m ? (_ = Sw(d, p, 1), v = Cw(d, _, m, !0)) : p && (_ = Sw(d, p, 0)), u && !_ ? yw(d, h, u, c) : u ? yw(d, h, u, c, {
 		geometryOffsets: g,
 		partOffsets: _,
 		ringOffsets: v
-	}) : l === void 0 ? fw(d, {
+	}) : l === void 0 ? pw(d, {
 		geometryOffsets: g,
 		partOffsets: _,
 		ringOffsets: v
-	}, s, c) : pw(d, {
+	}, s, c) : mw(d, {
 		geometryOffsets: g,
 		partOffsets: _,
 		ringOffsets: v
 	}, s, c, l);
 }
-function xw(e, t, n) {
+function Sw(e, t, n) {
 	let r = new Uint32Array(e.length + 1), i = 0;
 	r[0] = i;
 	let a = 0;
 	for (let o = 0; o < e.length; o++) i = r[o + 1] = i + (e[o] > n ? t[a++] : 1);
 	return r;
 }
-function Sw(e, t, n, r) {
+function Cw(e, t, n, r) {
 	let i = new Uint32Array(t[t.length - 1] + 1), a = 0;
 	i[0] = a;
 	let o = 1, s = 0;
@@ -21953,7 +21953,7 @@ function Sw(e, t, n, r) {
 	}
 	return i;
 }
-function Cw(e, t, n) {
+function ww(e, t, n) {
 	let r = new Uint32Array(t[t.length - 1] + 1), i = 0;
 	r[0] = i;
 	let a = 1, o = 0;
@@ -21964,7 +21964,7 @@ function Cw(e, t, n) {
 	}
 	return r;
 }
-function ww(e, t, n, r) {
+function Tw(e, t, n, r) {
 	let i = new Uint32Array(n[n.length - 1] + 1), a = 0;
 	i[0] = a;
 	let o = 1, s = 1, c = 0;
@@ -21979,46 +21979,46 @@ function ww(e, t, n, r) {
 	}
 	return i;
 }
-var Tw = class extends tx {
+var Ew = class extends nx {
 	constructor(e, t, n) {
 		super(e, t.getBuffer(), n), this.dataVector = t;
 	}
 	getValueFromBuffer(e) {
 		return this.dataVector.get(e);
 	}
-}, Ew = class extends nx {
+}, Dw = class extends rx {
 	getValueFromBuffer(e) {
 		return this.dataBuffer[e];
 	}
-}, Dw = class extends tx {
+}, Ow = class extends nx {
 	constructor(e, t, n, r) {
 		super(e, r ? BigInt64Array.of(t) : BigUint64Array.of(t), n);
 	}
 	getValueFromBuffer(e) {
 		return this.dataBuffer[0];
 	}
-}, Ow = class extends tx {
+}, kw = class extends nx {
 	constructor(e, t, n, r) {
 		super(e, n, r), this.offsetBuffer = t;
 	}
-}, kw = class extends Ow {
+}, Aw = class extends kw {
 	constructor(e, t, n, r) {
 		super(e, t, n, r ?? t.length - 1);
 	}
 	getValueFromBuffer(e) {
 		let t = this.offsetBuffer[e], n = this.offsetBuffer[e + 1];
-		return wC(this.dataBuffer, t, n);
+		return TC(this.dataBuffer, t, n);
 	}
-}, Aw = class extends Ow {
+}, jw = class extends kw {
 	constructor(e, t, n, r, i) {
 		super(e, n, r, i ?? t.length), this.indexBuffer = t, this.indexBuffer = t;
 	}
 	getValueFromBuffer(e) {
 		let t = this.indexBuffer[e], n = this.offsetBuffer[t], r = this.offsetBuffer[t + 1];
-		return wC(this.dataBuffer, n, r);
+		return TC(this.dataBuffer, n, r);
 	}
 };
-function jw(e, t) {
+function Mw(e, t) {
 	let n = 0;
 	for (let r = 0; r < t.length; r++) {
 		let i = t[r];
@@ -22026,10 +22026,10 @@ function jw(e, t) {
 	}
 	return n;
 }
-function Mw(e, t, n) {
+function Nw(e, t, n) {
 	let r = new Uint32Array(t.length);
 	for (let e = 1; e < t.length; e++) r[e] = r[e - 1] + t[e - 1];
-	let i = new Uint8Array(jw(t, n)), a = 0;
+	let i = new Uint8Array(Mw(t, n)), a = 0;
 	for (let o = 0; o < n.length; o++) {
 		let s = n[o];
 		if (s === 255) o++, i[a++] = n[o];
@@ -22040,17 +22040,17 @@ function Mw(e, t, n) {
 	}
 	return i;
 }
-var Nw = class extends Ow {
+var Pw = class extends kw {
 	constructor(e, t, n, r, i, a, o, s) {
 		super(e, n, r, o ?? t.length), this.indexBuffer = t, this.symbolOffsetBuffer = i, this.symbolTableBuffer = a, this.sharedDictionaryCache = s;
 	}
 	getValueFromBuffer(e) {
 		this.decodedDictionary ?? (this.decodedDictionary = this.sharedDictionaryCache?.decodedDictionary, this.decodedDictionary ?? (this.decodedDictionary = this.decodeDictionary(), this.sharedDictionaryCache && (this.sharedDictionaryCache.decodedDictionary = this.decodedDictionary)));
 		let t = this.indexBuffer[e], n = this.offsetBuffer[t], r = this.offsetBuffer[t + 1];
-		return wC(this.decodedDictionary, n, r);
+		return TC(this.decodedDictionary, n, r);
 	}
 	decodeDictionary() {
-		return this.symbolLengthBuffer ??= this.offsetToLengthBuffer(this.symbolOffsetBuffer), Mw(this.symbolTableBuffer, this.symbolLengthBuffer, this.dataBuffer);
+		return this.symbolLengthBuffer ??= this.offsetToLengthBuffer(this.symbolOffsetBuffer), Nw(this.symbolTableBuffer, this.symbolLengthBuffer, this.dataBuffer);
 	}
 	offsetToLengthBuffer(e) {
 		let t = new Uint32Array(e.length - 1), n = e[0];
@@ -22061,136 +22061,136 @@ var Nw = class extends Ow {
 		return t;
 	}
 };
-function Pw(e, t, n, r, i) {
+function Fw(e, t, n, r, i) {
 	let a, o, s, c, l, u = i, d, f;
 	for (let e = 0; e < r; e++) {
-		let e = cC(t, n);
+		let e = lC(t, n);
 		switch (e.physicalStreamType) {
-			case QS.PRESENT: {
-				let r = new pC(_C(t, e.numValues, e.byteLength, n), e.numValues);
+			case $S.PRESENT: {
+				let r = new mC(vC(t, e.numValues, e.byteLength, n), e.numValues);
 				u = i ?? r;
 				break;
 			}
-			case QS.OFFSET:
-				o = DC(t, n, e, void 0, u);
+			case $S.OFFSET:
+				o = OC(t, n, e, void 0, u);
 				break;
-			case QS.LENGTH: {
-				let r = OC(t, n, e);
-				tC.DICTIONARY === e.logicalStreamType.lengthType ? a = r : tC.SYMBOL === e.logicalStreamType.lengthType ? c = r : d = r;
+			case $S.LENGTH: {
+				let r = kC(t, n, e);
+				nC.DICTIONARY === e.logicalStreamType.lengthType ? a = r : nC.SYMBOL === e.logicalStreamType.lengthType ? c = r : d = r;
 				break;
 			}
-			case QS.DATA: {
+			case $S.DATA: {
 				let r = t.subarray(n.get(), n.get() + e.byteLength);
 				n.add(e.byteLength);
 				let i = e.logicalStreamType.dictionaryType;
-				$S.FSST === i ? l = r : $S.SINGLE === i || $S.SHARED === i ? s = r : $S.NONE === i && (f = r);
+				eC.FSST === i ? l = r : eC.SINGLE === i || eC.SHARED === i ? s = r : eC.NONE === i && (f = r);
 				break;
 			}
 		}
 	}
-	return Fw(e, l, o, a, s, c, u) ?? Iw(e, s, o, a, u) ?? Lw(e, d, f, o, u);
+	return Iw(e, l, o, a, s, c, u) ?? Lw(e, s, o, a, u) ?? Rw(e, d, f, o, u);
 }
-function Fw(e, t, n, r, i, a, o) {
+function Iw(e, t, n, r, i, a, o) {
 	if (t) {
 		if (!n || !r || !i || !a) throw Error(`Incomplete FSST dictionary string column "${e}"`);
-		return new Nw(e, n, r, i, a, t, o);
-	}
-}
-function Iw(e, t, n, r, i) {
-	if (t) {
-		if (!n || !r) throw Error(`Incomplete dictionary string column "${e}"`);
-		return i ? new Aw(e, n, r, t, i) : new Aw(e, n, r, t);
+		return new Pw(e, n, r, i, a, t, o);
 	}
 }
 function Lw(e, t, n, r, i) {
+	if (t) {
+		if (!n || !r) throw Error(`Incomplete dictionary string column "${e}"`);
+		return i ? new jw(e, n, r, t, i) : new jw(e, n, r, t);
+	}
+}
+function Rw(e, t, n, r, i) {
 	if (t && n) {
-		if (r) return i ? new Aw(e, r, t, n, i) : new Aw(e, r, t, n);
+		if (r) return i ? new jw(e, r, t, n, i) : new jw(e, r, t, n);
 		if (i && i.size() !== t.length - 1) {
 			let r = new Uint32Array(i.size()), a = 0;
 			for (let e = 0; e < i.size(); e++) i.get(e) ? r[e] = a++ : r[e] = 0;
-			return new Aw(e, r, t, n, i);
+			return new jw(e, r, t, n, i);
 		}
-		return i ? new kw(e, t, n, i) : new kw(e, t, n);
+		return i ? new Aw(e, t, n, i) : new Aw(e, t, n);
 	}
 }
-function Rw(e, t, n, r) {
+function zw(e, t, n, r) {
 	let i, a, o, s, c = !1;
 	for (; !c;) {
-		let n = cC(e, t);
+		let n = lC(e, t);
 		switch (n.physicalStreamType) {
-			case QS.LENGTH:
-				tC.DICTIONARY === n.logicalStreamType.lengthType ? i = OC(e, t, n) : o = OC(e, t, n);
+			case $S.LENGTH:
+				nC.DICTIONARY === n.logicalStreamType.lengthType ? i = kC(e, t, n) : o = kC(e, t, n);
 				break;
-			case QS.DATA: $S.SINGLE === n.logicalStreamType.dictionaryType || $S.SHARED === n.logicalStreamType.dictionaryType ? (a = e.subarray(t.get(), t.get() + n.byteLength), c = !0) : s = e.subarray(t.get(), t.get() + n.byteLength), t.add(n.byteLength);
+			case $S.DATA: eC.SINGLE === n.logicalStreamType.dictionaryType || eC.SHARED === n.logicalStreamType.dictionaryType ? (a = e.subarray(t.get(), t.get() + n.byteLength), c = !0) : s = e.subarray(t.get(), t.get() + n.byteLength), t.add(n.byteLength);
 		}
 	}
 	if (n.type !== "complexType") throw Error(`Shared dictionary column ${n.name} must be a complex (struct) column.`);
 	if (!i || !a) throw Error(`Incomplete shared dictionary for column "${n.name}"`);
 	let l = n.complexType.children, u = [], d = s ? {} : void 0, f = 0;
 	for (let c of l) {
-		let l = lS(e, t, 1)[0];
+		let l = uS(e, t, 1)[0];
 		if (l === 0) continue;
 		let p = c.name ? `${n.name}${c.name}` : n.name;
 		if (r && !r.has(p)) {
-			gC(l, e, t);
+			_C(l, e, t);
 			continue;
 		}
-		if (c.type !== "scalarField" || c.scalarField.physicalType !== ux.STRING) throw Error("Currently only scalar string fields are implemented for a struct.");
+		if (c.type !== "scalarField" || c.scalarField.physicalType !== dx.STRING) throw Error("Currently only scalar string fields are implemented for a struct.");
 		if (l > 1 && !c.nullable || l === 1 && c.nullable) throw Error(`The number of streams for the child field ${c.name} does not match its nullability. nullibilty: ${c.nullable}, numStreams: ${l}`);
 		let m;
 		if (c.nullable) {
-			let n = cC(e, t);
-			m = new pC(_C(e, n.numValues, n.byteLength, t), n.numValues);
+			let n = lC(e, t);
+			m = new mC(vC(e, n.numValues, n.byteLength, t), n.numValues);
 		}
-		let h = DC(e, t, cC(e, t), void 0, m);
+		let h = OC(e, t, lC(e, t), void 0, m);
 		if (s) {
 			if (!o) throw Error(`Incomplete shared FSST dictionary for column "${p}"`);
-			u[f++] = new Nw(p, h, i, a, o, s, m, d);
-		} else u[f++] = new Aw(p, h, i, a, m);
+			u[f++] = new Pw(p, h, i, a, o, s, m, d);
+		} else u[f++] = new jw(p, h, i, a, m);
 	}
 	return u;
 }
-var zw = class extends tx {
+var Bw = class extends nx {
 	constructor(e, t, n) {
 		super(e, /* @__PURE__ */ new Uint8Array(), n ?? t.length), this.values = t;
 	}
 	getValueFromBuffer(e) {
 		return this.values[e];
 	}
-}, Bw;
+}, Vw;
 (function(e) {
 	e[e.STRING = 1] = "STRING", e[e.INT32 = 2] = "INT32", e[e.UINT32 = 4] = "UINT32", e[e.INT64 = 8] = "INT64", e[e.UINT64 = 16] = "UINT64", e[e.FLOAT = 32] = "FLOAT", e[e.DOUBLE = 64] = "DOUBLE", e[e.PRESENCE = 128] = "PRESENCE";
-})(Bw ||= {});
-var Vw;
+})(Vw ||= {});
+var Hw;
 (function(e) {
 	e[e.FALSE = 0] = "FALSE", e[e.TRUE = 1] = "TRUE", e[e.START_MAP = 2] = "START_MAP", e[e.START_LIST = 3] = "START_LIST", e[e.COUNT = 4] = "COUNT";
-})(Vw ||= {});
-function Hw(e, t, n, r) {
-	let i = Uw(n);
-	if (r === 0) return i.map((e) => new zw(e, []));
-	let a = Ww(e, t, r), o = (a.presentStream ? a.presentCount : a.lengthStream.length) / i.length, s = [], c = 0, l = 0;
+})(Hw ||= {});
+function Uw(e, t, n, r) {
+	let i = Ww(n);
+	if (r === 0) return i.map((e) => new Bw(e, []));
+	let a = Gw(e, t, r), o = (a.presentStream ? a.presentCount : a.lengthStream.length) / i.length, s = [], c = 0, l = 0;
 	for (let e = 0; e < i.length; e++) {
-		let t = Yw(a, e, o, c, l);
-		s.push(new zw(i[e], t.value, t.nullabilityBuffer)), c = t.countsEnd, l = t.valuesEnd;
+		let t = Xw(a, e, o, c, l);
+		s.push(new Bw(i[e], t.value, t.nullabilityBuffer)), c = t.countsEnd, l = t.valuesEnd;
 	}
 	return s;
 }
-function Uw(e) {
+function Ww(e) {
 	let t = e.type === "complexType" ? e.complexType.children : void 0;
 	return !t || t.length === 0 ? [e.name] : t.map((t) => e.name + (t.name ?? ""));
 }
-function Ww(e, t, n) {
+function Gw(e, t, n) {
 	let r = e[t.get()];
 	t.add(1);
-	let i = DC(e, t, cC(e, t)), a = n - 1, o = [];
-	r & Bw.STRING && (a -= Gw(e, t, o)), a -= Kw(e, t, r, o), a -= qw(e, t, r, o);
+	let i = OC(e, t, lC(e, t)), a = n - 1, o = [];
+	r & Vw.STRING && (a -= Kw(e, t, o)), a -= qw(e, t, r, o), a -= Jw(e, t, r, o);
 	let s, c = 0;
-	if (r & Bw.PRESENCE) {
-		let n = Jw(e, t);
+	if (r & Vw.PRESENCE) {
+		let n = Yw(e, t);
 		s = n.value, c = n.count, a--;
 	}
 	let l = /* @__PURE__ */ new Uint32Array();
-	if (a > 0 && (l = DC(e, t, cC(e, t)), a--), a !== 0) throw Error(`Unexpected number of remaining streams while decoding map column: ${a}`);
+	if (a > 0 && (l = OC(e, t, lC(e, t)), a--), a !== 0) throw Error(`Unexpected number of remaining streams while decoding map column: ${a}`);
 	return {
 		lengthStream: i,
 		dictionary: o,
@@ -22199,34 +22199,34 @@ function Ww(e, t, n) {
 		flattenedValues: l
 	};
 }
-function Gw(e, t, n) {
+function Kw(e, t, n) {
 	let r = e[t.get()];
 	t.add(1);
-	let i = Pw("", e, t, r);
+	let i = Fw("", e, t, r);
 	if (i) for (let e = 0; e < i.size; e++) n.push(i.getValue(e));
 	return r;
 }
-function Kw(e, t, n, r) {
-	let i = 0;
-	return n & Bw.INT32 ? (tT(r, EC(e, t, cC(e, t))), i++) : n & Bw.INT64 && (tT(r, FC(e, t, cC(e, t))), i++), n & Bw.UINT32 ? (tT(r, DC(e, t, cC(e, t))), i++) : n & Bw.UINT64 && (tT(r, IC(e, t, cC(e, t))), i++), i;
-}
 function qw(e, t, n, r) {
 	let i = 0;
-	return n & Bw.FLOAT && (tT(r, yC(e, t, cC(e, t).numValues)), i++), n & Bw.DOUBLE && (tT(r, bC(e, t, cC(e, t).numValues)), i++), i;
+	return n & Vw.INT32 ? (nT(r, DC(e, t, lC(e, t))), i++) : n & Vw.INT64 && (nT(r, IC(e, t, lC(e, t))), i++), n & Vw.UINT32 ? (nT(r, OC(e, t, lC(e, t))), i++) : n & Vw.UINT64 && (nT(r, LC(e, t, lC(e, t))), i++), i;
 }
-function Jw(e, t) {
-	let n = cC(e, t);
-	if (n.physicalStreamType !== QS.PRESENT) throw Error(`Expected PRESENT stream for map column but found: ${n.physicalStreamType}`);
-	let r = n.numValues, i = t.get(), a = new pC(_C(e, r, n.byteLength, t), r);
+function Jw(e, t, n, r) {
+	let i = 0;
+	return n & Vw.FLOAT && (nT(r, bC(e, t, lC(e, t).numValues)), i++), n & Vw.DOUBLE && (nT(r, xC(e, t, lC(e, t).numValues)), i++), i;
+}
+function Yw(e, t) {
+	let n = lC(e, t);
+	if (n.physicalStreamType !== $S.PRESENT) throw Error(`Expected PRESENT stream for map column but found: ${n.physicalStreamType}`);
+	let r = n.numValues, i = t.get(), a = new mC(vC(e, r, n.byteLength, t), r);
 	return t.set(i + n.byteLength), {
 		value: a,
 		count: r
 	};
 }
-function Yw(e, t, n, r, i) {
+function Xw(e, t, n, r, i) {
 	let { lengthStream: a, flattenedValues: o, presentStream: s, dictionary: c } = e, l = t * n, u = n, d;
 	if (s) {
-		d = new pC(new Uint8Array(Math.ceil(n / 8)), n), u = 0;
+		d = new mC(new Uint8Array(Math.ceil(n / 8)), n), u = 0;
 		for (let e = 0; e < n; e++) s.get(l + e) && (d.set(e, !0), u++);
 	}
 	let f = r + u;
@@ -22239,7 +22239,7 @@ function Yw(e, t, n, r, i) {
 		}
 		let t = h + a[m++];
 		if (t > o.length) throw Error("Map value stream underflow while decoding feature payload");
-		let n = Xw(o, h, t, c);
+		let n = Zw(o, h, t, c);
 		p[e] = n.value, h = n.nextIndex;
 	}
 	let g = 0;
@@ -22253,15 +22253,15 @@ function Yw(e, t, n, r, i) {
 		valuesEnd: _
 	};
 }
-function Xw(e, t, n, r) {
-	return n - t === 1 || e[t] === Vw.START_LIST ? Qw(e, t, n, r) : Zw(e, t, n, r);
-}
 function Zw(e, t, n, r) {
+	return n - t === 1 || e[t] === Hw.START_LIST ? $w(e, t, n, r) : Qw(e, t, n, r);
+}
+function Qw(e, t, n, r) {
 	let i = Object.create(null), a = t;
 	for (; a < n;) {
-		let t = eT(e[a++], r);
+		let t = tT(e[a++], r);
 		if (typeof t != "string") throw Error(`Map key dictionary index does not resolve to a string: ${t}`);
-		let o = Qw(e, a, n, r);
+		let o = $w(e, a, n, r);
 		i[t] = o.value, a = o.nextIndex;
 	}
 	return {
@@ -22269,28 +22269,28 @@ function Zw(e, t, n, r) {
 		nextIndex: a
 	};
 }
-function Qw(e, t, n, r) {
+function $w(e, t, n, r) {
 	if (t >= n) throw Error("Unexpected end of map value stream");
 	let i = e[t];
-	if (i === Vw.FALSE) return {
+	if (i === Hw.FALSE) return {
 		value: !1,
 		nextIndex: t + 1
 	};
-	if (i === Vw.TRUE) return {
+	if (i === Hw.TRUE) return {
 		value: !0,
 		nextIndex: t + 1
 	};
-	if (i === Vw.START_MAP) {
-		let i = $w(e, t, n);
+	if (i === Hw.START_MAP) {
+		let i = eT(e, t, n);
 		return {
-			value: Zw(e, t + 2, i, r).value,
+			value: Qw(e, t + 2, i, r).value,
 			nextIndex: i
 		};
 	}
-	if (i === Vw.START_LIST) {
-		let i = $w(e, t, n), a = [], o = t + 2;
+	if (i === Hw.START_LIST) {
+		let i = eT(e, t, n), a = [], o = t + 2;
 		for (; o < i;) {
-			let t = Qw(e, o, i, r);
+			let t = $w(e, o, i, r);
 			a.push(t.value), o = t.nextIndex;
 		}
 		return {
@@ -22299,11 +22299,11 @@ function Qw(e, t, n, r) {
 		};
 	}
 	return {
-		value: eT(i, r),
+		value: tT(i, r),
 		nextIndex: t + 1
 	};
 }
-function $w(e, t, n) {
+function eT(e, t, n) {
 	if (t + 1 >= n) throw Error("Missing length for nested map/list payload");
 	let r = e[t + 1];
 	if (r < 2) throw Error(`Invalid nested payload length: ${r}`);
@@ -22311,84 +22311,84 @@ function $w(e, t, n) {
 	if (i > n) throw Error("Nested payload exceeds containing payload bounds");
 	return i;
 }
-function eT(e, t) {
-	let n = e - Vw.COUNT;
+function tT(e, t) {
+	let n = e - Hw.COUNT;
 	if (n < 0 || n >= t.length) throw Error(`Scalar dictionary index out of range: ${e}`);
 	return t[n];
 }
-function tT(e, t) {
+function nT(e, t) {
 	for (let n of t) e.push(n);
 }
-function nT(e, t, n, r, i, a) {
-	return n.type === "scalarType" ? a && !a.has(n.name) ? (gC(r, e, t), null) : rT(r, e, t, i, n.scalarType, n) : n.complexType?.physicalType === dx.MAP ? Hw(e, t, n, r) : r === 0 ? null : Rw(e, t, n, a);
-}
 function rT(e, t, n, r, i, a) {
+	return n.type === "scalarType" ? a && !a.has(n.name) ? (_C(r, e, t), null) : iT(r, e, t, i, n.scalarType, n) : n.complexType?.physicalType === fx.MAP ? Uw(e, t, n, r) : r === 0 ? null : zw(e, t, n, a);
+}
+function iT(e, t, n, r, i, a) {
 	let o;
 	if (e === 0) return null;
 	if (a.nullable) {
-		let e = cC(t, n), r = e.numValues, i = n.get(), a = _C(t, r, e.byteLength, n);
-		n.set(i + e.byteLength), o = new pC(a, e.numValues);
+		let e = lC(t, n), r = e.numValues, i = n.get(), a = vC(t, r, e.byteLength, n);
+		n.set(i + e.byteLength), o = new mC(a, e.numValues);
 	}
 	let s = o ?? r;
 	switch (i.physicalType) {
-		case ux.UINT_32:
-		case ux.INT_32: return cT(t, n, a, i, s);
-		case ux.STRING: {
+		case dx.UINT_32:
+		case dx.INT_32: return lT(t, n, a, i, s);
+		case dx.STRING: {
 			let r = a.nullable ? e - 1 : e;
-			return Pw(a.name, t, n, r, o) ?? null;
+			return Fw(a.name, t, n, r, o) ?? null;
 		}
-		case ux.BOOLEAN: return iT(t, n, a, r, s);
-		case ux.UINT_64:
-		case ux.INT_64: return sT(t, n, a, s, i);
-		case ux.FLOAT: return aT(t, n, a, s);
-		case ux.DOUBLE: return oT(t, n, a, s);
+		case dx.BOOLEAN: return aT(t, n, a, r, s);
+		case dx.UINT_64:
+		case dx.INT_64: return cT(t, n, a, s, i);
+		case dx.FLOAT: return oT(t, n, a, s);
+		case dx.DOUBLE: return sT(t, n, a, s);
 		default: throw Error(`The specified data type for the field is currently not supported: ${i}`);
 	}
 }
-function iT(e, t, n, r, i) {
-	let a = cC(e, t), o = a.numValues, s = t.get(), c = lT(i) ? i : void 0, l = _C(e, o, a.byteLength, t, c);
+function aT(e, t, n, r, i) {
+	let a = lC(e, t), o = a.numValues, s = t.get(), c = uT(i) ? i : void 0, l = vC(e, o, a.byteLength, t, c);
 	t.set(s + a.byteLength);
-	let u = new pC(l, o);
-	return new Tw(n.name, u, i);
-}
-function aT(e, t, n, r) {
-	let i = cC(e, t), a = lT(r) ? r : void 0, o = yC(e, t, i.numValues, a);
-	return new Ew(n.name, o, r);
+	let u = new mC(l, o);
+	return new Ew(n.name, u, i);
 }
 function oT(e, t, n, r) {
-	let i = cC(e, t), a = lT(r) ? r : void 0, o = bC(e, t, i.numValues, a);
-	return new ix(n.name, o, r);
+	let i = lC(e, t), a = uT(r) ? r : void 0, o = bC(e, t, i.numValues, a);
+	return new Dw(n.name, o, r);
 }
-function sT(e, t, n, r, i) {
-	let a = cC(e, t), o = qC(a, r, e, t, "int64"), s = i.physicalType === ux.INT_64;
-	if (o === fC.FLAT) {
-		let i = lT(r) ? r : void 0, o = s ? FC(e, t, a, i) : IC(e, t, a, i);
-		return new XC(n.name, o, r);
-	}
-	if (o === fC.SEQUENCE) {
-		let r = PC(e, t, a);
-		return new ZC(n.name, r[0], r[1], a.numRleValues, s);
-	}
-	let c = s ? zC(e, t, a) : BC(e, t, a);
-	return new Dw(n.name, c, r, s);
+function sT(e, t, n, r) {
+	let i = lC(e, t), a = uT(r) ? r : void 0, o = xC(e, t, i.numValues, a);
+	return new ax(n.name, o, r);
 }
 function cT(e, t, n, r, i) {
-	let a = cC(e, t), o = qC(a, i, e, t), s = r.physicalType === ux.INT_32;
-	if (o === fC.FLAT) {
-		let r = lT(i) ? i : void 0, o = s ? EC(e, t, a, void 0, r) : DC(e, t, a, void 0, r);
-		return new rx(n.name, o, i);
+	let a = lC(e, t), o = JC(a, r, e, t, "int64"), s = i.physicalType === dx.INT_64;
+	if (o === pC.FLAT) {
+		let i = uT(r) ? r : void 0, o = s ? IC(e, t, a, i) : LC(e, t, a, i);
+		return new ZC(n.name, o, r);
 	}
-	if (o === fC.SEQUENCE) {
-		let r = NC(e, t, a);
-		return new ox(n.name, r[0], r[1], a.numRleValues, s);
+	if (o === pC.SEQUENCE) {
+		let r = FC(e, t, a);
+		return new QC(n.name, r[0], r[1], a.numRleValues, s);
 	}
-	let c = s ? jC(e, t, a) : MC(e, t, a);
-	return new sx(n.name, c, i, s);
+	let c = s ? BC(e, t, a) : VC(e, t, a);
+	return new Ow(n.name, c, r, s);
 }
-function lT(e) {
-	return e instanceof pC;
+function lT(e, t, n, r, i) {
+	let a = lC(e, t), o = JC(a, i, e, t), s = r.physicalType === dx.INT_32;
+	if (o === pC.FLAT) {
+		let r = uT(i) ? i : void 0, o = s ? DC(e, t, a, void 0, r) : OC(e, t, a, void 0, r);
+		return new ix(n.name, o, i);
+	}
+	if (o === pC.SEQUENCE) {
+		let r = PC(e, t, a);
+		return new sx(n.name, r[0], r[1], a.numRleValues, s);
+	}
+	let c = s ? MC(e, t, a) : NC(e, t, a);
+	return new cx(n.name, c, i, s);
 }
-var uT = {
+function uT(e) {
+	return e instanceof mC;
+}
+var dT = {
 	ID: 0,
 	ID_NULLABLE: 1,
 	ID_LONG: 2,
@@ -22397,142 +22397,142 @@ var uT = {
 	STRUCT: 30,
 	MAP: 31
 };
-function dT(e) {
+function fT(e) {
 	switch (e) {
-		case uT.ID:
-		case uT.ID | uT.ID_NULLABLE:
-		case uT.ID | uT.ID_LONG:
-		case uT.ID | uT.ID_LONG | uT.ID_NULLABLE: return {
-			nullable: (e & uT.ID_NULLABLE) !== 0,
-			columnScope: lx.FEATURE,
+		case dT.ID:
+		case dT.ID | dT.ID_NULLABLE:
+		case dT.ID | dT.ID_LONG:
+		case dT.ID | dT.ID_LONG | dT.ID_NULLABLE: return {
+			nullable: (e & dT.ID_NULLABLE) !== 0,
+			columnScope: ux.FEATURE,
 			type: "scalarType",
 			scalarType: {
-				longID: (e & uT.ID_LONG) !== 0,
+				longID: (e & dT.ID_LONG) !== 0,
 				type: "logicalType",
-				logicalType: fx.ID
+				logicalType: px.ID
 			}
 		};
-		case uT.GEOMETRY: return {
+		case dT.GEOMETRY: return {
 			nullable: !1,
-			columnScope: lx.FEATURE,
+			columnScope: ux.FEATURE,
 			type: "complexType",
 			complexType: {
 				type: "physicalType",
-				physicalType: dx.GEOMETRY,
+				physicalType: fx.GEOMETRY,
 				children: []
 			}
 		};
-		case uT.STRUCT: return {
+		case dT.STRUCT: return {
 			nullable: !1,
-			columnScope: lx.FEATURE,
+			columnScope: ux.FEATURE,
 			type: "complexType",
 			complexType: {
 				type: "physicalType",
-				physicalType: dx.STRUCT,
+				physicalType: fx.STRUCT,
 				children: []
 			}
 		};
-		case uT.MAP: return {
+		case dT.MAP: return {
 			nullable: !0,
-			columnScope: lx.FEATURE,
+			columnScope: ux.FEATURE,
 			type: "complexType",
 			complexType: {
 				type: "physicalType",
-				physicalType: dx.MAP,
+				physicalType: fx.MAP,
 				children: []
 			}
 		};
-		default: return _T(e);
+		default: return vT(e);
 	}
 }
-function fT(e) {
-	return e >= uT.SCALAR_BASE;
-}
 function pT(e) {
-	return e === uT.STRUCT || e === uT.MAP;
+	return e >= dT.SCALAR_BASE;
 }
 function mT(e) {
+	return e === dT.STRUCT || e === dT.MAP;
+}
+function hT(e) {
 	if (e.type === "scalarType") {
 		let t = e.scalarType;
 		if (t.type === "physicalType") switch (t.physicalType) {
-			case ux.BOOLEAN:
-			case ux.INT_8:
-			case ux.UINT_8:
-			case ux.INT_32:
-			case ux.UINT_32:
-			case ux.INT_64:
-			case ux.UINT_64:
-			case ux.FLOAT:
-			case ux.DOUBLE: return !1;
-			case ux.STRING: return !0;
+			case dx.BOOLEAN:
+			case dx.INT_8:
+			case dx.UINT_8:
+			case dx.INT_32:
+			case dx.UINT_32:
+			case dx.INT_64:
+			case dx.UINT_64:
+			case dx.FLOAT:
+			case dx.DOUBLE: return !1;
+			case dx.STRING: return !0;
 			default: return !1;
 		}
 		if (t.type === "logicalType") return !1;
 	} else if (e.type === "complexType") {
 		let t = e.complexType;
 		if (t.type === "physicalType") switch (t.physicalType) {
-			case dx.GEOMETRY:
-			case dx.STRUCT:
-			case dx.MAP: return !0;
+			case fx.GEOMETRY:
+			case fx.STRUCT:
+			case fx.MAP: return !0;
 			default: return !1;
 		}
 	}
 	return console.warn("Unexpected column type in hasStreamCount", e), !1;
 }
-function hT(e) {
-	return e.type === "scalarType" && e.scalarType?.type === "logicalType" && e.scalarType.logicalType === fx.ID;
-}
 function gT(e) {
-	return e.type === "complexType" && e.complexType?.type === "physicalType" && e.complexType.physicalType === dx.GEOMETRY;
+	return e.type === "scalarType" && e.scalarType?.type === "logicalType" && e.scalarType.logicalType === px.ID;
 }
 function _T(e) {
+	return e.type === "complexType" && e.complexType?.type === "physicalType" && e.complexType.physicalType === fx.GEOMETRY;
+}
+function vT(e) {
 	let t;
 	switch (e) {
 		case 10:
 		case 11:
-			t = ux.BOOLEAN;
+			t = dx.BOOLEAN;
 			break;
 		case 12:
 		case 13:
-			t = ux.INT_8;
+			t = dx.INT_8;
 			break;
 		case 14:
 		case 15:
-			t = ux.UINT_8;
+			t = dx.UINT_8;
 			break;
 		case 16:
 		case 17:
-			t = ux.INT_32;
+			t = dx.INT_32;
 			break;
 		case 18:
 		case 19:
-			t = ux.UINT_32;
+			t = dx.UINT_32;
 			break;
 		case 20:
 		case 21:
-			t = ux.INT_64;
+			t = dx.INT_64;
 			break;
 		case 22:
 		case 23:
-			t = ux.UINT_64;
+			t = dx.UINT_64;
 			break;
 		case 24:
 		case 25:
-			t = ux.FLOAT;
+			t = dx.FLOAT;
 			break;
 		case 26:
 		case 27:
-			t = ux.DOUBLE;
+			t = dx.DOUBLE;
 			break;
 		case 28:
 		case 29:
-			t = ux.STRING;
+			t = dx.STRING;
 			break;
 		default: return null;
 	}
 	return {
 		nullable: !!(e & 1),
-		columnScope: lx.FEATURE,
+		columnScope: ux.FEATURE,
 		type: "scalarType",
 		scalarType: {
 			longID: !1,
@@ -22541,14 +22541,14 @@ function _T(e) {
 		}
 	};
 }
-var vT = new TextDecoder(), yT = "0-3(ID), 4(GEOMETRY), 10-29(scalars), 30(STRUCT), 31(MAP)";
-function bT(e, t) {
-	let n = lS(e, t, 1)[0];
+var yT = new TextDecoder(), bT = "0-3(ID), 4(GEOMETRY), 10-29(scalars), 30(STRUCT), 31(MAP)";
+function xT(e, t) {
+	let n = uS(e, t, 1)[0];
 	if (n === 0) return "";
 	let r = t.get(), i = r + n, a = e.subarray(r, i);
-	return t.add(n), vT.decode(a);
+	return t.add(n), yT.decode(a);
 }
-function xT(e) {
+function ST(e) {
 	let t = e.name, n = e.nullable;
 	return e.type === "scalarType" ? {
 		type: "scalarField",
@@ -22562,125 +22562,125 @@ function xT(e) {
 		nullable: n
 	};
 }
-function ST(e, t) {
-	let n = lS(e, t, 1)[0] >>> 0, r = n >= uT.SCALAR_BASE ? dT(n) : null;
+function CT(e, t) {
+	let n = uS(e, t, 1)[0] >>> 0, r = n >= dT.SCALAR_BASE ? fT(n) : null;
 	if (!r) throw Error(`Unsupported field type code ${n}. Supported: 10-29(scalars), 30(STRUCT), 31(MAP)`);
 	let i = {
 		...r,
-		name: bT(e, t)
+		name: xT(e, t)
 	};
-	if (i.type === "complexType" && pT(n)) {
-		let n = i.complexType, r = lS(e, t, 1)[0] >>> 0;
+	if (i.type === "complexType" && mT(n)) {
+		let n = i.complexType, r = uS(e, t, 1)[0] >>> 0;
 		n.children = Array(r);
-		for (let i = 0; i < r; i++) n.children[i] = ST(e, t);
+		for (let i = 0; i < r; i++) n.children[i] = CT(e, t);
 	}
-	return xT(i);
+	return ST(i);
 }
-function CT(e, t) {
-	let n = lS(e, t, 1)[0] >>> 0, r = dT(n);
-	if (!r) throw Error(`Unsupported column type code ${n}. Supported: ${yT}`);
+function wT(e, t) {
+	let n = uS(e, t, 1)[0] >>> 0, r = fT(n);
+	if (!r) throw Error(`Unsupported column type code ${n}. Supported: ${bT}`);
 	let i;
-	if (fT(n)) i = bT(e, t);
-	else if (n < uT.GEOMETRY) i = "id";
-	else if (n === uT.GEOMETRY) i = "geometry";
-	else throw Error(`Unsupported column type code ${n}. Supported: ${yT}`);
+	if (pT(n)) i = xT(e, t);
+	else if (n < dT.GEOMETRY) i = "id";
+	else if (n === dT.GEOMETRY) i = "geometry";
+	else throw Error(`Unsupported column type code ${n}. Supported: ${bT}`);
 	let a = {
 		...r,
 		name: i
 	};
-	if (a.type === "complexType" && pT(n)) {
-		let n = lS(e, t, 1)[0] >>> 0, r = a.complexType;
+	if (a.type === "complexType" && mT(n)) {
+		let n = uS(e, t, 1)[0] >>> 0, r = a.complexType;
 		r.children = Array(n);
-		for (let i = 0; i < n; i++) r.children[i] = ST(e, t);
+		for (let i = 0; i < n; i++) r.children[i] = CT(e, t);
 	}
 	return a;
 }
-function wT(e, t) {
+function TT(e, t) {
 	let n = {};
 	n.featureTables = [];
 	let r = {};
-	if (r.name = bT(e, t), r.name.length === 0) throw Error("Missing layer name");
-	let i = lS(e, t, 1)[0] >>> 0, a = lS(e, t, 1)[0] >>> 0;
+	if (r.name = xT(e, t), r.name.length === 0) throw Error("Missing layer name");
+	let i = uS(e, t, 1)[0] >>> 0, a = uS(e, t, 1)[0] >>> 0;
 	r.columns = Array(a);
-	for (let n = 0; n < a; n++) r.columns[n] = CT(e, t);
+	for (let n = 0; n < a; n++) r.columns[n] = wT(e, t);
 	return n.featureTables.push(r), [n, i];
 }
-function TT(e, t, n = !0) {
-	let r = new px(0), i = [];
+function ET(e, t, n = !0) {
+	let r = new mx(0), i = [];
 	for (; r.get() < e.length;) {
-		let a = lS(e, r, 1)[0] >>> 0, o = r.get() + a;
+		let a = uS(e, r, 1)[0] >>> 0, o = r.get() + a;
 		if (o > e.length) throw Error(`Block overruns tile: ${o} > ${e.length}`);
-		let s = lS(e, r, 1)[0] >>> 0;
+		let s = uS(e, r, 1)[0] >>> 0;
 		if (s !== 1 && s !== 2) {
 			r.set(o);
 			continue;
 		}
-		let [c, l] = wT(e, r), u = c.featureTables[0], d = null, f = null, p = [], m = 0;
+		let [c, l] = TT(e, r), u = c.featureTables[0], d = null, f = null, p = [], m = 0;
 		for (let i of u.columns) {
 			let a = i.name;
-			if (hT(i)) {
+			if (gT(i)) {
 				let t = null;
 				if (i.nullable) {
-					let n = cC(e, r), i = r.get(), a = _C(e, n.numValues, n.byteLength, r);
-					r.set(i + n.byteLength), t = new pC(a, n.numValues);
+					let n = lC(e, r), i = r.get(), a = vC(e, n.numValues, n.byteLength, r);
+					r.set(i + n.byteLength), t = new mC(a, n.numValues);
 				}
-				let o = cC(e, r);
-				m = t ? t.size() : o.decompressedCount, d = ET(e, i, r, a, o, t ?? m, n);
-			} else if (gT(i)) {
-				let n = lS(e, r, 1)[0];
+				let o = lC(e, r);
+				m = t ? t.size() : o.decompressedCount, d = DT(e, i, r, a, o, t ?? m, n);
+			} else if (_T(i)) {
+				let n = uS(e, r, 1)[0];
 				if (m === 0) {
 					let t = r.get();
-					m = cC(e, r).decompressedCount, r.set(t);
+					m = lC(e, r).decompressedCount, r.set(t);
 				}
-				t && (t.scale = t.extent / l), f = bw(e, n, r, m, t);
+				t && (t.scale = t.extent / l), f = xw(e, n, r, m, t);
 			} else {
-				let t = mT(i) ? lS(e, r, 1)[0] : 1;
+				let t = hT(i) ? uS(e, r, 1)[0] : 1;
 				if (t === 0) continue;
-				let n = nT(e, r, i, t, m, void 0);
+				let n = rT(e, r, i, t, m, void 0);
 				if (n) if (Array.isArray(n)) for (let e of n) p.push(e);
 				else p.push(n);
 			}
 		}
-		let h = new cx(u.name, f, d, p, l);
+		let h = new lx(u.name, f, d, p, l);
 		i.push(h), r.set(o);
 	}
 	return i;
 }
-function ET(e, t, n, r, i, a, o = !1) {
-	let s = t.scalarType?.longID ? ux.UINT_64 : ux.UINT_32, c = typeof a == "number" ? void 0 : a, l = qC(i, a, e, n, s === ux.UINT_64 ? "int64" : "int32");
-	if (s === ux.UINT_32) switch (l) {
-		case fC.FLAT: return new rx(r, DC(e, n, i, void 0, c), a);
-		case fC.SEQUENCE: {
-			let t = NC(e, n, i);
-			return new ox(r, t[0], t[1], i.numRleValues, !1);
+function DT(e, t, n, r, i, a, o = !1) {
+	let s = t.scalarType?.longID ? dx.UINT_64 : dx.UINT_32, c = typeof a == "number" ? void 0 : a, l = JC(i, a, e, n, s === dx.UINT_64 ? "int64" : "int32");
+	if (s === dx.UINT_32) switch (l) {
+		case pC.FLAT: return new ix(r, OC(e, n, i, void 0, c), a);
+		case pC.SEQUENCE: {
+			let t = PC(e, n, i);
+			return new sx(r, t[0], t[1], i.numRleValues, !1);
 		}
-		case fC.CONST: return new sx(r, MC(e, n, i), a, !1);
+		case pC.CONST: return new cx(r, NC(e, n, i), a, !1);
 	}
 	switch (l) {
-		case fC.FLAT: return o ? new ix(r, LC(e, n, i, c), a) : new XC(r, IC(e, n, i, c), a);
-		case fC.SEQUENCE: {
-			let t = PC(e, n, i);
-			return new ZC(r, t[0], t[1], i.numRleValues, !1);
+		case pC.FLAT: return o ? new ax(r, RC(e, n, i, c), a) : new ZC(r, LC(e, n, i, c), a);
+		case pC.SEQUENCE: {
+			let t = FC(e, n, i);
+			return new QC(r, t[0], t[1], i.numRleValues, !1);
 		}
-		case fC.CONST: return new Dw(r, BC(e, n, i), a, !1);
+		case pC.CONST: return new Ow(r, VC(e, n, i), a, !1);
 	}
 	throw Error("Vector type not supported for id column.");
 }
-var DT = xx(vx);
-DT / 32 * 4, 3 * DT / 256 + DT | 0;
-var OT = class {
+var OT = Sx(yx);
+OT / 32 * 4, 3 * OT / 256 + OT | 0;
+var kT = class {
 	constructor(e, t) {
 		switch (this._featureData = e, this.properties = this._featureData.properties || {}, this._featureData.geometry?.type) {
-			case ew.POINT:
-			case ew.MULTIPOINT:
+			case tw.POINT:
+			case tw.MULTIPOINT:
 				this.type = 1;
 				break;
-			case ew.LINESTRING:
-			case ew.MULTILINESTRING:
+			case tw.LINESTRING:
+			case tw.MULTILINESTRING:
 				this.type = 2;
 				break;
-			case ew.POLYGON:
-			case ew.MULTIPOLYGON:
+			case tw.POLYGON:
+			case tw.MULTIPOLYGON:
 				this.type = 3;
 				break;
 			default: this.type = 0;
@@ -22696,20 +22696,20 @@ var OT = class {
 		}
 		return e;
 	}
-}, kT = class {
+}, AT = class {
 	constructor(e) {
 		this.features = [], this.featureTable = e, this.name = e.name, this.extent = e.extent, this.version = 2, this.features = e.getFeatures(), this.length = this.features.length;
 	}
 	feature(e) {
-		return new OT(this.features[e], this.extent);
+		return new kT(this.features[e], this.extent);
 	}
-}, AT = class {
+}, jT = class {
 	constructor(e) {
 		this.layers = {};
-		let t = TT(new Uint8Array(e));
+		let t = ET(new Uint8Array(e));
 		this.layers = t.reduce((e, t) => ({
 			...e,
-			[t.name]: new kT(t)
+			[t.name]: new AT(t)
 		}), {});
 	}
 };
@@ -22736,11 +22736,11 @@ G("FeatureIndex", class {
 		if (!this.vtLayers) {
 			switch (this.encoding) {
 				case "mlt":
-					this.vtLayers = new AT(this.rawTileData).layers;
+					this.vtLayers = new jT(this.rawTileData).layers;
 					break;
-				default: this.vtLayers = new Cm(new h_(this.rawTileData)).layers;
+				default: this.vtLayers = new Cm(new __(this.rawTileData)).layers;
 			}
-			this.sourceLayerCoder = new $b(this.vtLayers ? Object.keys(this.vtLayers).sort() : [Qb]);
+			this.sourceLayerCoder = new ex(this.vtLayers ? Object.keys(this.vtLayers).sort() : [$b]);
 		}
 		return this.vtLayers;
 	}
@@ -22748,7 +22748,7 @@ G("FeatureIndex", class {
 		this.loadVTLayers();
 		let i = e.params, a = P / e.tileSize / e.scale, o = xs(i.filter, "queryRenderedFeatures filter", i.globalState), s = e.queryGeometry, c = e.queryPadding * a, l = jd.fromPoints(s), u = this.grid.query(l.minX - c, l.minY - c, l.maxX + c, l.maxY + c), d = jd.fromPoints(e.cameraQueryGeometry).expandBy(c), f = this.grid3D.query(d.minX, d.minY, d.maxX, d.maxY, (t, n, r, i) => Xd(e.cameraQueryGeometry, t - c, n - c, r + c, i + c));
 		for (let e of f) u.push(e);
-		u.sort(NT);
+		u.sort(PT);
 		let p = {}, m;
 		for (let c of u) {
 			if (c === m) continue;
@@ -22785,10 +22785,10 @@ G("FeatureIndex", class {
 			let i = {};
 			h && u && (i = u.getState(n.sourceLayer || "_geojsonTileLayer", h));
 			let f = I({}, c[t]);
-			f.paint = MT(f.paint, n.paint, m, i, o), f.layout = MT(f.layout, n.layout, m, i, o);
+			f.paint = NT(f.paint, n.paint, m, i, o), f.layout = NT(f.layout, n.layout, m, i, o);
 			let p = !d || d(m, n, i);
 			if (!p) continue;
-			let g = new ex(m, this.z, this.x, this.y, h, l);
+			let g = new tx(m, this.z, this.x, this.y, h, l);
 			g.layer = f;
 			let _ = e[t];
 			_ === void 0 && (_ = e[t] = []), _.push({
@@ -22818,19 +22818,19 @@ G("FeatureIndex", class {
 		return n;
 	}
 }, { omit: ["rawTileData", "sourceLayerCoder"] });
-function jT(e) {
+function MT(e) {
 	return typeof e == "object" && !!e && "evaluate" in e;
 }
-function MT(e, t, n, r, i) {
+function NT(e, t, n, r, i) {
 	return It(e, (e, a) => {
 		let o = t instanceof wl ? t.get(a) : null;
-		return jT(o) ? o.evaluate(n, r, void 0, i) : o;
+		return MT(o) ? o.evaluate(n, r, void 0, i) : o;
 	});
 }
-function NT(e, t) {
+function PT(e, t) {
 	return t - e;
 }
-var PT = "RTLPluginLoaded", FT = class extends Wn {
+var FT = "RTLPluginLoaded", IT = class extends Wn {
 	constructor() {
 		super(), this.status = "unavailable", this.url = null, this.dispatcher = Jc(), this.dispatcher.on("workerscreate", () => this._resyncWorkers());
 	}
@@ -22863,16 +22863,16 @@ var PT = "RTLPluginLoaded", FT = class extends Wn {
 		else if (this.status === "requested") return this._requestImport();
 	}
 	async _requestImport() {
-		await this._syncState("loading"), this.status = "loaded", this.fire(new Un(PT));
+		await this._syncState("loading"), this.status = "loaded", this.fire(new Un(FT));
 	}
 	lazyLoad() {
 		this.status === "unavailable" ? this.status = "requested" : this.status === "deferred" && this._requestImport();
 	}
-}, IT = null;
-function LT() {
-	return IT ||= new FT(), IT;
+}, LT = null;
+function RT() {
+	return LT ||= new IT(), LT;
 }
-var RT = class {
+var zT = class {
 	constructor(e, t) {
 		this.timeAdded = 0, this.fadeEndTime = 0, this.fadeOpacity = 1, this.tileID = e, this.uid = At(), this.uses = 0, this.tileSize = t, this.buckets = {}, this.expirationTime = null, this.queryPadding = 0, this.hasSymbolBuckets = !1, this.hasRTLText = !1, this.dependencies = {}, this.rttObjects = [], this.rttFingerprint = {}, this.expiredRequestCount = 0, this.state = "loading", this.featureStateRevision = -1;
 	}
@@ -22914,16 +22914,16 @@ var RT = class {
 		if (e?.etagUnmodified === !0) this.state = "loaded";
 		else if (this.hasData() && this.unloadVectorData(), this.state = "loaded", !e) this.collisionBoxArray = new gu();
 		else {
-			e.featureIndex && (this.latestFeatureIndex = e.featureIndex, e.rawTileData ? (this.latestRawTileData = e.rawTileData, this.latestEncoding = e.encoding, this.latestFeatureIndex.rawTileData = e.rawTileData, this.latestFeatureIndex.encoding = e.encoding) : this.latestRawTileData && (this.latestFeatureIndex.rawTileData = this.latestRawTileData, this.latestFeatureIndex.encoding = this.latestEncoding)), this.collisionBoxArray = e.collisionBoxArray, this.buckets = Zb(e.buckets, t), this.hasSymbolBuckets = !1;
+			e.featureIndex && (this.latestFeatureIndex = e.featureIndex, e.rawTileData ? (this.latestRawTileData = e.rawTileData, this.latestEncoding = e.encoding, this.latestFeatureIndex.rawTileData = e.rawTileData, this.latestFeatureIndex.encoding = e.encoding) : this.latestRawTileData && (this.latestFeatureIndex.rawTileData = this.latestRawTileData, this.latestFeatureIndex.encoding = this.latestEncoding)), this.collisionBoxArray = e.collisionBoxArray, this.buckets = Qb(e.buckets, t), this.hasSymbolBuckets = !1;
 			for (let e in this.buckets) {
 				let t = this.buckets[e];
-				if (t instanceof Bv) if (this.hasSymbolBuckets = !0, n) t.justReloaded = !0;
+				if (t instanceof Vv) if (this.hasSymbolBuckets = !0, n) t.justReloaded = !0;
 				else break;
 			}
 			if (this.hasRTLText = !1, this.hasSymbolBuckets) for (let e in this.buckets) {
 				let t = this.buckets[e];
-				if (t instanceof Bv && t.hasRTLText) {
-					this.hasRTLText = !0, LT().lazyLoad();
+				if (t instanceof Vv && t.hasRTLText) {
+					this.hasRTLText = !0, RT().lazyLoad();
 					break;
 				}
 			}
@@ -22982,7 +22982,7 @@ var RT = class {
 				let e = Ad(d, !0);
 				if (!o.filter(new gl(this.tileID.overscaledZ), e, this.tileID.canonical)) continue;
 			} else if (!o.filter(new gl(this.tileID.overscaledZ), d)) continue;
-			let f = new ex(d, s, c, l, n.getId(d, i), t.worldCoordinateHelper);
+			let f = new tx(d, s, c, l, n.getId(d, i), t.worldCoordinateHelper);
 			f.tile = u, e.push(f);
 		}
 	}
@@ -23052,7 +23052,7 @@ var RT = class {
 		}
 		return !1;
 	}
-}, zT = class {
+}, BT = class {
 	constructor(e, t) {
 		this.max = e, this.onRemove = t, this.reset();
 	}
@@ -23110,7 +23110,7 @@ var RT = class {
 		for (let e of t) this.remove(e.value.tileID, e);
 	}
 };
-function BT(e) {
+function VT(e) {
 	let t = [];
 	for (let n in e) t.push({
 		id: n,
@@ -23118,7 +23118,7 @@ function BT(e) {
 	});
 	return t;
 }
-var VT = class {
+var HT = class {
 	constructor() {
 		this.state = {}, this.stateChanges = {}, this.deletedStates = {}, this.revision = 0;
 	}
@@ -23155,7 +23155,7 @@ var VT = class {
 	}
 	initializeTileState(e, t) {
 		let n = {};
-		for (let e in this.state) n[e] = BT(this.state[e]);
+		for (let e in this.state) n[e] = VT(this.state[e]);
 		e.setFeatureState(n, t, this.revision);
 	}
 	coalesceChanges(e, t) {
@@ -23174,10 +23174,10 @@ var VT = class {
 		if (this.stateChanges = {}, this.deletedStates = {}, Object.keys(n).length === 0) return;
 		this.revision++;
 		let r = {};
-		for (let e in n) r[e] = BT(n[e]);
+		for (let e in n) r[e] = VT(n[e]);
 		e.setFeatureState(r, t, this.revision);
 	}
-}, HT = class e {
+}, UT = class e {
 	constructor(e, t) {
 		this.min = e, this.max = t, this.center = ye([], _e([], this.min, this.max), .5);
 	}
@@ -23206,7 +23206,7 @@ var VT = class {
 		for (let r = 0; r < 3; r++) e[r] > 0 ? (t += e[r] * this.min[r], n += e[r] * this.max[r]) : (n += e[r] * this.min[r], t += e[r] * this.max[r]);
 		return t >= 0 ? 2 : n < 0 ? 0 : 1;
 	}
-}, UT = class e {
+}, WT = class e {
 	constructor(e, t, n) {
 		this.points = e, this.planes = t, this.aabb = n;
 	}
@@ -23322,8 +23322,8 @@ var VT = class {
 				4,
 				5
 			]
-		], c = 2 ** r, l = o.map((e) => WT(e, t, n, c));
-		i && GT(l, s[0], i, a);
+		], c = 2 ** r, l = o.map((e) => GT(e, t, n, c));
+		i && KT(l, s[0], i, a);
 		let u = s.map((e) => {
 			let t = Ce([], Te([], Pe([], l[e[0]], l[e[1]]), Pe([], l[e[2]], l[e[1]]))), n = -we(t, l[e[1]]);
 			return t.concat(n);
@@ -23337,10 +23337,10 @@ var VT = class {
 			-Infinity
 		];
 		for (let e of l) for (let t = 0; t < 3; t++) d[t] = Math.min(d[t], e[t]), f[t] = Math.max(f[t], e[t]);
-		return new e(l, u, new HT(d, f));
+		return new e(l, u, new UT(d, f));
 	}
 };
-function WT(e, t, n, r) {
+function GT(e, t, n, r) {
 	let i = Ve([], e, t), a = 1 / i[3] / n * r;
 	return He(i, i, [
 		a,
@@ -23349,7 +23349,7 @@ function WT(e, t, n, r) {
 		a
 	]);
 }
-function GT(e, t, n, r) {
+function KT(e, t, n, r) {
 	let i = r ? 4 : 0, a = r ? 0 : 4, o = 0, s = [], c = [];
 	for (let t = 0; t < 4; t++) {
 		let n = Pe([], e[t + a], e[t + i]), r = he(n);
@@ -23359,7 +23359,7 @@ function GT(e, t, n, r) {
 		let r = ht(e[t + i], c[t], n);
 		o = r !== null && r >= 0 ? Math.max(o, r) : Math.max(o, s[t]);
 	}
-	let l = KT(e, t), u = qT(n, l);
+	let l = qT(e, t), u = JT(n, l);
 	if (u !== null) {
 		let e = u / we(c[0], l);
 		o = Math.min(o, e);
@@ -23374,7 +23374,7 @@ function GT(e, t, n, r) {
 		];
 	}
 }
-function KT(e, t) {
+function qT(e, t) {
 	let n = Pe([], e[t[0]], e[t[1]]), r = Pe([], e[t[2]], e[t[1]]), i = [
 		0,
 		0,
@@ -23383,7 +23383,7 @@ function KT(e, t) {
 	];
 	return Ce(i, Te([], n, r)), i[3] = -we(i, e[t[0]]), i;
 }
-function qT(e, t) {
+function JT(e, t) {
 	let n = ze([], e, 1 / Fe(e)), r = Pe([], t, ye([], n, we(t, n))), i = Fe(r);
 	if (i > 0) {
 		let e = Math.sqrt(1 - n[3] * n[3]);
@@ -23391,13 +23391,13 @@ function qT(e, t) {
 	}
 	return null;
 }
-function JT(e, t, n) {
+function YT(e, t, n) {
 	let r = t.intersectsFrustum(e);
 	if (!n || r === 0) return r;
 	let i = t.intersectsPlane(n);
 	return i === 0 ? 0 : r === 2 && i === 2 ? 2 : 1;
 }
-function YT(e, t, n) {
+function XT(e, t, n) {
 	let r = 0, i = (n - t) / 10;
 	for (let a = 0; a < 10; a++) {
 		let o = t + (a + .5) / 10 * (n - t);
@@ -23405,22 +23405,22 @@ function YT(e, t, n) {
 	}
 	return r;
 }
-function XT(e, t) {
+function ZT(e, t) {
 	return function(n, r, i, a, o) {
-		let s = 2 * ((e - 1) / Pt(Math.cos(en(Rm - o)) / Math.cos(en(Rm))) - 1), c = Math.acos(i / a), l = 2 * YT(s - 1, 0, en(o / 2)), u = Math.min(en(Rm), c + en(o / 2)), d = Math.min(u, c - en(o / 2)), f = YT(s - 1, d, u), p = Math.atan(r / i), m = Math.hypot(r, i), h = n;
+		let s = 2 * ((e - 1) / Pt(Math.cos(en(Rm - o)) / Math.cos(en(Rm))) - 1), c = Math.acos(i / a), l = 2 * XT(s - 1, 0, en(o / 2)), u = Math.min(en(Rm), c + en(o / 2)), d = Math.min(u, c - en(o / 2)), f = XT(s - 1, d, u), p = Math.atan(r / i), m = Math.hypot(r, i), h = n;
 		return h += Pt(a / m / Math.max(.5, Math.cos(en(o / 2)))), h += s * Pt(Math.cos(p)) / 2, h -= Pt(Math.max(1, f / l / t)) / 2, h;
 	};
 }
-var ZT = XT(9.314, 3);
-function QT(e, t) {
+var QT = ZT(9.314, 3);
+function $T(e, t) {
 	let n = (t.roundZoom ? Math.round : Math.floor)(e.zoom + Pt(e.tileSize / t.tileSize));
 	return Math.max(0, n);
 }
-function $T(e, t) {
+function eE(e, t) {
 	let n = F((15 - (Rm - e.pitch - e.fov / 2)) / 15, 0, 1), r = Math.max(500, t ?? 0);
 	return e.elevation + n * r;
 }
-function eE(e, t, n) {
+function tE(e, t, n) {
 	let r = e.planes[1], i = e.points.map((e) => {
 		let i = r[0] * e[0] + r[1] * e[1] + r[2] * e[2] + r[3];
 		if (Math.abs(i) > 1e-6) return e;
@@ -23452,9 +23452,9 @@ function eE(e, t, n) {
 		-Infinity
 	];
 	for (let e of i) for (let t = 0; t < 3; t++) o[t] = Math.min(o[t], e[t]), s[t] = Math.max(s[t], e[t]);
-	return new UT(i, a, new HT(o, s));
+	return new WT(i, a, new UT(o, s));
 }
-function tE(e, t, n, r) {
+function nE(e, t, n, r) {
 	let i = Math.hypot(t[0], t[1], t[2]);
 	if (i === 0) return {
 		frustum: e,
@@ -23462,7 +23462,7 @@ function tE(e, t, n, r) {
 	};
 	let a = 1 + r / wm, o = F(-t[3] / i, -1, 1), s = Math.cos(Math.acos(o) + Math.acos(1 / a));
 	return {
-		frustum: eE(e, Math.sqrt(a * a - 1), n),
+		frustum: tE(e, Math.sqrt(a * a - 1), n),
 		plane: [
 			t[0],
 			t[1],
@@ -23471,10 +23471,10 @@ function tE(e, t, n, r) {
 		]
 	};
 }
-function nE(e, t) {
+function rE(e, t) {
 	let n = e.getCameraFrustum(), r = e.getClippingPlane();
-	r && t.maxContentElevation > 0 && ({frustum: n, plane: r} = tE(n, r, e.cameraPosition, t.maxContentElevation));
-	let i = e.getCoveringTilesDetailsProvider(), a = i.getCenter(e), o = Km(e, a), s = e.worldCoordinateHelper.worldFromLngLat(a.lng, a.lat, e.elevation), c = $T(e, t.maxContentElevation), l = i.allowVariableZoom(e, t), u = QT(e, t), d = t.minzoom || 0, f = t.maxzoom === void 0 ? e.maxZoom : t.maxzoom, p = Math.min(Math.max(0, u), f), m = 2 ** p, h = [
+	r && t.maxContentElevation > 0 && ({frustum: n, plane: r} = nE(n, r, e.cameraPosition, t.maxContentElevation));
+	let i = e.getCoveringTilesDetailsProvider(), a = i.getCenter(e), o = Km(e, a), s = e.worldCoordinateHelper.worldFromLngLat(a.lng, a.lat, e.elevation), c = eE(e, t.maxContentElevation), l = i.allowVariableZoom(e, t), u = $T(e, t), d = t.minzoom || 0, f = t.maxzoom === void 0 ? e.maxZoom : t.maxzoom, p = Math.min(Math.max(0, u), f), m = 2 ** p, h = [
 		m * o.x,
 		m * o.y,
 		0
@@ -23497,18 +23497,18 @@ function nE(e, t) {
 			z: a.zoom
 		}, w = i.getTileBoundingVolume(C, a.wrap, c, t);
 		if (!b) {
-			let e = JT(n, w, r);
+			let e = YT(n, w, r);
 			if (e === 0) continue;
 			b = e === 2;
 		}
 		let T = i.distanceToTile2d(o.x, o.y, C, w), E = u;
-		l && (E = (t.calculateTileZoom || ZT)(e.zoom + Pt(e.tileSize / t.tileSize), T, v, y, e.fov)), E = (t.roundZoom ? Math.round : Math.floor)(E), E = Math.max(0, E);
+		l && (E = (t.calculateTileZoom || QT)(e.zoom + Pt(e.tileSize / t.tileSize), T, v, y, e.fov)), E = (t.roundZoom ? Math.round : Math.floor)(E), E = Math.max(0, E);
 		let D = Math.min(E, f);
 		if (a.wrap = i.getWrap(s, C, a.wrap), a.zoom >= D) {
 			if (a.zoom < d) continue;
 			let e = p - a.zoom, n = h[0] - .5 - (m << e), r = h[1] - .5 - (_ << e), i = t.reparseOverscaled ? Math.max(a.zoom, E) : a.zoom;
 			S.push({
-				tileID: new ib(a.zoom === f ? i : a.zoom, a.wrap, a.zoom, m, _),
+				tileID: new ab(a.zoom === f ? i : a.zoom, a.wrap, a.zoom, m, _),
 				distanceSq: it([g[0] - .5 - m, g[1] - .5 - _]),
 				tileDistanceToCamera: Math.sqrt(n * n + r * r)
 			});
@@ -23525,17 +23525,17 @@ function nE(e, t) {
 	}
 	return S.sort((e, t) => e.distanceSq - t.distanceSq).map((e) => e.tileID);
 }
-function rE(e) {
+function iE(e) {
 	return e === "raster" || e === "image" || e === "video";
 }
-function iE(e, t, n, r, i, a, o) {
+function aE(e, t, n, r, i, a, o) {
 	let s = Sn(), c = Ct(t);
 	for (let l of t) {
 		let t = e.getTileById(l.key);
-		(t.fadingDirection === 0 || t.fadeOpacity === 0) && t.resetFadeLogic(), !aE(e, t, n, s, r, i, o) && (oE(e, t, n, s, a, o) || cE(t, c, s, o) || t.resetFadeLogic());
+		(t.fadingDirection === 0 || t.fadeOpacity === 0) && t.resetFadeLogic(), !oE(e, t, n, s, r, i, o) && (sE(e, t, n, s, a, o) || lE(t, c, s, o) || t.resetFadeLogic());
 	}
 }
-function aE(e, t, n, r, i, a, o) {
+function oE(e, t, n, r, i, a, o) {
 	if (!t.hasData()) return !1;
 	let { tileID: s, fadingRole: c, fadingDirection: l, fadingParentID: u } = t;
 	if (c === 0 && l === 1 && u) return n[u.key] = u, !0;
@@ -23555,14 +23555,14 @@ function aE(e, t, n, r, i, a, o) {
 	}
 	return !1;
 }
-function oE(e, t, n, r, i, a) {
+function sE(e, t, n, r, i, a) {
 	if (!t.hasData()) return !1;
-	let o = t.tileID.children(i), s = sE(e, t, o, n, r, i, a);
+	let o = t.tileID.children(i), s = cE(e, t, o, n, r, i, a);
 	if (s) return !0;
-	for (let c of o) sE(e, t, c.children(i), n, r, i, a) && (s = !0);
+	for (let c of o) cE(e, t, c.children(i), n, r, i, a) && (s = !0);
 	return s;
 }
-function sE(e, t, n, r, i, a, o) {
+function cE(e, t, n, r, i, a, o) {
 	if (n[0].overscaledZ > a) return !1;
 	let s = !1;
 	for (let a of n) {
@@ -23582,7 +23582,7 @@ function sE(e, t, n, r, i, a, o) {
 	}
 	return s;
 }
-function cE(e, t, n, r) {
+function lE(e, t, n, r) {
 	let i = e.tileID;
 	if (e.selfFading) return !0;
 	if (e.hasData()) return !1;
@@ -23592,26 +23592,26 @@ function cE(e, t, n, r) {
 	}
 	return !1;
 }
-function lE(e, t) {
+function uE(e, t) {
 	if (t <= 0) return !1;
 	let n = Sn();
 	for (let t of e.getAllTiles()) if (t.fadeEndTime >= n) return !0;
 	return !1;
 }
-function uE(e, t) {
+function dE(e, t) {
 	let n = t.getRenderableIds();
 	for (let r of n) {
 		if (!e.neighboringTiles?.[r]) continue;
 		let n = t.getTileById(r);
-		e.neighboringTiles[r].backfilled || dE(e, n), !n.neighboringTiles?.[e.tileID.key]?.backfilled && dE(n, e);
+		e.neighboringTiles[r].backfilled || fE(e, n), !n.neighboringTiles?.[e.tileID.key]?.backfilled && fE(n, e);
 	}
 }
-function dE(e, t) {
+function fE(e, t) {
 	e.needsHillshadePrepare = !0, e.needsTerrainPrepare = !0, e.needsColorReliefPrepare = !0;
 	let n = t.tileID.canonical.x - e.tileID.canonical.x, r = t.tileID.canonical.y - e.tileID.canonical.y, i = 2 ** e.tileID.canonical.z, a = t.tileID.key;
 	(n !== 0 || r !== 0) && (Math.abs(r) > 1 || (Math.abs(n) > 1 && (Math.abs(n + i) === 1 ? n += i : Math.abs(n - i) === 1 && (n -= i)), t.dem && e.dem && (e.dem.backfillBorder(t.dem, n, r), e.neighboringTiles?.[a] && (e.neighboringTiles[a].backfilled = !0))));
 }
-var fE = class {
+var pE = class {
 	constructor() {
 		this._tiles = {};
 	}
@@ -23630,7 +23630,7 @@ var fE = class {
 		return Object.values(this._tiles);
 	}
 	getAllIds(e = !1) {
-		return e ? Object.values(this._tiles).map((e) => e.tileID).sort(cb).map((e) => e.key) : Object.keys(this._tiles);
+		return e ? Object.values(this._tiles).map((e) => e.tileID).sort(lb).map((e) => e.key) : Object.keys(this._tiles);
 	}
 	getTileById(e) {
 		return this._tiles[e];
@@ -23654,9 +23654,9 @@ var fE = class {
 		return t ? n.sort((t, n) => {
 			let r = t.tileID, i = n.tileID, a = new p(r.canonical.x, r.canonical.y)._rotate(-e), o = new p(i.canonical.x, i.canonical.y)._rotate(-e);
 			return r.overscaledZ - i.overscaledZ || o.y - a.y || o.x - a.x;
-		}).map((e) => e.tileID.key) : n.map((e) => e.tileID).sort(cb).map((e) => e.key);
+		}).map((e) => e.tileID.key) : n.map((e) => e.tileID).sort(lb).map((e) => e.key);
 	}
-}, pE = class e extends Wn {
+}, mE = class e extends Wn {
 	static {
 		this.maxUnderzooming = 10;
 	}
@@ -23670,14 +23670,14 @@ var fE = class {
 			this._sourceErrored = !1;
 		}), this.on("error", (e) => {
 			e.tile || (this._sourceErrored = this._source.loaded());
-		}), this._source = Yb(e, t, n, this), this._inViewTiles = new fE(), this._outOfViewCache = new zT(0, (e) => this._unloadTile(e)), this._timers = {}, this._maxTileCacheSize = null, this._maxTileCacheZoomLevels = null, this._rasterFadeDuration = 0, this._maxFadingAncestorLevels = 5, this._state = new VT(), this._didEmitContent = !1, this._updated = !1;
+		}), this._source = Xb(e, t, n, this), this._inViewTiles = new pE(), this._outOfViewCache = new BT(0, (e) => this._unloadTile(e)), this._timers = {}, this._maxTileCacheSize = null, this._maxTileCacheZoomLevels = null, this._rasterFadeDuration = 0, this._maxFadingAncestorLevels = 5, this._state = new HT(), this._didEmitContent = !1, this._updated = !1;
 	}
 	onAdd(e) {
 		this.map = e, this._maxTileCacheSize = e ? e._maxTileCacheSize : null, this._maxTileCacheZoomLevels = e ? e._maxTileCacheZoomLevels : null, this._source?.onAdd && this._source.onAdd(e);
 	}
 	onRemove(e) {
 		for (let e of this._inViewTiles.getAllTiles()) e.unloadVectorData();
-		this.clearTiles(), this._source?.onRemove && this._source.onRemove(e), this._inViewTiles = new fE();
+		this.clearTiles(), this._source?.onRemove && this._source.onRemove(e), this._inViewTiles = new pE();
 	}
 	loaded() {
 		if (this._sourceErrored) return !0;
@@ -23756,7 +23756,7 @@ var fE = class {
 		n.state !== "loading" && (n.state = t), await this._loadTile(n, e, t, r);
 	}
 	_tileLoaded(e, t, n, r, i) {
-		r || (e.timeAdded = Sn(), e.selfFading && (e.fadeEndTime = e.timeAdded + this._rasterFadeDuration)), n === "expired" && (e.refreshedUponExpiration = !0), this._setTileReloadTimer(t, e), !i?.unmodified && (this.getSource().type === "raster-dem" && e.dem && uE(e, this._inViewTiles), e.featureStateRevision = -1, this._state.initializeTileState(e, this.style), e.aborted || this._source.fire(new el("data", {
+		r || (e.timeAdded = Sn(), e.selfFading && (e.fadeEndTime = e.timeAdded + this._rasterFadeDuration)), n === "expired" && (e.refreshedUponExpiration = !0), this._setTileReloadTimer(t, e), !i?.unmodified && (this.getSource().type === "raster-dem" && e.dem && dE(e, this._inViewTiles), e.featureStateRevision = -1, this._state.initializeTileState(e, this.style), e.aborted || this._source.fire(new el("data", {
 			tile: e,
 			coord: e.tileID
 		})));
@@ -23826,7 +23826,7 @@ var fE = class {
 		if (!this._sourceLoaded || this._paused) return;
 		this.transform = e, this.terrain = t, this.updateCacheSize(e), this.transform.worldCoordinateHelper.wraps && this.handleWrapJump(this.transform.center.lng);
 		let n;
-		!this.used && !this.usedForTerrain ? n = [] : this._source.tileID ? n = e.getVisibleUnwrappedCoordinates(this._source.tileID).map((e) => new ib(e.canonical.z, e.wrap, e.canonical.z, e.canonical.x, e.canonical.y)) : (n = nE(e, {
+		!this.used && !this.usedForTerrain ? n = [] : this._source.tileID ? n = e.getVisibleUnwrappedCoordinates(this._source.tileID).map((e) => new ab(e.canonical.z, e.wrap, e.canonical.z, e.canonical.x, e.canonical.y)) : (n = rE(e, {
 			tileSize: this.usedForTerrain ? this.tileSize : this._source.tileSize,
 			minzoom: this._source.minzoom,
 			maxzoom: this._source.type === "vector" && this.map._zoomLevelsToOverscale !== void 0 ? Math.max(this._source.maxzoom, e.maxZoom - this.map._zoomLevelsToOverscale) : this._source.maxzoom,
@@ -23841,8 +23841,8 @@ var fE = class {
 			sourceDataType: "idle",
 			sourceId: this.id
 		}));
-		let i = QT(e, this._source), a = this._updateRetainedTiles(n, i), o = rE(this._source.type);
-		o && this._rasterFadeDuration > 0 && !t && iE(this._inViewTiles, n, a, this._maxFadingAncestorLevels, this._source.minzoom, this._source.maxzoom, this._rasterFadeDuration), o ? this._cleanUpRasterTiles(a) : this._cleanUpVectorTiles(a);
+		let i = $T(e, this._source), a = this._updateRetainedTiles(n, i), o = iE(this._source.type);
+		o && this._rasterFadeDuration > 0 && !t && aE(this._inViewTiles, n, a, this._maxFadingAncestorLevels, this._source.minzoom, this._source.maxzoom, this._rasterFadeDuration), o ? this._cleanUpRasterTiles(a) : this._cleanUpVectorTiles(a);
 	}
 	_cleanUpRasterTiles(e) {
 		for (let t of this._inViewTiles.getAllIds()) e[t] || this._removeTile(t);
@@ -23888,7 +23888,7 @@ var fE = class {
 		if (t) return t;
 		t = this._outOfViewCache.getAndRemove(e), t && (t.resetFadeLogic(), this._setTileReloadTimer(e.key, t), t.tileID = e, this._state.initializeTileState(t, this.style));
 		let n = t;
-		return t || (t = new RT(e, this._source.tileSize * e.overscaleFactor()), this._loadTile(t, e.key, t.state, !1)), t.uses++, this._inViewTiles.setTile(e.key, t), n || this._source.fire(new el("dataloading", {
+		return t || (t = new zT(e, this._source.tileSize * e.overscaleFactor()), this._loadTile(t, e.key, t.state, !1)), t.uses++, this._inViewTiles.setTile(e.key, t), n || this._source.fire(new el("dataloading", {
 			tile: t,
 			coord: t.tileID
 		})), t;
@@ -23974,19 +23974,19 @@ var fE = class {
 		return this.transform && this.transform.populateCache(t), t;
 	}
 	hasTransition() {
-		return this._source.hasTransition() ? !0 : rE(this._source.type) && lE(this._inViewTiles, this._rasterFadeDuration);
+		return this._source.hasTransition() ? !0 : iE(this._source.type) && uE(this._inViewTiles, this._rasterFadeDuration);
 	}
 	setRasterFadeDuration(e) {
 		this._rasterFadeDuration = e;
 	}
 	setFeatureState(e, t, n) {
-		e ||= Qb, this._state.updateState(e, t, n);
+		e ||= $b, this._state.updateState(e, t, n);
 	}
 	removeFeatureState(e, t, n) {
-		e ||= Qb, this._state.removeFeatureState(e, t, n);
+		e ||= $b, this._state.removeFeatureState(e, t, n);
 	}
 	getFeatureState(e, t) {
-		return e ||= Qb, this._state.getState(e, t);
+		return e ||= $b, this._state.getState(e, t);
 	}
 	setDependencies(e, t, n) {
 		let r = this._inViewTiles.getTileById(e);
@@ -24000,7 +24000,7 @@ var fE = class {
 		for (let e of this._inViewTiles.getAllTiles()) if (e.state !== "loaded" && e.state !== "errored") return !1;
 		return !0;
 	}
-}, mE = class {
+}, hE = class {
 	constructor(e, t) {
 		this.reset(e, t);
 	}
@@ -24018,14 +24018,14 @@ var fE = class {
 		return this.points[i].mult(1 - s).add(this.points[t].mult(s));
 	}
 };
-function hE(e, t, n, r, i) {
+function gE(e, t, n, r, i) {
 	return i ? e ? e(t, n) + r : r === 0 ? void 0 : r : r;
 }
-function gE(e, t) {
+function _E(e, t) {
 	let n = !0;
 	return e === "always" || (e === "never" || t === "never") && (n = !1), n;
 }
-var _E = class {
+var vE = class {
 	constructor(e, t, n) {
 		let r = this.boxCells = [], i = this.circleCells = [];
 		this.xCellCount = Math.ceil(e / n), this.yCellCount = Math.ceil(t / n);
@@ -24119,7 +24119,7 @@ var _E = class {
 			for (let o of d) if (!c.box[o]) {
 				c.box[o] = !0;
 				let d = o * 4, p = this.boxKeys[o];
-				if (e <= i[d + 2] + f && t <= i[d + 3] + f && n >= i[d + 0] - f && r >= i[d + 1] - f && (!s || s(p)) && (!l || !gE(u, p.overlapMode)) && (a.push({
+				if (e <= i[d + 2] + f && t <= i[d + 3] + f && n >= i[d + 0] - f && r >= i[d + 1] - f && (!s || s(p)) && (!l || !_E(u, p.overlapMode)) && (a.push({
 					key: p,
 					x1: i[d],
 					y1: i[d + 1],
@@ -24134,7 +24134,7 @@ var _E = class {
 			for (let o of p) if (!c.circle[o]) {
 				c.circle[o] = !0;
 				let d = o * 3, f = this.circleKeys[o];
-				if (this._circleAndRectCollide(i[d], i[d + 1], i[d + 2], e, t, n, r) && (!s || s(f)) && (!l || !gE(u, f.overlapMode))) {
+				if (this._circleAndRectCollide(i[d], i[d + 1], i[d + 2], e, t, n, r) && (!s || s(f)) && (!l || !_E(u, f.overlapMode))) {
 					let e = i[d], t = i[d + 1], n = i[d + 2];
 					if (a.push({
 						key: f,
@@ -24155,7 +24155,7 @@ var _E = class {
 			for (let t of d) if (!l.box[t]) {
 				l.box[t] = !0;
 				let n = t * 4, r = this.boxKeys[t];
-				if (this._circleAndRectCollide(c.x, c.y, c.radius, e[n + 0], e[n + 1], e[n + 2], e[n + 3]) && (!s || s(r)) && !gE(u, r.overlapMode)) return a.push(!0), !0;
+				if (this._circleAndRectCollide(c.x, c.y, c.radius, e[n + 0], e[n + 1], e[n + 2], e[n + 3]) && (!s || s(r)) && !_E(u, r.overlapMode)) return a.push(!0), !0;
 			}
 		}
 		let f = this.circleCells[i];
@@ -24164,7 +24164,7 @@ var _E = class {
 			for (let t of f) if (!l.circle[t]) {
 				l.circle[t] = !0;
 				let n = t * 3, r = this.circleKeys[t];
-				if (this._circlesCollide(e[n], e[n + 1], e[n + 2], c.x, c.y, c.radius) && (!s || s(r)) && !gE(u, r.overlapMode)) return a.push(!0), !0;
+				if (this._circlesCollide(e[n], e[n + 1], e[n + 2], c.x, c.y, c.radius) && (!s || s(r)) && !_E(u, r.overlapMode)) return a.push(!0), !0;
 			}
 		}
 	}
@@ -24195,24 +24195,24 @@ var _E = class {
 		return d * d + f * f <= n * n;
 	}
 };
-function vE(e, t) {
+function yE(e, t) {
 	let n = 1 / (t[0] * t[0] + t[1] * t[1] + t[2] * t[2]), r = 1 / (t[8] * t[8] + t[9] * t[9] + t[10] * t[10]), i = t[0] * n, a = t[4] * n, o = t[8] * r, s = t[1] * n, c = t[5] * n, l = t[9] * r, u = t[2] * n, d = t[6] * n, f = t[10] * r;
 	e[0] = i, e[1] = a, e[2] = o, e[4] = s, e[5] = c, e[6] = l, e[8] = u, e[9] = d, e[10] = f;
 	let p = t[12], m = t[13], h = t[14];
 	return e[12] = -i * p - s * m - u * h, e[13] = -a * p - c * m - d * h, e[14] = -o * p - l * m - f * h, e[3] = 0, e[7] = 0, e[11] = 0, e[15] = 1, e;
 }
-function yE(e, t) {
+function bE(e, t) {
 	return e[0] = 1 / t[0], e[1] = 0, e[2] = 0, e[3] = 0, e[4] = 0, e[5] = 1 / t[5], e[6] = 0, e[7] = 0, e[8] = 0, e[9] = 0, e[10] = 0, e[11] = 1 / t[14], e[12] = 0, e[13] = 0, e[14] = -1, e[15] = t[10] / t[14], e;
 }
-function bE(e, t) {
+function xE(e, t) {
 	let n = 1 / (t[0] * t[5] - t[1] * t[4]);
 	return e[0] = t[5] * n, e[1] = -t[1] * n, e[2] = 0, e[3] = 0, e[4] = -t[4] * n, e[5] = t[0] * n, e[6] = 0, e[7] = 0, e[8] = 0, e[9] = 0, e[10] = 1 / t[10], e[11] = 0, e[12] = 0, e[13] = 0, e[14] = 0, e[15] = 1 / t[15], e;
 }
-var xE = O();
-function SE(e, t, n) {
+var SE = O();
+function CE(e, t, n) {
 	let r = O();
 	if (!e) {
-		let { vecSouth: e, vecEast: n } = wE(t), i = b();
+		let { vecSouth: e, vecEast: n } = TE(t), i = b();
 		i[0] = n[0], i[1] = n[1], i[2] = e[0], i[3] = e[1], x(i, i), r[0] = i[0], r[1] = i[1], r[4] = i[2], r[5] = i[3];
 	}
 	return ne(r, r, [
@@ -24221,11 +24221,11 @@ function SE(e, t, n) {
 		1
 	]), r;
 }
-function CE(e, t, n, r) {
+function wE(e, t, n, r) {
 	if (e) {
 		let e = O();
 		if (!t) {
-			let { vecSouth: t, vecEast: r } = wE(n);
+			let { vecSouth: t, vecEast: r } = TE(n);
 			e[0] = r[0], e[1] = r[1], e[4] = t[0], e[5] = t[1];
 		}
 		return ne(e, e, [
@@ -24236,7 +24236,7 @@ function CE(e, t, n, r) {
 	}
 	return n.pixelsToClipSpaceMatrix;
 }
-function wE(e) {
+function TE(e) {
 	let t = Math.cos(e.rollInRadians), n = Math.sin(e.rollInRadians), r = Math.cos(e.pitchInRadians), i = Math.cos(e.bearingInRadians), a = Math.sin(e.bearingInRadians), o = Ze();
 	o[0] = -i * r * n - a * t, o[1] = -a * r * n + i * t;
 	let s = et(o);
@@ -24249,17 +24249,17 @@ function wE(e) {
 		vecSouth: o
 	};
 }
-function TE(e, t, n) {
-	return hE(e.getElevation, t, n, e.heightOffset ?? 0, e.heightAnchorGround ?? !0);
+function EE(e, t, n) {
+	return gE(e.getElevation, t, n, e.heightOffset ?? 0, e.heightAnchorGround ?? !0);
 }
-function EE(e, t, n, r) {
+function DE(e, t, n, r) {
 	let i;
 	r == null ? (i = [
 		e,
 		t,
 		0,
 		1
-	], UE(i, i, n)) : (i = [
+	], WE(i, i, n)) : (i = [
 		e,
 		t,
 		r,
@@ -24272,20 +24272,20 @@ function EE(e, t, n, r) {
 		isOccluded: !1
 	};
 }
-function DE(e, t) {
+function OE(e, t) {
 	return .5 + e / t * .5;
 }
-function OE(e, t) {
+function kE(e, t) {
 	return e.x >= -t[0] && e.x <= t[0] && e.y >= -t[1] && e.y <= t[1];
 }
-function kE(e, t, n, r, i, a, o, s, c, l, u, d) {
-	let f = r ? e.textSizeData : e.iconSizeData, m = Y_(f, n.zoom), h = [256 / t.width * 2 + 1, 256 / t.height * 2 + 1], g = r ? e.text.dynamicLayoutVertexArray : e.icon.dynamicLayoutVertexArray;
+function AE(e, t, n, r, i, a, o, s, c, l, u, d) {
+	let f = r ? e.textSizeData : e.iconSizeData, m = X_(f, n.zoom), h = [256 / t.width * 2 + 1, 256 / t.height * 2 + 1], g = r ? e.text.dynamicLayoutVertexArray : e.icon.dynamicLayoutVertexArray;
 	g.clear();
 	let _ = e.lineVertexArray, v = r ? e.text.placedSymbolArray : e.icon.placedSymbolArray, y = n.width / n.height, b = !1;
 	for (let t = 0; t < v.length; t++) {
 		let r = v.get(t);
 		if (r.hidden || r.writingMode === 2 && !b) {
-			HE(r.numGlyphs, g);
+			UE(r.numGlyphs, g);
 			continue;
 		}
 		b = !1;
@@ -24306,12 +24306,12 @@ function kE(e, t, n, r, i, a, o, s, c, l, u, d) {
 			width: n.width,
 			height: n.height,
 			translation: u
-		}, S = LE(r.anchorX, r.anchorY, x);
-		if (!OE(S.point, h)) {
-			HE(r.numGlyphs, g);
+		}, S = RE(r.anchorX, r.anchorY, x);
+		if (!kE(S.point, h)) {
+			UE(r.numGlyphs, g);
 			continue;
 		}
-		let C = S.signedDistanceFromCamera, w = DE(n.cameraToCenterDistance, C), T = J_(f, m, r), E = o ? T * n.getPitchedTextCorrection(r.anchorX, r.anchorY, l) / w : T * w, D = ME({
+		let C = S.signedDistanceFromCamera, w = OE(n.cameraToCenterDistance, C), T = Y_(f, m, r), E = o ? T * n.getPitchedTextCorrection(r.anchorX, r.anchorY, l) / w : T * w, D = NE({
 			projectionContext: x,
 			pitchedLabelPlaneMatrixInverse: a,
 			symbol: r,
@@ -24323,7 +24323,7 @@ function kE(e, t, n, r, i, a, o, s, c, l, u, d) {
 			aspectRatio: y,
 			rotateToLine: c
 		});
-		b = D.useVertical, (D.notEnoughRoom || b || D.needsFlipping && ME({
+		b = D.useVertical, (D.notEnoughRoom || b || D.needsFlipping && NE({
 			projectionContext: x,
 			pitchedLabelPlaneMatrixInverse: a,
 			symbol: r,
@@ -24334,68 +24334,68 @@ function kE(e, t, n, r, i, a, o, s, c, l, u, d) {
 			dynamicLayoutVertexArray: g,
 			aspectRatio: y,
 			rotateToLine: c
-		}).notEnoughRoom) && HE(r.numGlyphs, g);
+		}).notEnoughRoom) && UE(r.numGlyphs, g);
 	}
 	r ? e.text.dynamicLayoutVertexBuffer.updateData(g) : e.icon.dynamicLayoutVertexBuffer.updateData(g);
 }
-function AE(e, t, n, r, i, a, o, s) {
-	let c = a.glyphStartIndex + a.numGlyphs, l = a.lineStartIndex, u = a.lineStartIndex + a.lineLength, d = t.getoffsetX(a.glyphStartIndex), f = t.getoffsetX(c - 1), p = BE(e * d, n, r, i, a.segment, l, u, s, o);
+function jE(e, t, n, r, i, a, o, s) {
+	let c = a.glyphStartIndex + a.numGlyphs, l = a.lineStartIndex, u = a.lineStartIndex + a.lineLength, d = t.getoffsetX(a.glyphStartIndex), f = t.getoffsetX(c - 1), p = VE(e * d, n, r, i, a.segment, l, u, s, o);
 	if (!p) return null;
-	let m = BE(e * f, n, r, i, a.segment, l, u, s, o);
+	let m = VE(e * f, n, r, i, a.segment, l, u, s, o);
 	return !m || s.projectionCache.anyProjectionOccluded ? null : {
 		first: p,
 		last: m
 	};
 }
-function jE(e, t, n, r) {
+function ME(e, t, n, r) {
 	return e === 1 && Math.abs(n.y - t.y) > Math.abs(n.x - t.x) * r ? { useVertical: !0 } : (e === 2 ? t.y < n.y : t.x > n.x) ? { needsFlipping: !0 } : null;
 }
-function ME(e) {
+function NE(e) {
 	let { projectionContext: t, pitchedLabelPlaneMatrixInverse: n, symbol: r, fontSize: i, flip: a, keepUpright: o, glyphOffsetArray: s, dynamicLayoutVertexArray: c, aspectRatio: l, rotateToLine: u } = e, d = i / 24, f = r.lineOffsetX * d, m = r.lineOffsetY * d, h;
 	if (r.numGlyphs > 1) {
-		let e = r.glyphStartIndex + r.numGlyphs, i = r.lineStartIndex, c = r.lineStartIndex + r.lineLength, p = AE(d, s, f, m, a, r, u, t);
+		let e = r.glyphStartIndex + r.numGlyphs, i = r.lineStartIndex, c = r.lineStartIndex + r.lineLength, p = jE(d, s, f, m, a, r, u, t);
 		if (!p) return { notEnoughRoom: !0 };
-		let g = IE(p.first.point.x, p.first.point.y, t, n), _ = IE(p.last.point.x, p.last.point.y, t, n);
+		let g = LE(p.first.point.x, p.first.point.y, t, n), _ = LE(p.last.point.x, p.last.point.y, t, n);
 		if (o && !a) {
-			let e = jE(r.writingMode, g, _, l);
+			let e = ME(r.writingMode, g, _, l);
 			if (e) return e;
 		}
 		h = [p.first];
 		for (let n = r.glyphStartIndex + 1; n < e - 1; n++) {
-			let e = BE(d * s.getoffsetX(n), f, m, a, r.segment, i, c, t, u);
+			let e = VE(d * s.getoffsetX(n), f, m, a, r.segment, i, c, t, u);
 			if (!e) return { notEnoughRoom: !0 };
 			h.push(e);
 		}
 		h.push(p.last);
 	} else {
 		if (o && !a) {
-			let e = FE(t.tileAnchorPoint.x, t.tileAnchorPoint.y, t).point, i = r.lineStartIndex + r.segment + 1, a = new p(t.lineVertexArray.getx(i), t.lineVertexArray.gety(i)), o = FE(a.x, a.y, t), s = o.signedDistanceFromCamera > 0 ? o.point : NE(t.tileAnchorPoint, a, e, 1, t), c = IE(e.x, e.y, t, n), u = IE(s.x, s.y, t, n), d = jE(r.writingMode, c, u, l);
+			let e = IE(t.tileAnchorPoint.x, t.tileAnchorPoint.y, t).point, i = r.lineStartIndex + r.segment + 1, a = new p(t.lineVertexArray.getx(i), t.lineVertexArray.gety(i)), o = IE(a.x, a.y, t), s = o.signedDistanceFromCamera > 0 ? o.point : PE(t.tileAnchorPoint, a, e, 1, t), c = LE(e.x, e.y, t, n), u = LE(s.x, s.y, t, n), d = ME(r.writingMode, c, u, l);
 			if (d) return d;
 		}
-		let e = BE(d * s.getoffsetX(r.glyphStartIndex), f, m, a, r.segment, r.lineStartIndex, r.lineStartIndex + r.lineLength, t, u);
+		let e = VE(d * s.getoffsetX(r.glyphStartIndex), f, m, a, r.segment, r.lineStartIndex, r.lineStartIndex + r.lineLength, t, u);
 		if (!e || t.projectionCache.anyProjectionOccluded) return { notEnoughRoom: !0 };
 		h = [e];
 	}
-	for (let e of h) Iv(c, e.point, e.angle);
+	for (let e of h) Lv(c, e.point, e.angle);
 	return {};
 }
-function NE(e, t, n, r, i) {
-	let a = e.add(e.sub(t)._unit()), o = FE(a.x, a.y, i).point, s = n.sub(o);
+function PE(e, t, n, r, i) {
+	let a = e.add(e.sub(t)._unit()), o = IE(a.x, a.y, i).point, s = n.sub(o);
 	return n.add(s._mult(r / s.mag()));
 }
-function PE(e, t, n) {
+function FE(e, t, n) {
 	let r = t.projectionCache;
 	if (r.projections[e]) return r.projections[e];
-	let i = new p(t.lineVertexArray.getx(e), t.lineVertexArray.gety(e)), a = FE(i.x, i.y, t);
+	let i = new p(t.lineVertexArray.getx(e), t.lineVertexArray.gety(e)), a = IE(i.x, i.y, t);
 	if (a.signedDistanceFromCamera > 0) return r.projections[e] = a.point, r.anyProjectionOccluded ||= a.isOccluded, a.point;
 	let o = e - n.direction, s = n.distanceFromAnchor === 0 ? t.tileAnchorPoint : new p(t.lineVertexArray.getx(o), t.lineVertexArray.gety(o)), c = n.absOffsetX - n.distanceFromAnchor + 1;
-	return NE(s, i, n.previousVertex, c, t);
+	return PE(s, i, n.previousVertex, c, t);
 }
-function FE(e, t, n) {
+function IE(e, t, n) {
 	let r = e + n.translation[0], i = t + n.translation[1], a;
-	return n.pitchWithMap ? (a = EE(r, i, n.pitchedLabelPlaneMatrix, TE(n, r, i)), a.isOccluded = !1) : (a = n.transform.projectTileCoordinates(r, i, n.unwrappedTileID, TE(n, r, i)), a.point.x = (a.point.x * .5 + .5) * n.width, a.point.y = (-a.point.y * .5 + .5) * n.height), a;
+	return n.pitchWithMap ? (a = DE(r, i, n.pitchedLabelPlaneMatrix, EE(n, r, i)), a.isOccluded = !1) : (a = n.transform.projectTileCoordinates(r, i, n.unwrappedTileID, EE(n, r, i)), a.point.x = (a.point.x * .5 + .5) * n.width, a.point.y = (-a.point.y * .5 + .5) * n.height), a;
 }
-function IE(e, t, n, r) {
+function LE(e, t, n, r) {
 	if (n.pitchWithMap) {
 		let i = [
 			e,
@@ -24405,31 +24405,31 @@ function IE(e, t, n, r) {
 		];
 		Ve(i, i, r);
 		let a = i[0] / i[3], o = i[1] / i[3];
-		return n.transform.projectTileCoordinates(a, o, n.unwrappedTileID, TE(n, a, o)).point;
+		return n.transform.projectTileCoordinates(a, o, n.unwrappedTileID, EE(n, a, o)).point;
 	}
 	return {
 		x: e / n.width * 2 - 1,
 		y: 1 - t / n.height * 2
 	};
 }
-function LE(e, t, n) {
-	return n.transform.projectTileCoordinates(e, t, n.unwrappedTileID, TE(n, e, t));
-}
 function RE(e, t, n) {
+	return n.transform.projectTileCoordinates(e, t, n.unwrappedTileID, EE(n, e, t));
+}
+function zE(e, t, n) {
 	return e._unit()._perp()._mult(t * n);
 }
-function zE(e, t, n, r, i, a, o, s, c) {
+function BE(e, t, n, r, i, a, o, s, c) {
 	if (s.projectionCache.offsets[e]) return s.projectionCache.offsets[e];
 	let l = n.add(t);
 	if (e + c.direction < r || e + c.direction >= i) return s.projectionCache.offsets[e] = l, l;
-	let u = PE(e + c.direction, s, c), d = RE(u.sub(n), o, c.direction), f = n.add(d), p = u.add(d);
+	let u = FE(e + c.direction, s, c), d = zE(u.sub(n), o, c.direction), f = n.add(d), p = u.add(d);
 	return s.projectionCache.offsets[e] = Ht(a, l, f, p) || l, s.projectionCache.offsets[e];
 }
-function BE(e, t, n, r, i, a, o, s, c) {
+function VE(e, t, n, r, i, a, o, s, c) {
 	let l = r ? e - t : e + t, u = l > 0 ? 1 : -1, d = 0;
 	r && (u *= -1, d = Math.PI), u < 0 && (d += Math.PI);
 	let f = u > 0 ? a + i : a + i + 1, p;
-	s.projectionCache.cachedAnchorPoint ? p = s.projectionCache.cachedAnchorPoint : (p = FE(s.tileAnchorPoint.x, s.tileAnchorPoint.y, s).point, s.projectionCache.cachedAnchorPoint = p);
+	s.projectionCache.cachedAnchorPoint ? p = s.projectionCache.cachedAnchorPoint : (p = IE(s.tileAnchorPoint.x, s.tileAnchorPoint.y, s).point, s.projectionCache.cachedAnchorPoint = p);
 	let m = p, h = p, g, _, v = 0, y = 0, b = Math.abs(l), x = [], S;
 	for (; v + y <= b;) {
 		if (f += u, f < a || f >= o) return null;
@@ -24440,10 +24440,10 @@ function BE(e, t, n, r, i, a, o, s, c) {
 			distanceFromAnchor: v,
 			previousVertex: h
 		};
-		if (m = PE(f, s, e), n === 0) x.push(h), S = m.sub(h);
+		if (m = FE(f, s, e), n === 0) x.push(h), S = m.sub(h);
 		else {
 			let t, r = m.sub(h);
-			t = r.mag() === 0 ? RE(PE(f + u, s, e).sub(m), n, u) : RE(r, n, u), _ ||= h.add(t), g = zE(f, t, m, a, o, _, n, s, e), x.push(_), S = g.sub(_);
+			t = r.mag() === 0 ? zE(FE(f + u, s, e).sub(m), n, u) : zE(r, n, u), _ ||= h.add(t), g = BE(f, t, m, a, o, _, n, s, e), x.push(_), S = g.sub(_);
 		}
 		y = S.mag();
 	}
@@ -24454,7 +24454,7 @@ function BE(e, t, n, r, i, a, o, s, c) {
 		path: x
 	};
 }
-var VE = new Float32Array([
+var HE = new Float32Array([
 	-Infinity,
 	-Infinity,
 	0,
@@ -24468,34 +24468,34 @@ var VE = new Float32Array([
 	-Infinity,
 	0
 ]);
-function HE(e, t) {
+function UE(e, t) {
 	for (let n = 0; n < e; n++) {
 		let e = t.length;
-		t.resize(e + 4), t.float32.set(VE, e * 3);
+		t.resize(e + 4), t.float32.set(HE, e * 3);
 	}
 }
-function UE(e, t, n) {
+function WE(e, t, n) {
 	let r = t[0], i = t[1];
 	return e[0] = n[0] * r + n[4] * i + n[12], e[1] = n[1] * r + n[5] * i + n[13], e[3] = n[3] * r + n[7] * i + n[15], e;
 }
-function WE(e, t) {
-	let n = xE;
-	return bE(n, t.pitchedLabelPlaneMatrix), e.map((e) => {
-		let r = EE(e.x, e.y, n, TE(t, e.x, e.y)), i = t.transform.projectTileCoordinates(r.point.x, r.point.y, t.unwrappedTileID, TE(t, r.point.x, r.point.y));
+function GE(e, t) {
+	let n = SE;
+	return xE(n, t.pitchedLabelPlaneMatrix), e.map((e) => {
+		let r = DE(e.x, e.y, n, EE(t, e.x, e.y)), i = t.transform.projectTileCoordinates(r.point.x, r.point.y, t.unwrappedTileID, EE(t, r.point.x, r.point.y));
 		return i.point.x = (i.point.x * .5 + .5) * t.width, i.point.y = (-i.point.y * .5 + .5) * t.height, i;
 	});
 }
-function GE(e) {
+function KE(e) {
 	let t = 0, n = 0, r = 0, i = 0;
 	for (let a = 0; a < e.length; a++) e[a].isOccluded ? (r = a + 1, i = 0) : (i++, i > n && (n = i, t = r));
 	return e.slice(t, t + n);
 }
-var KE = class {
-	constructor(e, t = new _E(e.width + 200, e.height + 200, 25), n = new _E(e.width + 200, e.height + 200, 25)) {
+var qE = class {
+	constructor(e, t = new vE(e.width + 200, e.height + 200, 25), n = new vE(e.width + 200, e.height + 200, 25)) {
 		this.transform = e, this.grid = t, this.ignoredGrid = n, this.pitchFactor = Math.cos(e.pitch * Math.PI / 180) * e.cameraToCenterDistance, this.screenRightBoundary = e.width + 100, this.screenBottomBoundary = e.height + 100, this.gridRightBoundary = e.width + 200, this.gridBottomBoundary = e.height + 200, this.perspectiveRatioCutoff = .6;
 	}
 	placeCollisionBox(e, t, n, r, i, a, o, s, c, l, u, d, f = 0, p = !0) {
-		let m = e.anchorPointX + s[0], h = e.anchorPointY + s[1], g = this.projectAndGetPerspectiveRatio(m, h, i, hE(l, m, h, f, p), d), _ = n * g.perspectiveRatio, v;
+		let m = e.anchorPointX + s[0], h = e.anchorPointY + s[1], g = this.projectAndGetPerspectiveRatio(m, h, i, gE(l, m, h, f, p), d), _ = n * g.perspectiveRatio, v;
 		if (!a && !o) {
 			let t = g.x + (u ? u.x * _ : 0), n = g.y + (u ? u.y * _ : 0);
 			v = {
@@ -24549,9 +24549,9 @@ var KE = class {
 			width: this.transform.width,
 			height: this.transform.height,
 			translation: f
-		}, C = AE(v, r, b, x, !1, t, !1, S), w = !1, T = !1, E = !0;
+		}, C = jE(v, r, b, x, !1, t, !1, S), w = !1, T = !1, E = !0;
 		if (C) {
-			let t = u * .5 * _ + d, n = new p(-100, -100), r = new p(this.screenRightBoundary, this.screenBottomBoundary), i = new mE(), a = C.first, o = C.last, f = [];
+			let t = u * .5 * _ + d, n = new p(-100, -100), r = new p(this.screenRightBoundary, this.screenBottomBoundary), i = new hE(), a = C.first, o = C.last, f = [];
 			for (let e = a.path.length - 1; e >= 1; e--) f.push(a.path[e]);
 			for (let e = 1; e < o.path.length; e++) f.push(o.path[e]);
 			let m = t * 2.5;
@@ -24563,7 +24563,7 @@ var KE = class {
 			if (f.length > 0) {
 				let e = f[0].clone(), t = f[0].clone();
 				for (let n = 1; n < f.length; n++) e.x = Math.min(e.x, f[n].x), e.y = Math.min(e.y, f[n].y), t.x = Math.max(t.x, f[n].x), t.y = Math.max(t.y, f[n].y);
-				g = e.x >= n.x && t.x <= r.x && e.y >= n.y && t.y <= r.y ? [f] : t.x < n.x || e.x > r.x || t.y < n.y || e.y > r.y ? [] : ov([f], n.x, n.y, r.x, r.y);
+				g = e.x >= n.x && t.x <= r.x && e.y >= n.y && t.y <= r.y ? [f] : t.x < n.x || e.x > r.x || t.y < n.y || e.y > r.y ? [] : sv([f], n.x, n.y, r.x, r.y);
 			}
 			for (let n of g) {
 				i.reset(n, t * .25);
@@ -24588,7 +24588,7 @@ var KE = class {
 		};
 	}
 	projectPathToScreenSpace(e, t) {
-		return GE(WE(e, t));
+		return KE(GE(e, t));
 	}
 	queryRenderedSymbols(e) {
 		if (e.length === 0 || this.grid.keysLength() === 0 && this.ignoredGrid.keysLength() === 0) return {};
@@ -24635,7 +24635,7 @@ var KE = class {
 				t,
 				0,
 				1
-			], UE(n, n, i)) : (n = [
+			], WE(n, n, i)) : (n = [
 				e,
 				t,
 				r,
@@ -24682,10 +24682,10 @@ var KE = class {
 	_projectCollisionBox(e, t, n, r, i, a, o, s, c, l, u, d = 0, f = !0) {
 		let m = 1, h = 0, g = 0, _ = 1, v = e.anchorPointX + o[0], y = e.anchorPointY + o[1];
 		if (a && !i) {
-			let e = this.projectAndGetPerspectiveRatio(v + 1, y, r, hE(c, v + 1, y, d, f), u), t = e.x - s.x, n = e.y - s.y, i = Math.atan(n / t) + (t < 0 ? Math.PI : 0), a = Math.sin(i), o = Math.cos(i);
+			let e = this.projectAndGetPerspectiveRatio(v + 1, y, r, gE(c, v + 1, y, d, f), u), t = e.x - s.x, n = e.y - s.y, i = Math.atan(n / t) + (t < 0 ? Math.PI : 0), a = Math.sin(i), o = Math.cos(i);
 			m = o, h = a, g = -a, _ = o;
 		} else if (!a && i) {
-			let e = wE(this.transform);
+			let e = TE(this.transform);
 			m = e.vecEast[0], h = e.vecEast[1], g = e.vecSouth[0], _ = e.vecSouth[1];
 		}
 		let b = s.x, x = s.y, S = t;
@@ -24731,7 +24731,7 @@ var KE = class {
 		for (let { offsetX: e, offsetY: t } of k) A.push(new p(b + m * e + g * t, x + h * e + _ * t));
 		let j = !1;
 		if (i) {
-			let e = A.map((e) => this.projectAndGetPerspectiveRatio(e.x, e.y, r, hE(c, e.x, e.y, d, f), u));
+			let e = A.map((e) => this.projectAndGetPerspectiveRatio(e.x, e.y, r, gE(c, e.x, e.y, d, f), u));
 			j = e.some((e) => !e.isOccluded), A = e.map((e) => new p(e.x, e.y));
 		} else j = !0;
 		return {
@@ -24739,29 +24739,29 @@ var KE = class {
 			allPointsOccluded: !j
 		};
 	}
-}, qE = class {
+}, JE = class {
 	constructor(e, t, n, r) {
 		this.opacity = e ? Math.max(0, Math.min(1, e.opacity + (e.placed ? t : -t))) : r && n ? 1 : 0, this.placed = n;
 	}
 	isHidden() {
 		return this.opacity === 0 && !this.placed;
 	}
-}, JE = class {
+}, YE = class {
 	constructor(e, t, n, r, i) {
-		this.text = new qE(e ? e.text : null, t, n, i), this.icon = new qE(e ? e.icon : null, t, r, i);
+		this.text = new JE(e ? e.text : null, t, n, i), this.icon = new JE(e ? e.icon : null, t, r, i);
 	}
 	isHidden() {
 		return this.text.isHidden() && this.icon.isHidden();
 	}
-}, YE = class {
+}, XE = class {
 	constructor(e, t, n) {
 		this.text = e, this.icon = t, this.skipFade = n;
 	}
-}, XE = class {
+}, ZE = class {
 	constructor(e, t, n, r, i) {
 		this.bucketInstanceId = e, this.featureIndex = t, this.sourceLayerIndex = n, this.bucketIndex = r, this.tileID = i;
 	}
-}, ZE = class {
+}, QE = class {
 	constructor(e) {
 		this.crossSourceCollisions = e, this.maxGroupID = 0, this.collisionGroups = {};
 	}
@@ -24780,13 +24780,13 @@ var KE = class {
 		return this.collisionGroups[e];
 	}
 };
-function QE(e, t, n, r, i) {
-	let { horizontalAlign: a, verticalAlign: o } = T_(e), s = -(a - .5) * t, c = -(o - .5) * n;
+function $E(e, t, n, r, i) {
+	let { horizontalAlign: a, verticalAlign: o } = D_(e), s = -(a - .5) * t, c = -(o - .5) * n;
 	return new p(s + r[0] * i, c + r[1] * i);
 }
-var $E = qh.members.find((e) => e.name === "crossTileID").offset / 4, eD = class {
+var eD = Jh.members.find((e) => e.name === "crossTileID").offset / 4, tD = class {
 	constructor(e, t, n, r, i) {
-		this.transform = e.clone(), this.terrain = t, this.collisionIndex = new KE(this.transform), this.placements = {}, this.opacities = {}, this.variableOffsets = {}, this.stale = !1, this.commitTime = 0, this.fadeDuration = n, this.retainedQueryData = {}, this.collisionGroups = new ZE(r), this.collisionCircleArrays = {}, this.collisionBoxArrays = /* @__PURE__ */ new Map(), this.lastOpacityInputs = /* @__PURE__ */ new WeakMap(), this.prevPlacement = i, i && (i.prevPlacement = void 0), this.placedOrientations = {};
+		this.transform = e.clone(), this.terrain = t, this.collisionIndex = new qE(this.transform), this.placements = {}, this.opacities = {}, this.variableOffsets = {}, this.stale = !1, this.commitTime = 0, this.fadeDuration = n, this.retainedQueryData = {}, this.collisionGroups = new QE(r), this.collisionCircleArrays = {}, this.collisionBoxArrays = /* @__PURE__ */ new Map(), this.lastOpacityInputs = /* @__PURE__ */ new WeakMap(), this.prevPlacement = i, i && (i.prevPlacement = void 0), this.placedOrientations = {};
 	}
 	_getTerrainElevationFunc(e) {
 		let t = this.terrain;
@@ -24795,8 +24795,8 @@ var $E = qh.members.find((e) => e.name === "crossTileID").offset / 4, eD = class
 	getBucketParts(e, t, n, r) {
 		let i = n.getBucket(t), a = n.latestFeatureIndex;
 		if (!i || !a || t.id !== i.layerIds[0]) return;
-		let o = n.collisionBoxArray, s = i.layers[0].layout, c = i.layers[0].paint, l = 2 ** (this.transform.zoom - n.tileID.overscaledZ), u = n.tileSize / P, d = n.tileID.toUnwrapped(), f = s.get("text-rotation-alignment") === "map", p = at(n, 1, this.transform.zoom), m = ft(this.collisionIndex.transform, n, c.get("text-translate"), c.get("text-translate-anchor")), h = ft(this.collisionIndex.transform, n, c.get("icon-translate"), c.get("icon-translate-anchor")), g = SE(f, this.transform, p);
-		this.retainedQueryData[i.bucketInstanceId] = new XE(i.bucketInstanceId, a, i.sourceLayerIndex, i.index, n.tileID);
+		let o = n.collisionBoxArray, s = i.layers[0].layout, c = i.layers[0].paint, l = 2 ** (this.transform.zoom - n.tileID.overscaledZ), u = n.tileSize / P, d = n.tileID.toUnwrapped(), f = s.get("text-rotation-alignment") === "map", p = at(n, 1, this.transform.zoom), m = ft(this.collisionIndex.transform, n, c.get("text-translate"), c.get("text-translate-anchor")), h = ft(this.collisionIndex.transform, n, c.get("icon-translate"), c.get("icon-translate-anchor")), g = CE(f, this.transform, p);
+		this.retainedQueryData[i.bucketInstanceId] = new ZE(i.bucketInstanceId, a, i.sourceLayerIndex, i.index, n.tileID);
 		let _ = {
 			bucket: i,
 			layout: s,
@@ -24808,7 +24808,7 @@ var $E = qh.members.find((e) => e.name === "crossTileID").offset / 4, eD = class
 			textPixelRatio: u,
 			holdingForFade: n.holdingForSymbolFade(),
 			collisionBoxArray: o,
-			partiallyEvaluatedTextSize: Y_(i.textSizeData, this.transform.zoom),
+			partiallyEvaluatedTextSize: X_(i.textSizeData, this.transform.zoom),
 			collisionGroup: this.collisionGroups.get(i.sourceID)
 		};
 		if (r) for (let t of i.sortKeyRanges) {
@@ -24827,7 +24827,7 @@ var $E = qh.members.find((e) => e.name === "crossTileID").offset / 4, eD = class
 		});
 	}
 	attemptAnchorPlacement(e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x) {
-		let S = bv[e.textAnchor], C = [e.textOffset0, e.textOffset1], w = QE(S, n, r, C, i), T = this.collisionIndex.placeCollisionBox(t, d, s, c, l, o, a, h, u.predicate, v, w, y, b, x);
+		let S = xv[e.textAnchor], C = [e.textOffset0, e.textOffset1], w = $E(S, n, r, C, i), T = this.collisionIndex.placeCollisionBox(t, d, s, c, l, o, a, h, u.predicate, v, w, y, b, x);
 		if ((!_ || this.collisionIndex.placeCollisionBox(_, d, s, c, l, o, a, g, u.predicate, v, w, y, b, x).placeable) && T.placeable) {
 			let e;
 			if (this.prevPlacement?.variableOffsets[f.crossTileID] && this.prevPlacement?.placements[f.crossTileID]?.text && (e = this.prevPlacement.variableOffsets[f.crossTileID].anchor), f.crossTileID === 0) throw Error("symbolInstance.crossTileID can't be 0");
@@ -24845,12 +24845,12 @@ var $E = qh.members.find((e) => e.name === "crossTileID").offset / 4, eD = class
 		}
 	}
 	placeLayerBucketPart(e, t, n) {
-		let { bucket: r, layout: i, translationText: a, translationIcon: o, unwrappedTileID: s, pitchedLabelPlaneMatrix: c, textPixelRatio: l, holdingForFade: u, collisionBoxArray: d, partiallyEvaluatedTextSize: f, collisionGroup: p } = e.parameters, m = i.get("text-optional"), h = i.get("icon-optional"), g = Nv(i, "text-overlap", "text-allow-overlap"), _ = g === "always", v = Nv(i, "icon-overlap", "icon-allow-overlap"), y = v === "always", b = i.get("text-rotation-alignment") === "map", x = i.get("text-pitch-alignment") === "map", S = i.get("icon-text-fit") !== "none", C = i.get("symbol-z-order") === "viewport-y", w = i.get("symbol-height-anchor") === "ground", T = _ && (y || !r.hasIconData() || h), E = y && (_ || !r.hasTextData() || m);
+		let { bucket: r, layout: i, translationText: a, translationIcon: o, unwrappedTileID: s, pitchedLabelPlaneMatrix: c, textPixelRatio: l, holdingForFade: u, collisionBoxArray: d, partiallyEvaluatedTextSize: f, collisionGroup: p } = e.parameters, m = i.get("text-optional"), h = i.get("icon-optional"), g = Pv(i, "text-overlap", "text-allow-overlap"), _ = g === "always", v = Pv(i, "icon-overlap", "icon-allow-overlap"), y = v === "always", b = i.get("text-rotation-alignment") === "map", x = i.get("text-pitch-alignment") === "map", S = i.get("icon-text-fit") !== "none", C = i.get("symbol-z-order") === "viewport-y", w = i.get("symbol-height-anchor") === "ground", T = _ && (y || !r.hasIconData() || h), E = y && (_ || !r.hasTextData() || m);
 		!r.collisionArrays && d && r.deserializeCollisionBoxes(d);
 		let D = this.retainedQueryData[r.bucketInstanceId].tileID, O = this._getTerrainElevationFunc(D), k = this.transform.getFastPathSimpleProjectionMatrix(D), A = (e, d, y) => {
 			if (t[e.crossTileID]) return;
 			if (u) {
-				this.placements[e.crossTileID] = new YE(!1, !1, !1);
+				this.placements[e.crossTileID] = new XE(!1, !1, !1);
 				return;
 			}
 			let C = e.heightOffset, A = !1, j = !1, ee = !0, te = null, M = {
@@ -24891,7 +24891,7 @@ var $E = qh.members.find((e) => e.name === "crossTileID").offset / 4, eD = class
 						};
 					}), t(M?.placeable);
 				} else {
-					let f = bv[this.prevPlacement?.variableOffsets[e.crossTileID]?.anchor], m = (t, i, d) => {
+					let f = xv[this.prevPlacement?.variableOffsets[e.crossTileID]?.anchor], m = (t, i, d) => {
 						let m = t.x2 - t.x1, h = t.y2 - t.y1, _ = e.textBoxScale, y = S && v === "never" ? i : null, T = null, E = g === "never" ? 1 : 2, j = "never";
 						f && E++;
 						for (let n = 0; n < E; n++) {
@@ -24926,7 +24926,7 @@ var $E = qh.members.find((e) => e.name === "crossTileID").offset / 4, eD = class
 				}
 			}
 			if (re = M, A = re?.placeable, ee = re?.offscreen, e.useRuntimeCollisionCircles && e.centerJustifiedTextSymbolIndex >= 0) {
-				let t = r.text.placedSymbolArray.get(e.centerJustifiedTextSymbolIndex), o = J_(r.textSizeData, f, t), l = i.get("text-padding"), u = e.collisionCircleDiameter;
+				let t = r.text.placedSymbolArray.get(e.centerJustifiedTextSymbolIndex), o = Y_(r.textSizeData, f, t), l = i.get("text-padding"), u = e.collisionCircleDiameter;
 				ie = this.collisionIndex.placeCollisionCircles(g, t, r.lineVertexArray, r.glyphOffsetArray, o, s, c, n, x, p.predicate, u, l, a, O), ie.circles.length && ie.collisionDetected && !n && L("Collisions detected, but collision boxes are not shown"), A = _ || ie.circles.length > 0 && !ie.collisionDetected, ee &&= ie.offscreen;
 			}
 			if (d.iconFeatureIndex && (ce = d.iconFeatureIndex), d.iconBox) {
@@ -24939,7 +24939,7 @@ var $E = qh.members.find((e) => e.name === "crossTileID").offset / 4, eD = class
 			if (fe && (ne && ne.placeable && se ? this.collisionIndex.insertCollisionBox(re.box, g, i.get("text-ignore-placement"), r.bucketInstanceId, se, p.ID) : this.collisionIndex.insertCollisionBox(re.box, g, i.get("text-ignore-placement"), r.bucketInstanceId, oe, p.ID)), pe && this.collisionIndex.insertCollisionBox(ae.box, v, i.get("icon-ignore-placement"), r.bucketInstanceId, ce, p.ID), ie && A && this.collisionIndex.insertCollisionCircles(ie.circles, g, i.get("text-ignore-placement"), r.bucketInstanceId, oe, p.ID), n && this.storeCollisionData(r.bucketInstanceId, y, d, re, ae, ie), e.crossTileID === 0) throw Error("symbolInstance.crossTileID can't be 0");
 			if (r.bucketInstanceId === 0) throw Error("bucket.bucketInstanceId can't be 0");
 			let me = (A || T) && !re?.occluded, he = (j || E) && !ae?.occluded;
-			this.placements[e.crossTileID] = new YE(me, he, ee || r.justReloaded), t[e.crossTileID] = !0;
+			this.placements[e.crossTileID] = new XE(me, he, ee || r.justReloaded), t[e.crossTileID] = !0;
 		};
 		if (C) {
 			if (e.symbolInstanceStart !== 0) throw Error("bucket.bucketInstanceId should be 0");
@@ -24973,7 +24973,7 @@ var $E = qh.members.find((e) => e.name === "crossTileID").offset / 4, eD = class
 			center: n.centerJustifiedTextSymbolIndex,
 			right: n.rightJustifiedTextSymbolIndex
 		}, a;
-		a = r === 2 ? n.verticalPlacedTextSymbolIndex : i[Tv(t)];
+		a = r === 2 ? n.verticalPlacedTextSymbolIndex : i[Ev(t)];
 		let o = [
 			n.leftJustifiedTextSymbolIndex,
 			n.centerJustifiedTextSymbolIndex,
@@ -24998,12 +24998,12 @@ var $E = qh.members.find((e) => e.name === "crossTileID").offset / 4, eD = class
 		let r = t ? t.symbolFadeChange(e) : 1, i = t ? t.opacities : {}, a = t ? t.variableOffsets : {}, o = t ? t.placedOrientations : {};
 		for (let e in this.placements) {
 			let t = this.placements[e], a = i[e];
-			a ? (this.opacities[e] = new JE(a, r, t.text, t.icon), n ||= t.text !== a.text.placed, n ||= t.icon !== a.icon.placed) : (this.opacities[e] = new JE(null, r, t.text, t.icon, t.skipFade), n ||= t.text || t.icon);
+			a ? (this.opacities[e] = new YE(a, r, t.text, t.icon), n ||= t.text !== a.text.placed, n ||= t.icon !== a.icon.placed) : (this.opacities[e] = new YE(null, r, t.text, t.icon, t.skipFade), n ||= t.text || t.icon);
 		}
 		for (let e in i) {
 			let t = i[e];
 			if (!this.opacities[e]) {
-				let i = new JE(t, r, !1, !1);
+				let i = new YE(t, r, !1, !1);
 				i.isHidden() || (this.opacities[e] = i, n ||= t.text.placed, n ||= t.icon.placed);
 			}
 		}
@@ -25029,7 +25029,7 @@ var $E = qh.members.find((e) => e.name === "crossTileID").offset / 4, eD = class
 		}, this.lastOpacityInputs.set(e, r), i = !0);
 		let { crossTileIDs: a, duplicates: o } = r, s = e.symbolInstances.uint32, c = e.symbolInstances.bytesPerElement / 4;
 		for (let e = 0; e < n; e++) {
-			let n = s[e * c + $E], r = !!t[n];
+			let n = s[e * c + eD], r = !!t[n];
 			t[n] = !0, (a[e] !== n || o[e] !== r) && (a[e] = n, o[e] = r, i = !0);
 		}
 		return {
@@ -25039,7 +25039,7 @@ var $E = qh.members.find((e) => e.name === "crossTileID").offset / 4, eD = class
 	}
 	updateBucketOpacities(e, t, n, r) {
 		e.hasTextData() && (e.text.opacityVertexArray.clear(), e.text.hasVisibleVertices = !1), e.hasIconData() && (e.icon.opacityVertexArray.clear(), e.icon.hasVisibleVertices = !1), e.hasIconCollisionBoxData() && e.iconCollisionBox.collisionVertexArray.clear(), e.hasTextCollisionBoxData() && e.textCollisionBox.collisionVertexArray.clear();
-		let i = e.layers[0], a = i.layout, o = new JE(null, 0, !1, !1, !0), s = a.get("text-allow-overlap"), c = a.get("icon-allow-overlap"), l = i._unevaluatedLayout.hasValue("text-variable-anchor") || i._unevaluatedLayout.hasValue("text-variable-anchor-offset"), u = a.get("text-rotation-alignment") === "map", d = a.get("text-pitch-alignment") === "map", f = a.get("icon-text-fit") !== "none", m = new JE(null, 0, s && (c || !e.hasIconData() || a.get("icon-optional")), c && (s || !e.hasTextData() || a.get("text-optional")), !0);
+		let i = e.layers[0], a = i.layout, o = new YE(null, 0, !1, !1, !0), s = a.get("text-allow-overlap"), c = a.get("icon-allow-overlap"), l = i._unevaluatedLayout.hasValue("text-variable-anchor") || i._unevaluatedLayout.hasValue("text-variable-anchor-offset"), u = a.get("text-rotation-alignment") === "map", d = a.get("text-pitch-alignment") === "map", f = a.get("icon-text-fit") !== "none", m = new YE(null, 0, s && (c || !e.hasIconData() || a.get("icon-optional")), c && (s || !e.hasTextData() || a.get("text-optional")), !0);
 		!e.collisionArrays && r && (e.hasIconCollisionBoxData() || e.hasTextCollisionBoxData()) && e.deserializeCollisionBoxes(r);
 		let h = (e, t, n) => {
 			for (let r = 0; r < t / 4; r++) e.opacityVertexArray.emplaceBack(n);
@@ -25089,16 +25089,16 @@ var $E = qh.members.find((e) => e.name === "crossTileID").offset / 4, eD = class
 						let r = !0;
 						if (l) {
 							let e = this.variableOffsets[s];
-							e ? (t = QE(e.anchor, e.width, e.height, e.textOffset, e.textBoxScale), u && t._rotate(d ? -this.transform.bearingInRadians : this.transform.bearingInRadians)) : r = !1;
+							e ? (t = $E(e.anchor, e.width, e.height, e.textOffset, e.textBoxScale), u && t._rotate(d ? -this.transform.bearingInRadians : this.transform.bearingInRadians)) : r = !1;
 						}
 						if (n.textBox || n.verticalTextBox) {
 							let i;
-							n.textBox && (i = x), n.verticalTextBox && (i = S), tD(e.textCollisionBox.collisionVertexArray, _.text.placed, !r || i, C.text, t.x, t.y);
+							n.textBox && (i = x), n.verticalTextBox && (i = S), nD(e.textCollisionBox.collisionVertexArray, _.text.placed, !r || i, C.text, t.x, t.y);
 						}
 					}
 					if (n.iconBox || n.verticalIconBox) {
 						let r = !(S || !n.verticalIconBox), i;
-						n.iconBox && (i = r), n.verticalIconBox && (i = !r), tD(e.iconCollisionBox.collisionVertexArray, _.icon.placed, i, C.icon, f ? t.x : 0, f ? t.y : 0);
+						n.iconBox && (i = r), n.verticalIconBox && (i = !r), nD(e.iconCollisionBox.collisionVertexArray, _.icon.placed, i, C.icon, f ? t.x : 0, f ? t.y : 0);
 					}
 				}
 			}
@@ -25124,7 +25124,7 @@ var $E = qh.members.find((e) => e.name === "crossTileID").offset / 4, eD = class
 		this.stale = !0;
 	}
 };
-function tD(e, t, n, r, i, a) {
+function nD(e, t, n, r, i, a) {
 	(!r || r.length === 0) && (r = [
 		0,
 		0,
@@ -25134,12 +25134,12 @@ function tD(e, t, n, r, i, a) {
 	let o = r[0] - 100, s = r[1] - 100, c = r[2] - 100, l = r[3] - 100;
 	e.emplaceBack(+!!t, +!!n, i || 0, a || 0, o, s), e.emplaceBack(+!!t, +!!n, i || 0, a || 0, c, s), e.emplaceBack(+!!t, +!!n, i || 0, a || 0, c, l), e.emplaceBack(+!!t, +!!n, i || 0, a || 0, o, l);
 }
-var nD = 2 ** 25, rD = 2 ** 24, iD = 2 ** 17, aD = 2 ** 16;
+var rD = 2 ** 25, zee = 2 ** 24, iD = 2 ** 17, aD = 2 ** 16;
 function oD(e) {
 	if (e.opacity === 0 && !e.placed) return 0;
 	if (e.opacity === 1 && e.placed) return sD;
 	let t = +!!e.placed, n = Math.floor(e.opacity * 127);
-	return n * nD + t * rD + n * iD + t * aD + n * 512 + t * 256 + n * 2 + t;
+	return n * rD + t * zee + n * iD + t * aD + n * 512 + t * 256 + n * 2 + t;
 }
 var sD = 4294967295, cD = class {
 	constructor(e) {
@@ -25159,7 +25159,7 @@ var sD = 4294967295, cD = class {
 	}
 }, lD = class {
 	constructor(e, t, n, r, i, a, o, s) {
-		this.placement = new eD(e, t, a, o, s), this._currentPlacementIndex = n.length - 1, this._forceFullPlacement = r, this._showCollisionBoxes = i, this._done = !1;
+		this.placement = new tD(e, t, a, o, s), this._currentPlacementIndex = n.length - 1, this._forceFullPlacement = r, this._showCollisionBoxes = i, this._done = !1;
 	}
 	isDone() {
 		return this._done;
@@ -25168,7 +25168,7 @@ var sD = 4294967295, cD = class {
 		let r = Sn(), i = () => !this._forceFullPlacement && Sn() - r > 2;
 		for (; this._currentPlacementIndex >= 0;) {
 			let r = t[e[this._currentPlacementIndex]], a = this.placement.collisionIndex.transform.zoom;
-			if (Yv(r) && r.layout && (!r.minzoom || r.minzoom <= a) && (!r.maxzoom || r.maxzoom > a)) {
+			if (Xv(r) && r.layout && (!r.minzoom || r.minzoom <= a) && (!r.maxzoom || r.maxzoom > a)) {
 				if (this._inProgressLayer ||= new cD(r), this._inProgressLayer.continuePlacement(n[r.source], this.placement, this._showCollisionBoxes, r, i)) return;
 				delete this._inProgressLayer;
 			}
@@ -25574,10 +25574,10 @@ var PD = "#define PROJECTION_MERCATOR", FD = "mercator", ID = class {
 		if (this._cachedMesh) return this._cachedMesh;
 		let a = new Du();
 		a.emplaceBack(0, 0), a.emplaceBack(P, 0), a.emplaceBack(0, P), a.emplaceBack(P, P);
-		let o = e.createVertexBuffer(a, Lb.members), s = Yu.simpleSegment(0, 0, 4, 2), c = new Wu();
+		let o = e.createVertexBuffer(a, Rb.members), s = Yu.simpleSegment(0, 0, 4, 2), c = new Wu();
 		c.emplaceBack(1, 0, 2), c.emplaceBack(1, 2, 3);
 		let l = e.createIndexBuffer(c);
-		return this._cachedMesh = new Ib(o, l, s), this._cachedMesh;
+		return this._cachedMesh = new Lb(o, l, s), this._cachedMesh;
 	}
 	recalculate() {}
 	hasTransition() {
@@ -25881,7 +25881,7 @@ var JD = class {
 		this._cameraState.width = e, this._cameraState.height = t, n && this.constrainInternal(), this._calcMatrices();
 	}
 	getMaxBounds() {
-		return !this._cameraState.lngRange && this._cameraState.latRange[0] === -85.051129 && this._cameraState.latRange[1] === 85.051129 ? null : new Xy([
+		return !this._cameraState.lngRange && this._cameraState.latRange[0] === -85.051129 && this._cameraState.latRange[1] === 85.051129 ? null : new Zy([
 			this._cameraState.lngRange?.[0] ?? -Infinity,
 			this._cameraState.latRange[0],
 			this._cameraState.lngRange?.[1] ?? Infinity,
@@ -26022,11 +26022,11 @@ var JD = class {
 	getTileBoundingVolume(e, t, n, r) {
 		let i = Math.min(0, n), a = Math.max(0, n);
 		if (r?.terrain) {
-			let n = new ib(e.z, t, e.z, e.x, e.y), o = r.terrain.getMinMaxElevation(n);
+			let n = new ab(e.z, t, e.z, e.x, e.y), o = r.terrain.getMinMaxElevation(n);
 			i = o.minElevation ?? i, a = o.maxElevation ?? a;
 		}
 		let o = 1 << e.z;
-		return new HT([
+		return new UT([
 			t + e.x / o,
 			e.y / o,
 			i
@@ -26388,15 +26388,15 @@ var rO = class e {
 		return this._mercatorMatrix;
 	}
 	getVisibleUnwrappedCoordinates(e) {
-		let t = [new rb(0, e)];
+		let t = [new ib(0, e)];
 		if (this._cameraState.renderWorldCopies && this.worldCoordinateHelper.wraps) {
 			let n = this.screenPointToMercatorCoordinate(new p(0, 0)), r = this.screenPointToMercatorCoordinate(new p(this._cameraState.width, 0)), i = this.screenPointToMercatorCoordinate(new p(this._cameraState.width, this._cameraState.height)), a = this.screenPointToMercatorCoordinate(new p(0, this._cameraState.height)), o = Math.floor(Math.min(n.x, r.x, i.x, a.x)), s = Math.floor(Math.max(n.x, r.x, i.x, a.x));
-			for (let n = o - 1; n <= s + 1; n++) n !== 0 && t.push(new rb(n, e));
+			for (let n = o - 1; n <= s + 1; n++) n !== 0 && t.push(new ib(n, e));
 		}
 		return t;
 	}
 	getCameraFrustum() {
-		return UT.fromInvProjectionMatrix(this._invViewProjMatrix, VD(this._cameraState));
+		return WT.fromInvProjectionMatrix(this._invViewProjMatrix, VD(this._cameraState));
 	}
 	getClippingPlane() {
 		return null;
@@ -26542,7 +26542,7 @@ var rO = class e {
 	}
 	getBounds() {
 		let e = Math.max(0, this._cameraState.height / 2 - this._getHorizon());
-		return new Xy().extend(this.screenPointToLocation(new p(0, e))).extend(this.screenPointToLocation(new p(this._cameraState.width, e))).extend(this.screenPointToLocation(new p(this._cameraState.width, this._cameraState.height))).extend(this.screenPointToLocation(new p(0, this._cameraState.height)));
+		return new Zy().extend(this.screenPointToLocation(new p(0, e))).extend(this.screenPointToLocation(new p(this._cameraState.width, e))).extend(this.screenPointToLocation(new p(this._cameraState.width, this._cameraState.height))).extend(this.screenPointToLocation(new p(0, this._cameraState.height)));
 	}
 	isPointOnMapSurface(e, t) {
 		if (t) return this.screenTerrainPointToMercatorCoordinate(e, t) != null;
@@ -26552,7 +26552,7 @@ var rO = class e {
 		return this.worldCoordinateHelper.hasLngLat(r.x, r.y);
 	}
 	calculatePosMatrix(e, t = !1, n = !1) {
-		let r = e.key ?? ab(e.wrap, e.canonical.z, e.canonical.z, e.canonical.x, e.canonical.y), i = t ? this._alignedPosMatrixCache : this._posMatrixCache;
+		let r = e.key ?? ob(e.wrap, e.canonical.z, e.canonical.z, e.canonical.x, e.canonical.y), i = t ? this._alignedPosMatrixCache : this._posMatrixCache;
 		if (i.has(r)) {
 			let e = i.get(r);
 			return n ? e.f32 : e.f64;
@@ -26633,7 +26633,7 @@ var rO = class e {
 		let t = BD(this._cameraState), n = this.worldCoordinateHelper, r = Vm(VD(this._cameraState), this._cameraState.center, n), i = r.x, a = r.y, o = en(Math.min(UD(this._cameraState), Rm)), s = Math.max(this._cameraState.cameraToCenterDistance / 2, this._cameraState.cameraToCenterDistance + this._cameraState.elevation * this._cameraState.pixelsPerMeter / Math.cos(o)), { nearZ: c, farZ: l } = e ?? this._calculateNearFarZ(s, o, t);
 		this._nearZ = c, this._farZ = l;
 		let u;
-		u = /* @__PURE__ */ new Float64Array(16), ce(u, this._cameraState.fovInRadians, this._cameraState.width / this._cameraState.height, this._nearZ, this._farZ), this._invProjMatrix = /* @__PURE__ */ new Float64Array(16), yE(this._invProjMatrix, u), u[8] = -t.x * 2 / this._cameraState.width, u[9] = t.y * 2 / this._cameraState.height, this._projectionMatrix = k(u), ne(u, u, [
+		u = /* @__PURE__ */ new Float64Array(16), ce(u, this._cameraState.fovInRadians, this._cameraState.width / this._cameraState.height, this._nearZ, this._farZ), this._invProjMatrix = /* @__PURE__ */ new Float64Array(16), bE(this._invProjMatrix, u), u[8] = -t.x * 2 / this._cameraState.width, u[9] = t.y * 2 / this._cameraState.height, this._projectionMatrix = k(u), ne(u, u, [
 			1,
 			-1,
 			1
@@ -26769,7 +26769,7 @@ var rO = class e {
 			t,
 			0,
 			1
-		], UE(a, a, i)) : (a = [
+		], WE(a, a, i)) : (a = [
 			e,
 			t,
 			r,
@@ -26786,7 +26786,7 @@ var rO = class e {
 		for (let t of e) this.calculatePosMatrix(t);
 	}
 	getProjectionDataForCustomLayer(e = !0) {
-		let t = new ib(0, 0, 0, 0, 0), n = this.getProjectionData({
+		let t = new ab(0, 0, 0, 0, 0), n = this.getProjectionData({
 			overscaledTileID: t,
 			applyGlobeMatrix: e
 		}), r = Wm(t, VD(this._cameraState));
@@ -26991,7 +26991,7 @@ var dO = class {
 	_getMesh(e, t) {
 		let n = this._getMeshKey(t);
 		if (n in this._tileMeshCache) return this._tileMeshCache[n];
-		let r = Rb(e, t);
+		let r = zb(e, t);
 		return this._tileMeshCache[n] = r, r;
 	}
 	recalculate(e) {}
@@ -27386,7 +27386,7 @@ var qO = class {
 		return l === c ? 1 : l === s ? -1 : 0;
 	}
 	allowVariableZoom(e, t) {
-		return QT(e, t) > 4;
+		return $T(e, t) > 4;
 	}
 	allowWorldCopies() {
 		return !1;
@@ -27397,7 +27397,7 @@ var qO = class {
 	_computeTileBoundingVolume(e, t, n, r) {
 		let i = Math.min(0, n), a = Math.max(0, n);
 		if (r?.terrain) {
-			let n = new ib(e.z, t, e.z, e.x, e.y), o = r.terrain.getMinMaxElevation(n);
+			let n = new ab(e.z, t, e.z, e.x, e.y), o = r.terrain.getMinMaxElevation(n);
 			i = o.minElevation ?? i, a = Math.max(o.maxElevation ?? a, a);
 		}
 		if (i /= wm, a /= wm, i += 1, a += 1, e.z <= 0) return WO.fromAabb([
@@ -27863,7 +27863,7 @@ var YO = 1e-12, XO = class e {
 			1,
 			1,
 			-1
-		]), this._cachedFrustum = UT.fromInvProjectionMatrix(c, 1, 0, this._cachedClippingPlane, !0);
+		]), this._cachedFrustum = WT.fromInvProjectionMatrix(c, 1, 0, this._cachedClippingPlane, !0);
 	}
 	calculateFogMatrix(e) {
 		L("calculateFogMatrix is not supported on globe projection.");
@@ -27871,7 +27871,7 @@ var YO = 1e-12, XO = class e {
 		return j(t), t;
 	}
 	getVisibleUnwrappedCoordinates(e) {
-		return [new rb(0, e)];
+		return [new ib(0, e)];
 	}
 	getCameraFrustum() {
 		return this._cachedFrustum;
@@ -27933,7 +27933,7 @@ var YO = 1e-12, XO = class e {
 			0,
 			-1,
 			0
-		]) && (l[1] = -90, l[0] = -180, l[2] = 180), new Xy(l);
+		]) && (l[1] = -90, l[0] = -180, l[2] = 180), new Zy(l);
 	}
 	_getMaxLatitude(e) {
 		let t = en(4.948870999999997), n = CO(this._cameraState.tileSize * Nt(e), sn) * t, r = Math.min(this._cameraState.width, this._cameraState.height) / 2;
@@ -28091,7 +28091,7 @@ var YO = 1e-12, XO = class e {
 	}
 	getProjectionDataForCustomLayer(e = !0) {
 		let t = this.getProjectionData({
-			overscaledTileID: new ib(0, 0, 0, 0, 0),
+			overscaledTileID: new ab(0, 0, 0, 0, 0),
 			applyGlobeMatrix: e
 		});
 		return t.tileMercatorCoords = [
@@ -28665,9 +28665,9 @@ function ok(e, t, n) {
 			cameraHelper: new ak(i)
 		};
 	}
-	let i = Db(e);
+	let i = Ob(e);
 	if (i) {
-		let e = new Cb(i);
+		let e = new wb(i);
 		return {
 			projection: new ID(e),
 			transform: iO({
@@ -28712,7 +28712,7 @@ function ok(e, t, n) {
 	}
 }
 function sk(e) {
-	return e.flat(Infinity).find((e) => typeof e == "string" && Db(e) !== void 0);
+	return e.flat(Infinity).find((e) => typeof e == "string" && Ob(e) !== void 0);
 }
 var ck = As(), lk = class extends Wn {
 	constructor(e, t = {}) {
@@ -28721,9 +28721,9 @@ var ck = As(), lk = class extends Wn {
 				let t = this.tileManagers[e].getSource().type;
 				(t === "vector" || t === "geojson") && this.tileManagers[e].reload();
 			}
-		}, this.map = e, this.dispatcher = new Ry(Gc(), e._getMapId()).setEventedParent(this), this.dispatcher.registerMessageHandler("GG", (e, t) => this.getGlyphs(e, t)), this.dispatcher.registerMessageHandler("GI", (e, t) => this.getImages(e, t)), this.dispatcher.registerMessageHandler("GDA", (e, t) => this.getDashes(e, t)), this.imageManager = new dy(), this.imageManager.setEventedParent(this), this.imageManager.setMissingImageResolver(e._missingStyleImageResolver), this.patternAtlas = new fy(this.imageManager);
+		}, this.map = e, this.dispatcher = new zy(Gc(), e._getMapId()).setEventedParent(this), this.dispatcher.registerMessageHandler("GG", (e, t) => this.getGlyphs(e, t)), this.dispatcher.registerMessageHandler("GI", (e, t) => this.getImages(e, t)), this.dispatcher.registerMessageHandler("GDA", (e, t) => this.getDashes(e, t)), this.imageManager = new fy(), this.imageManager.setEventedParent(this), this.imageManager.setMissingImageResolver(e._missingStyleImageResolver), this.patternAtlas = new py(this.imageManager);
 		let n = e._container?.lang || typeof document < "u" && document.documentElement?.lang || void 0;
-		this.glyphManager = new ky(e._requestManager, t.localIdeographFontFamily, n), this.lineAtlas = new Ly(256, 512), this.crossTileSymbolIndex = new SD(), this._setInitialValues(), this._initialGlobalState = t.globalState ?? {}, this._resetUpdates(), this.dispatcher.broadcast("SR", Pn()), LT().on(PT, this._rtlPluginLoaded), this.on("data", (e) => {
+		this.glyphManager = new Ay(e._requestManager, t.localIdeographFontFamily, n), this.lineAtlas = new Ry(256, 512), this.crossTileSymbolIndex = new SD(), this._setInitialValues(), this._initialGlobalState = t.globalState ?? {}, this._resetUpdates(), this.dispatcher.broadcast("SR", Pn()), RT().on(FT, this._rtlPluginLoaded), this.on("data", (e) => {
 			if (e.dataType !== "source" || e.sourceDataType !== "metadata") return;
 			let t = this.tileManagers[e.sourceId];
 			if (!t) return;
@@ -28805,13 +28805,13 @@ var ck = As(), lk = class extends Wn {
 		let i = ok(this.stylesheet.projection?.type || "mercator", this.map._camera?.transform.constrainOverride, this._globalState);
 		this.projection = i.projection;
 		for (let e in r.sources) this.addSource(e, r.sources[e], { validate: !1 });
-		r.sprite ? this._loadSprite(r.sprite) : this.imageManager.setLoaded(!0), this.glyphManager.setURL(r.glyphs), this.glyphManager.setFontFaces(r["font-faces"]), this._createLayers(), this.light = new My(this.stylesheet.light ?? {}, this._globalState), this._applyProjection(i), this.sky = new Fy(this.stylesheet.sky, this._globalState), this.sky.setEventedParent(this), this.map.setTerrain(this.stylesheet.terrain ?? null, { validate: !1 }), this.fire(new $c("data")), this.fire(new Qc());
+		r.sprite ? this._loadSprite(r.sprite) : this.imageManager.setLoaded(!0), this.glyphManager.setURL(r.glyphs), this.glyphManager.setFontFaces(r["font-faces"]), this._createLayers(), this.light = new Ny(this.stylesheet.light ?? {}, this._globalState), this._applyProjection(i), this.sky = new Iy(this.stylesheet.sky, this._globalState), this.sky.setEventedParent(this), this.map.setTerrain(this.stylesheet.terrain ?? null, { validate: !1 }), this.fire(new $c("data")), this.fire(new Qc());
 	}
 	_createLayers() {
 		let e = Yn(this.stylesheet.layers);
 		this.dispatcher.broadcast("SL", e), this._order = e.map((e) => e.id), this._layers = {}, this._serializedLayers = null;
 		for (let t of e) {
-			let e = oy(t, this._globalState);
+			let e = sy(t, this._globalState);
 			if (e.setEventedParent(this, { layer: { id: t.id } }), this._layers[t.id] = e, Ll(e) && this.tileManagers[e.source]) {
 				let n = t.paint?.["raster-fade-duration"] ?? e.paint.get("raster-fade-duration");
 				this.tileManagers[e.source].setRasterFadeDuration(n);
@@ -28824,7 +28824,7 @@ var ck = As(), lk = class extends Wn {
 		this._spriteRequest = r;
 		let i;
 		try {
-			let n = await ly(e, this.map._requestManager, this.map.getPixelRatio(), r);
+			let n = await uy(e, this.map._requestManager, this.map.getPixelRatio(), r);
 			if (!n) return;
 			for (let e in n) {
 				let { loaded: r, removed: i } = this.imageManager.setSpriteImages(e, n[e]);
@@ -29087,7 +29087,7 @@ var ck = As(), lk = class extends Wn {
 		if (!t.type) throw Error(`The type property must be defined, but only the following properties were given: ${Object.keys(t).join(", ")}.`);
 		if (ul.has(t.type) && this._validate(ll.source, `sources.${e}`, t, null, n)) return;
 		this.map?._collectResourceTiming && (t.collectResourceTiming = !0);
-		let r = this.tileManagers[e] = new pE(e, t, this.dispatcher);
+		let r = this.tileManagers[e] = new mE(e, t, this.dispatcher);
 		r.style = this, r.setEventedParent(this, () => ({
 			isSourceLoaded: r.loaded(),
 			source: r.serialize(),
@@ -29121,11 +29121,11 @@ var ck = As(), lk = class extends Wn {
 		}
 		let i;
 		if (e.type === "custom") {
-			if (pl(this, ry(e))) return;
-			i = oy(e, this._globalState);
+			if (pl(this, iy(e))) return;
+			i = sy(e, this._globalState);
 		} else {
 			if ("source" in e && typeof e.source == "object" && (this.addSource(r, e.source), e = zt(e), e = I(e, { source: r })), this._validate(ll.layer, `layers.${r}`, e, { arrayIndex: -1 }, n)) return;
-			i = oy(e, this._globalState), this._validateLayer(i), i.setEventedParent(this, { layer: { id: r } });
+			i = sy(e, this._globalState), this._validateLayer(i), i.setEventedParent(this, { layer: { id: r } });
 		}
 		let a = t ? this._order.indexOf(t) : this._order.length;
 		if (t && a === -1) this.fire(new z(/* @__PURE__ */ Error(`Cannot add layer "${r}" before non-existing layer "${t}".`)));
@@ -29329,13 +29329,13 @@ var ck = As(), lk = class extends Wn {
 			layers: o,
 			globalState: this._globalState
 		};
-		for (let o in this.tileManagers) (!t.layers || r[o]) && i.push(Vy(this.tileManagers[o], this._layers, a, e, s, n, this.map.terrain ? (e, t, n) => this.map.terrain.getElevation(e, t, n) : void 0));
-		return this.placement && i.push(Hy(this._layers, a, this.tileManagers, e, s, this.placement.collisionIndex, this.placement.retainedQueryData)), this._flattenAndSortRenderedFeatures(i);
+		for (let o in this.tileManagers) (!t.layers || r[o]) && i.push(Hy(this.tileManagers[o], this._layers, a, e, s, n, this.map.terrain ? (e, t, n) => this.map.terrain.getElevation(e, t, n) : void 0));
+		return this.placement && i.push(Uy(this._layers, a, this.tileManagers, e, s, this.placement.collisionIndex, this.placement.retainedQueryData)), this._flattenAndSortRenderedFeatures(i);
 	}
 	querySourceFeatures(e, t) {
 		t?.filter && this._validate(ll.filter, "querySourceFeatures.filter", t.filter, null, t);
 		let n = this.tileManagers[e];
-		return n ? Uy(n, {
+		return n ? Wy(n, {
 			...t,
 			globalState: this._globalState,
 			worldCoordinateHelper: this.projection.worldCoordinateHelper
@@ -29412,7 +29412,7 @@ var ck = As(), lk = class extends Wn {
 		}, i);
 	}
 	_remove(e = !0) {
-		this._frameRequest &&= (this._frameRequest.abort(), null), this._loadStyleRequest &&= (this._loadStyleRequest.abort(), null), this._spriteRequest &&= (this._spriteRequest.abort(), null), LT().off(PT, this._rtlPluginLoaded);
+		this._frameRequest &&= (this._frameRequest.abort(), null), this._loadStyleRequest &&= (this._loadStyleRequest.abort(), null), this._spriteRequest &&= (this._spriteRequest.abort(), null), RT().off(FT, this._rtlPluginLoaded);
 		for (let e in this._layers) this._layers[e].setEventedParent(null);
 		for (let e in this.tileManagers) {
 			let t = this.tileManagers[e];
@@ -29494,12 +29494,12 @@ var ck = As(), lk = class extends Wn {
 		let i = [{
 			id: e,
 			url: t
-		}], a = [...sy(this.stylesheet.sprite), ...i];
+		}], a = [...cy(this.stylesheet.sprite), ...i];
 		this._validate(ll.sprite, "sprite", a, null, n) || (this.stylesheet.sprite = a, this._loadSprite(i, !0, r));
 	}
 	removeSprite(e) {
 		this._checkLoaded();
-		let t = sy(this.stylesheet.sprite);
+		let t = cy(this.stylesheet.sprite);
 		if (!t.find((t) => t.id === e)) {
 			this.fire(new z(/* @__PURE__ */ Error(`Sprite "${e}" doesn't exists on this map.`)));
 			return;
@@ -29508,7 +29508,7 @@ var ck = As(), lk = class extends Wn {
 		this._markImagesChanged(n), t.splice(t.findIndex((t) => t.id === e), 1), this.stylesheet.sprite = t.length > 0 ? t : void 0, this._imagesListDirty = !0, this._changed = !0, this.fire(new $c("data"));
 	}
 	getSprite() {
-		return sy(this.stylesheet.sprite);
+		return cy(this.stylesheet.sprite);
 	}
 	setSprite(e, t = {}, n) {
 		this._checkLoaded(), !(e && this._validate(ll.sprite, "sprite", e, null, t)) && (this.stylesheet.sprite = e, e ? this._loadSprite(e, !0, n) : (this._unloadSprite(), n && n(null)));
@@ -30240,7 +30240,7 @@ var yA = class {
 	u_fog_matrix: t,
 	u_fog_color: n ? n["fog-color"] : W.white,
 	u_fog_ground_blend: n ? n["fog-ground-blend"] : 1,
-	u_fog_ground_blend_opacity: i ? 0 : n ? Iy(r) : 0,
+	u_fog_ground_blend_opacity: i ? 0 : n ? Ly(r) : 0,
 	u_horizon_color: n ? n["horizon-color"] : W.white,
 	u_horizon_fog_blend: n ? n["horizon-fog-blend"] : 1,
 	u_is_globe_mode: +!!i
@@ -30840,7 +30840,7 @@ var ate = (e, t) => ({
 	lineSDF: $ee,
 	lineGradientSDF: ete,
 	layerOpacity: ate,
-	raster: jb,
+	raster: Mb,
 	symbolIcon: ste,
 	symbolSDF: cte,
 	symbolTextAndIcon: lte,
@@ -30906,7 +30906,7 @@ function uj(e, t, n, r, i) {
 		f.emplace(p++, r, i, a, o, 0), f.emplace(p++, r, i, a, o, 1), f.emplace(p++, r, i, a, o, 2), f.emplace(p++, r, i, a, o, 3);
 	}
 	(!lj || lj.length < l * 2) && (lj = xte(l));
-	let m = a.createIndexBuffer(lj, !0), h = a.createVertexBuffer(f, Kh.members, !0);
+	let m = a.createIndexBuffer(lj, !0), h = a.createVertexBuffer(f, qh.members, !0);
 	for (let e of c) d.draw(a, o.TRIANGLES, cj.disabled, ij.disabled, i.colorModeForRenderPass(), sj.disabled, null, i.getTerrainDataForTile(e.coord), null, t.id, h, m, Yu.simpleSegment(0, e.circleOffset * 2, e.circleArray.length, e.circleArray.length / 2), null, i.transform.zoom, null, null, null);
 	h.destroy(), m.destroy();
 }
@@ -30926,7 +30926,7 @@ function Cte(e, t, n, r, i) {
 	(n._unevaluatedLayout.hasValue("text-variable-anchor") || n._unevaluatedLayout.hasValue("text-variable-anchor-offset")) && Tte(r, n, t, n.layout.get("text-rotation-alignment"), n.layout.get("text-pitch-alignment"), n.paint.get("text-translate"), n.paint.get("text-translate-anchor"), i), n.paint.get("icon-opacity").constantOr(1) !== 0 && dj(e, t, n, r, !1, n.paint.get("icon-translate"), n.paint.get("icon-translate-anchor"), n.layout.get("icon-rotation-alignment").constantOr("viewport"), n.layout.get("icon-pitch-alignment"), n.layout.get("icon-keep-upright"), a, o, i), n.paint.get("text-opacity").constantOr(1) !== 0 && dj(e, t, n, r, !0, n.paint.get("text-translate"), n.paint.get("text-translate-anchor"), n.layout.get("text-rotation-alignment"), n.layout.get("text-pitch-alignment"), n.layout.get("text-keep-upright"), a, o, i), t.map.showCollisionBoxes && (uj(t, n, r, !0, i), uj(t, n, r, !1, i));
 }
 function wte(e, t, n, r, i, a) {
-	let { horizontalAlign: o, verticalAlign: s } = T_(e), c = -(o - .5) * t, l = -(s - .5) * n;
+	let { horizontalAlign: o, verticalAlign: s } = D_(e), c = -(o - .5) * t, l = -(s - .5) * n;
 	return new p((c / i + r[0]) * a, (l / i + r[1]) * a);
 }
 function Tte(e, t, n, r, i, a, o, s) {
@@ -30934,7 +30934,7 @@ function Tte(e, t, n, r, i, a, o, s) {
 	for (let r of e) {
 		let e = n.getTile(r), i = e.getBucket(t);
 		if (!i?.text?.segments.get().length) continue;
-		let s = i.textSizeData, p = Y_(s, c.zoom), m = SE(d, c, at(e, 1, c.zoom)), h = t.layout.get("icon-text-fit") !== "none" && i.hasIconData();
+		let s = i.textSizeData, p = X_(s, c.zoom), m = CE(d, c, at(e, 1, c.zoom)), h = t.layout.get("icon-text-fit") !== "none" && i.hasIconData();
 		if (p) {
 			let n = 2 ** (c.zoom - e.tileID.overscaledZ), s = l ? (e, t) => l.getElevation(r, e, t) : void 0;
 			Dte(i, d, f, u, c, m, n, p, h, ft(c, e, a, o), r.toUnwrapped(), s, t.layout.get("symbol-height-anchor") === "ground");
@@ -30947,10 +30947,10 @@ function Ete(e, t, n, r, i, a) {
 		let e = r.mult(a);
 		n || (e = e.rotate(-i));
 		let s = o.add(e);
-		return EE(s.x, s.y, t.pitchedLabelPlaneMatrix, TE(t, s.x, s.y)).point;
+		return DE(s.x, s.y, t.pitchedLabelPlaneMatrix, EE(t, s.x, s.y)).point;
 	}
 	if (n) {
-		let n = FE(t.tileAnchorPoint.x + 1, t.tileAnchorPoint.y, t).point.sub(e), i = Math.atan(n.y / n.x) + (n.x < 0 ? Math.PI : 0);
+		let n = IE(t.tileAnchorPoint.x + 1, t.tileAnchorPoint.y, t).point.sub(e), i = Math.atan(n.y / n.x) + (n.x < 0 ? Math.PI : 0);
 		return e.add(r.rotate(i));
 	}
 	return e.add(r);
@@ -30960,7 +30960,7 @@ function Dte(e, t, n, r, i, a, o, s, c, l, u, d, f) {
 	h.clear();
 	for (let g = 0; g < m.length; g++) {
 		let v = m.get(g), y = e.allowVerticalPlacement && !v.placedOrientation, b = !v.hidden && v.crossTileID && !y ? r[v.crossTileID] : null;
-		if (!b) HE(v.numGlyphs, h);
+		if (!b) UE(v.numGlyphs, h);
 		else {
 			let r = new p(v.anchorX, v.anchorY), m = {
 				getElevation: d,
@@ -30976,10 +30976,10 @@ function Dte(e, t, n, r, i, a, o, s, c, l, u, d, f) {
 				tileAnchorPoint: r,
 				translation: l,
 				unwrappedTileID: u
-			}, g = n ? LE(r.x, r.y, m) : FE(r.x, r.y, m), y = DE(i.cameraToCenterDistance, g.signedDistanceFromCamera), x = J_(e.textSizeData, s, v) * y / 24;
+			}, g = n ? RE(r.x, r.y, m) : IE(r.x, r.y, m), y = OE(i.cameraToCenterDistance, g.signedDistanceFromCamera), x = Y_(e.textSizeData, s, v) * y / 24;
 			n && (x *= e.tilePixelRatio / o);
 			let { width: S, height: C, anchor: w, textOffset: T, textBoxScale: E } = b, D = wte(w, S, C, T, E, x), O = i.getPitchedTextCorrection(r.x + l[0], r.y + l[1], u), k = Ete(g.point, m, t, D, -i.bearingInRadians, O), A = e.allowVerticalPlacement && v.placedOrientation === 2 ? Math.PI / 2 : 0;
-			for (let e = 0; e < v.numGlyphs; e++) Iv(h, k, A);
+			for (let e = 0; e < v.numGlyphs; e++) Lv(h, k, A);
 			c && v.associatedIconIndex >= 0 && (_[v.associatedIconIndex] = {
 				shiftedAnchor: k,
 				angle: A
@@ -30991,11 +30991,11 @@ function Dte(e, t, n, r, i, a, o, s, c, l, u, d, f) {
 		let t = e.icon.placedSymbolArray;
 		for (let e = 0; e < t.length; e++) {
 			let n = t.get(e);
-			if (n.hidden) HE(n.numGlyphs, g);
+			if (n.hidden) UE(n.numGlyphs, g);
 			else {
 				let t = _[e];
-				if (!t) HE(n.numGlyphs, g);
-				else for (let e = 0; e < n.numGlyphs; e++) Iv(g, t.shiftedAnchor, t.angle);
+				if (!t) UE(n.numGlyphs, g);
+				else for (let e = 0; e < n.numGlyphs; e++) Lv(g, t.shiftedAnchor, t.angle);
 			}
 		}
 		e.icon.dynamicLayoutVertexBuffer.updateData(g);
@@ -31012,7 +31012,7 @@ function dj(e, t, n, r, i, a, o, s, c, l, u, d, f) {
 		if (!c) continue;
 		let u = i ? c.text : c.icon;
 		if (!u?.segments.get().length || !u.hasVisibleVertices) continue;
-		let d = u.programConfigurations.get(n.id), p = i || c.sdfIcons, S = i ? c.textSizeData : c.iconSizeData, E = _ || h.pitch !== 0, D = f.useProgram(Ote(p, i, c), d), k = Y_(S, h.zoom), A = f.getTerrainDataForTile(s), j, ee = [0, 0], te, M, ne = null, re;
+		let d = u.programConfigurations.get(n.id), p = i || c.sdfIcons, S = i ? c.textSizeData : c.iconSizeData, E = _ || h.pitch !== 0, D = f.useProgram(Ote(p, i, c), d), k = X_(S, h.zoom), A = f.getTerrainDataForTile(s), j, ee = [0, 0], te, M, ne = null, re;
 		if (i) {
 			if (te = r.glyphAtlasTexture, M = m.LINEAR, j = r.glyphAtlasTexture.size, c.iconsInText) {
 				ee = r.imageAtlasTexture.size, ne = r.imageAtlasTexture;
@@ -31023,12 +31023,12 @@ function dj(e, t, n, r, i, a, o, s, c, l, u, d, f) {
 			let e = n.layout.get("icon-size").constantOr(0) !== 1 || c.iconsNeedLinear;
 			te = r.imageAtlasTexture, M = p || f.data.rotating || f.data.zooming || e || E ? m.LINEAR : m.NEAREST, j = r.imageAtlasTexture.size;
 		}
-		let ie = at(r, 1, f.transform.zoom), ae = SE(g, f.transform, ie), oe = CE(_, g, f.transform, ie), se = ft(h, r, a, o), ce = f.getProjectionDataForTile(s), le = C && c.hasTextData(), ue = n.layout.get("icon-text-fit") !== "none" && le && c.hasIconData(), de = n._unevaluatedLayout.hasValue("icon-offset"), fe = n.layout.get("symbol-height-anchor") === "ground";
+		let ie = at(r, 1, f.transform.zoom), ae = CE(g, f.transform, ie), oe = wE(_, g, f.transform, ie), se = ft(h, r, a, o), ce = f.getProjectionDataForTile(s), le = C && c.hasTextData(), ue = n.layout.get("icon-text-fit") !== "none" && le && c.hasIconData(), de = n._unevaluatedLayout.hasValue("icon-offset"), fe = n.layout.get("symbol-height-anchor") === "ground";
 		if (v) {
 			let t = O();
-			vE(t, ae);
+			yE(t, ae);
 			let r = f.terrain ? (e, t) => f.terrain.getElevation(s, e, t) : void 0;
-			kE(c, e, h, i, ae, t, _, l, n.layout.get("text-rotation-alignment") === "map", s.toUnwrapped(), se, r);
+			AE(c, e, h, i, ae, t, _, l, n.layout.get("text-rotation-alignment") === "map", s.toUnwrapped(), se, r);
 		}
 		let pe = i && C || ue, me = _ ? ae : f.transform.clipSpaceToPixelsMatrix, he = v || pe ? Ste : me, ge = p && n.paint.get(i ? "text-halo-width" : "icon-halo-width").constantOr(1) !== 0, _e;
 		_e = p ? c.iconsInText ? ute(S.kind, k, y, _, v, pe, h, he, oe, se, j, ee, T, de, fe) : tj(S.kind, k, y, _, v, pe, h, he, oe, se, i, j, ge, T, de, fe) : ej(S.kind, k, y, _, v, pe, he, oe, se, i, j, T, de, fe);
@@ -31467,13 +31467,13 @@ var Dj = [
 function qte(e, t, n, r) {
 	if (r.currentPass !== "translucent" || t.paint.get("raster-opacity") === 0 || !n.length) return;
 	let i = e.getSource(), { useSubdivision: a } = r.data;
-	if (i instanceof Bb) Oj(e, t, n, null, !1, !1, i.tileCoords, i.imageWarp, i.flippedWindingOrder, r, i.getMesh(r.context, a));
+	if (i instanceof Vb) Oj(e, t, n, null, !1, !1, i.tileCoords, i.imageWarp, i.flippedWindingOrder, r, i.getMesh(r.context, a));
 	else if (a) {
 		let [i, a, o] = r.stencilConfigForOverlapTwoPass(n);
-		Oj(e, t, o, i, !1, !0, Dj, Ab, !1, r), Oj(e, t, o, a, !0, !0, Dj, Ab, !1, r);
+		Oj(e, t, o, i, !1, !0, Dj, jb, !1, r), Oj(e, t, o, a, !0, !0, Dj, jb, !1, r);
 	} else {
 		let [i, a] = r.getStencilConfigForOverlapAndUpdateStencilID(n);
-		Oj(e, t, a, i, !1, !0, Dj, Ab, !1, r);
+		Oj(e, t, a, i, !1, !0, Dj, jb, !1, r);
 	}
 }
 function Oj(e, t, n, r, i, a, o, s, c = !1, l, u = null) {
@@ -31483,7 +31483,7 @@ function Oj(e, t, n, r, i, a, o, s, c = !1, l, u = null) {
 		f.activeTexture.set(p.TEXTURE0), S.texture.bind(v, p.CLAMP_TO_EDGE, p.LINEAR_MIPMAP_NEAREST), f.activeTexture.set(p.TEXTURE1);
 		let { parentTile: C, parentScaleBy: w, parentTopLeft: T, fadeValues: E } = Jte(S, e, y, b);
 		S.fadeOpacity = E.tileOpacity, C ? (C.fadeOpacity = E.parentTileOpacity, C.texture.bind(v, p.CLAMP_TO_EDGE, p.LINEAR_MIPMAP_NEAREST)) : S.texture.bind(v, p.CLAMP_TO_EDGE, p.LINEAR_MIPMAP_NEAREST), S.texture.useMipmap && f.extTextureFilterAnisotropic && l.transform.pitch > l.data.anisotropicFilterPitch && p.texParameterf(p.TEXTURE_2D, f.extTextureFilterAnisotropic.TEXTURE_MAX_ANISOTROPY_EXT, f.extTextureFilterAnisotropicMax);
-		let D = l.getTerrainDataForTile(x), O = l.getProjectionDataForTile(x, { aligned: g }), k = Mb(T, w, E.fadeMix, t, o, s), A = u ?? l.getMeshFromTileID(x.canonical, i, a, "raster"), j = r ? r[x.overscaledZ] : ij.disabled;
+		let D = l.getTerrainDataForTile(x), O = l.getProjectionDataForTile(x, { aligned: g }), k = Nb(T, w, E.fadeMix, t, o, s), A = u ?? l.getMeshFromTileID(x.canonical, i, a, "raster"), j = r ? r[x.overscaledZ] : ij.disabled;
 		m.draw(f, p.TRIANGLES, n, j, h, c ? sj.frontCCW : sj.backCCW, k, D, O, t.id, A.vertexBuffer, A.indexBuffer, A.segments);
 	}
 }
@@ -31548,7 +31548,7 @@ function Zte(e, t, n, r, i) {
 	if (e.patternAtlas.isPatternMissing(d)) return;
 	let f = !d && a.a === 1 && o === 1 && i.opaquePassEnabledForLayer() ? "opaque" : "translucent";
 	if (i.currentPass !== f) return;
-	let p = ij.disabled, m = i.getDepthModeForSublayer(0, f === "opaque" ? cj.ReadWrite : cj.ReadOnly), h = i.colorModeForRenderPass(), g = i.useProgram(d ? "backgroundPattern" : "background"), _ = r || nE(l, {
+	let p = ij.disabled, m = i.getDepthModeForSublayer(0, f === "opaque" ? cj.ReadWrite : cj.ReadOnly), h = i.colorModeForRenderPass(), g = i.useProgram(d ? "backgroundPattern" : "background"), _ = r || rE(l, {
 		tileSize: u,
 		terrain: i.terrain
 	});
@@ -31689,7 +31689,7 @@ function fne(e, t, n, r, i) {
 		},
 		defaultProjectionData: d,
 		getProjectionData: (e) => u.getProjectionData({
-			overscaledTileID: new ib(e.tileID.canonical.z, e.tileID.wrap ?? 0, e.tileID.canonical.z, e.tileID.canonical.x, e.tileID.canonical.y),
+			overscaledTileID: new ab(e.tileID.canonical.z, e.tileID.wrap ?? 0, e.tileID.canonical.z, e.tileID.canonical.x, e.tileID.canonical.y),
 			aligned: e.aligned,
 			applyGlobeMatrix: e.applyGlobeMatrix,
 			applyTerrainMatrix: e.applyTerrainMatrix
@@ -31753,7 +31753,7 @@ var _ne = {
 	debug: ane,
 	debugPadding: rne,
 	terrainDepth: lne
-}, Mj = pE.maxOverzooming + pE.maxUnderzooming + 1, Nj = 1 / 2 ** 16, Pj = {
+}, Mj = mE.maxOverzooming + mE.maxUnderzooming + 1, Nj = 1 / 2 ** 16, Pj = {
 	name: FD,
 	define: PD,
 	prelude: MD.projectionMercator
@@ -31913,24 +31913,24 @@ var _ne = {
 	}
 	setup() {
 		let e = this.context, t = new Du();
-		t.emplaceBack(0, 0), t.emplaceBack(P, 0), t.emplaceBack(0, P), t.emplaceBack(P, P), this.tileExtentBuffer = e.createVertexBuffer(t, Lb.members), this.tileExtentSegments = Yu.simpleSegment(0, 0, 4, 2);
+		t.emplaceBack(0, 0), t.emplaceBack(P, 0), t.emplaceBack(0, P), t.emplaceBack(P, P), this.tileExtentBuffer = e.createVertexBuffer(t, Rb.members), this.tileExtentSegments = Yu.simpleSegment(0, 0, 4, 2);
 		let n = new Du();
-		n.emplaceBack(0, 0), n.emplaceBack(P, 0), n.emplaceBack(0, P), n.emplaceBack(P, P), this.debugBuffer = e.createVertexBuffer(n, Lb.members), this.debugSegments = Yu.simpleSegment(0, 0, 4, 5);
+		n.emplaceBack(0, 0), n.emplaceBack(P, 0), n.emplaceBack(0, P), n.emplaceBack(P, P), this.debugBuffer = e.createVertexBuffer(n, Rb.members), this.debugSegments = Yu.simpleSegment(0, 0, 4, 5);
 		let r = new ku();
 		r.emplaceBack(0, 0, 0, 0), r.emplaceBack(P, 0, P, 0), r.emplaceBack(0, P, 0, P), r.emplaceBack(P, P, P, P), this.rasterBoundsBuffer = e.createVertexBuffer(r, uk.members), this.rasterBoundsSegments = Yu.simpleSegment(0, 0, 4, 2);
 		let i = new Du();
-		i.emplaceBack(0, 0), i.emplaceBack(1, 0), i.emplaceBack(0, 1), i.emplaceBack(1, 1), this.viewportBuffer = e.createVertexBuffer(i, Lb.members), this.viewportSegments = Yu.simpleSegment(0, 0, 4, 2);
+		i.emplaceBack(0, 0), i.emplaceBack(1, 0), i.emplaceBack(0, 1), i.emplaceBack(1, 1), this.viewportBuffer = e.createVertexBuffer(i, Rb.members), this.viewportSegments = Yu.simpleSegment(0, 0, 4, 2);
 		let a = new Ku();
 		a.emplaceBack(0), a.emplaceBack(1), a.emplaceBack(3), a.emplaceBack(2), a.emplaceBack(0), this.tileBorderIndexBuffer = e.createIndexBuffer(a);
 		let o = new Wu();
-		o.emplaceBack(1, 0, 2), o.emplaceBack(1, 2, 3), this.quadTriangleIndexBuffer = e.createIndexBuffer(o), this.tileExtentMesh = new Ib(this.tileExtentBuffer, this.quadTriangleIndexBuffer, this.tileExtentSegments);
+		o.emplaceBack(1, 0, 2), o.emplaceBack(1, 2, 3), this.quadTriangleIndexBuffer = e.createIndexBuffer(o), this.tileExtentMesh = new Lb(this.tileExtentBuffer, this.quadTriangleIndexBuffer, this.tileExtentSegments);
 		let s = new Du();
 		s.emplaceBack(-1, -1), s.emplaceBack(1, -1), s.emplaceBack(1, 1), s.emplaceBack(-1, 1);
 		let c = new Wu();
-		c.emplaceBack(0, 1, 2), c.emplaceBack(0, 2, 3), this.skyMesh = new Ib(e.createVertexBuffer(s, Lb.members), e.createIndexBuffer(c), Yu.simpleSegment(0, 0, s.length, c.length));
+		c.emplaceBack(0, 1, 2), c.emplaceBack(0, 2, 3), this.skyMesh = new Lb(e.createVertexBuffer(s, Rb.members), e.createIndexBuffer(c), Yu.simpleSegment(0, 0, s.length, c.length));
 	}
 	_renderTilesDepthBuffer(e) {
-		let t = this.context, n = t.gl, r = e.transform, i = e.useProgram("depth"), a = e.getDepthModeFor3D(), o = nE(r, { tileSize: r.tileSize });
+		let t = this.context, n = t.gl, r = e.transform, i = e.useProgram("depth"), a = e.getDepthModeFor3D(), o = rE(r, { tileSize: r.tileSize });
 		for (let r of o) {
 			let o = e.getTerrainDataForTile(r), s = e.getMeshFromTileID(r.canonical, !0, !0, "raster"), c = e.getProjectionDataForTile(r);
 			i.draw(t, n.TRIANGLES, a, ij.disabled, vA.disabled, sj.backCCW, null, o, c, "$clipping", s.vertexBuffer, s.indexBuffer, s.segments);
@@ -32010,7 +32010,7 @@ var _ne = {
 	renderLayer(e, t, n, r, i) {
 		if (n.isHidden(i.transform.zoom) || n.type !== "background" && n.type !== "custom" && !(r || []).length) return;
 		let a = this.drawFunctions;
-		Yv(n) ? a.symbol(e, t, n, r, i) : gf(n) ? a.circle(t, n, r, i) : Af(n) ? a.heatmap(e, t, n, r, i) : zh(n) ? a.line(e, t, n, r, i) : pm(n) ? a.fill(e, t, n, r, i) : gh(n) ? a.fillExtrusion(t, n, r, i) : Ff(n) ? a.hillshade(e, t, n, r, i) : Wf(n) ? a.colorRelief(e, t, n, r, i) : Ll(n) ? a.raster(t, n, r, i) : ty(n) ? a.background(e, t, n, r, i) : iy(n) && a.custom(e, t, n, r, i);
+		Xv(n) ? a.symbol(e, t, n, r, i) : gf(n) ? a.circle(t, n, r, i) : Af(n) ? a.heatmap(e, t, n, r, i) : Bh(n) ? a.line(e, t, n, r, i) : pm(n) ? a.fill(e, t, n, r, i) : gh(n) ? a.fillExtrusion(t, n, r, i) : Ff(n) ? a.hillshade(e, t, n, r, i) : Wf(n) ? a.colorRelief(e, t, n, r, i) : Ll(n) ? a.raster(t, n, r, i) : ny(n) ? a.background(e, t, n, r, i) : ay(n) && a.custom(e, t, n, r, i);
 	}
 	static {
 		this.MAX_TEXTURE_POOL_SIZE_PER_BUCKET = 50;
@@ -33757,7 +33757,7 @@ var VM = class {
 		return this.jumpTo({ roll: e }, t), this;
 	}
 	cameraForBounds(e, t) {
-		e = Xy.convert(e).adjustAntiMeridian();
+		e = Zy.convert(e).adjustAntiMeridian();
 		let n = t?.bearing || 0;
 		return this._cameraForBoxAndBearing(e.getNorthWest(), e.getSouthEast(), n, t);
 	}
@@ -33783,7 +33783,7 @@ var VM = class {
 		}
 		let a = I(i, r.padding);
 		r.padding = a;
-		let o = this.transform, s = new Xy(e, t), c = {
+		let o = this.transform, s = new Zy(e, t), c = {
 			top: 0,
 			bottom: 0,
 			right: 0,
@@ -34293,13 +34293,13 @@ var QM = {
 	update(e, t) {
 		this.tileManager.update(e, t), this._renderableTilesKeys = [];
 		let n = {}, r = !1;
-		for (let i of nE(e, {
+		for (let i of rE(e, {
 			tileSize: this.tileSize,
 			minzoom: this.minzoom,
 			maxzoom: this.maxzoom,
 			reparseOverscaled: !1,
 			terrain: t
-		})) n[i.key] = !0, this._renderableTilesKeys.push(i.key), this._tiles[i.key] || (i.terrainRttPosMatrix32f = /* @__PURE__ */ new Float32Array(16), ue(i.terrainRttPosMatrix32f, 0, 8192, 8192, 0, 0, 1), this._tiles[i.key] = new RT(i, this.tileSize), this._lastTilesetChange = Sn(), r = !0);
+		})) n[i.key] = !0, this._renderableTilesKeys.push(i.key), this._tiles[i.key] || (i.terrainRttPosMatrix32f = /* @__PURE__ */ new Float32Array(16), ue(i.terrainRttPosMatrix32f, 0, 8192, 8192, 0, 0, 1), this._tiles[i.key] = new zT(i, this.tileSize), this._lastTilesetChange = Sn(), r = !0);
 		for (let e in this._tiles) n[e] || (this._tiles[e].releaseRTT(this.tileManager.map.painter), delete this._tiles[e], r = !0);
 		return r;
 	}
@@ -34430,7 +34430,7 @@ var QM = {
 	}
 	getElevationForLngLatZoom(e, t) {
 		let n = this._worldCoordinateHelper;
-		if (!tb(t, n.wraps ? e.wrap() : e, n)) return 0;
+		if (!nb(t, n.wraps ? e.wrap() : e, n)) return 0;
 		let { tileID: r, worldX: i, worldY: a } = this._getOverscaledTileIDFromLngLatZoom(e, t);
 		return this.getElevation(r, i % P, a % P, P);
 	}
@@ -34448,7 +34448,7 @@ var QM = {
 			demState: "loaded"
 		};
 		let r = this._getFallbackZoom(t), i = this._worldCoordinateHelper;
-		if (!tb(r, i.wraps ? e.wrap() : e, i)) return {
+		if (!nb(r, i.wraps ? e.wrap() : e, i)) return {
 			elevation: n,
 			demState: "none"
 		};
@@ -34539,7 +34539,7 @@ var QM = {
 		for (let e = 0; e <= c; e++) for (let t = 0; t <= c; t++) o.emplaceBack(t * l, e * l, 0);
 		for (let e = 0; e < u; e += c + 1) for (let t = 0; t < c; t++) s.emplaceBack(t + e, c + t + e + 1, c + t + e + 2), s.emplaceBack(t + e, c + t + e + 2, t + e + 1);
 		this._terrainSkirtLength !== "none" && this._buildSkirts(o, s, c, l, n, r);
-		let d = new Ib(a.createVertexBuffer(o, nN.members), a.createIndexBuffer(s), Yu.simpleSegment(0, 0, o.length, s.length));
+		let d = new Lb(a.createVertexBuffer(o, nN.members), a.createIndexBuffer(s), Yu.simpleSegment(0, 0, o.length, s.length));
 		return this._meshCache[i] = d, d;
 	}
 	getSkirtLength(e) {
@@ -34547,7 +34547,7 @@ var QM = {
 	}
 	getMinTileElevationForLngLatZoom(e, t) {
 		let n = this._worldCoordinateHelper;
-		if (!tb(t, n.wraps ? e.wrap() : e, n)) return 0;
+		if (!nb(t, n.wraps ? e.wrap() : e, n)) return 0;
 		let { tileID: r } = this._getOverscaledTileIDFromLngLatZoom(e, t);
 		return this.getMinMaxElevation(r).minElevation ?? 0;
 	}
@@ -34564,7 +34564,7 @@ var QM = {
 	_getOverscaledTileIDFromLngLatZoom(e, t) {
 		let n = this._worldCoordinateHelper, r = n.wraps ? e.wrap() : e, i = n.worldFromLngLat(r.lng, r.lat), a = (1 << t) * P, o = i.x * a, s = i.y * a;
 		return {
-			tileID: new ib(t, 0, t, Math.floor(o / P), Math.floor(s / P)),
+			tileID: new ab(t, 0, t, Math.floor(o / P), Math.floor(s / P)),
 			worldX: o,
 			worldY: s
 		};
@@ -34600,10 +34600,10 @@ var QM = {
 	"color-relief": !0
 };
 function cN(e) {
-	return iy(e) ? `custom-layer:${e.id}` : e.source;
+	return ay(e) ? `custom-layer:${e.id}` : e.source;
 }
 function lN(e) {
-	return iy(e) ? e.implementation.renderToTerrainTile !== void 0 : sN[e.type] === !0;
+	return ay(e) ? e.implementation.renderToTerrainTile !== void 0 : sN[e.type] === !0;
 }
 function uN(e, t) {
 	let n = [], r = !1;
@@ -34633,7 +34633,7 @@ var dN = class {
 			let r = e.tileManagers[n];
 			if (!r) continue;
 			this._coordsAscending[n] = {};
-			let i = this._coordsAscending[n], o = r.getSource(), s = o instanceof Bb ? o.terrainTileRanges : null;
+			let i = this._coordsAscending[n], o = r.getSource(), s = o instanceof Vb ? o.terrainTileRanges : null;
 			for (let e of r.getVisibleCoordinates()) {
 				let t = this.terrain.tileManager.getTerrainCoords(e, s);
 				for (let e in t) i[e] ||= [], i[e].push(t[e]);
@@ -34644,7 +34644,7 @@ var dN = class {
 		}
 		for (let n of this._renderableLayerIds) {
 			let r = e._layers[n];
-			if (!iy(r) || !lN(r)) continue;
+			if (!ay(r) || !lN(r)) continue;
 			let i = r.implementation.terrainTileRevision ?? 0, o = {};
 			for (let e of this._renderableTiles) o[e.tileID.key] = new oN([e.tileID], i, t, a);
 			this._rttFingerprints[cN(r)] = o;
@@ -34885,7 +34885,7 @@ var dN = class {
 			pitch: t.pitch,
 			roll: t.roll
 		}), t.bounds && (this.resize(), this.fitBounds(t.bounds, I({}, t.fitBoundsOptions, { duration: 0 }))));
-		let r = typeof t.style == "string" ? void 0 : t.style?.projection?.type, i = r !== "globe" && !Db(r);
+		let r = typeof t.style == "string" ? void 0 : t.style?.projection?.type, i = r !== "globe" && !Ob(r);
 		this.resize(null, i), this._localIdeographFontFamily = t.localIdeographFontFamily, this._validateStyle = t.validateStyle, this._initialGlobalState = t.globalState, this._transformStyle = t.transformStyle, t.style && this.setStyle(t.style, { localIdeographFontFamily: t.localIdeographFontFamily }), t.attributionControl && this.addControl(new $M(typeof t.attributionControl == "boolean" ? void 0 : t.attributionControl)), t.maplibreLogo && this.addControl(new eN(), t.logoPosition), this.on("style.load", () => {
 			if (i || this._resizeTransform(), this._camera.transform.unmodified) {
 				let e = Ot(this.style.stylesheet, [
@@ -34930,7 +34930,7 @@ var dN = class {
 		return this._controls.includes(e);
 	}
 	coveringTiles(e) {
-		return nE(this._camera.transform, e);
+		return rE(this._camera.transform, e);
 	}
 	setTransformCameraUpdate(e) {
 		this._camera.transformCameraUpdate = e;
@@ -35088,7 +35088,7 @@ var dN = class {
 		return this._camera.transform.getMaxBounds();
 	}
 	setMaxBounds(e) {
-		return this._camera.applyTransformChange((t) => t.setMaxBounds(Xy.convert(e))), this._update();
+		return this._camera.applyTransformChange((t) => t.setMaxBounds(Zy.convert(e))), this._update();
 	}
 	setMinZoom(e) {
 		if (e ??= -2, e >= -2 && e <= this._camera.transform.maxZoom) {
@@ -35382,14 +35382,14 @@ var dN = class {
 		if (n) {
 			let r = this.getSource(n);
 			if (!r) throw Error(`There is no source with ID "${n}", cannot set LOD parameters`);
-			r.calculateTileZoom = XT(Math.max(1, e), Math.max(1, t));
-		} else for (let n in this.style.tileManagers) this.style.tileManagers[n].getSource().calculateTileZoom = XT(Math.max(1, e), Math.max(1, t));
+			r.calculateTileZoom = ZT(Math.max(1, e), Math.max(1, t));
+		} else for (let n in this.style.tileManagers) this.style.tileManagers[n].getSource().calculateTileZoom = ZT(Math.max(1, e), Math.max(1, t));
 		return this._update(!0), this;
 	}
 	refreshTiles(e, t) {
 		let n = this.style.tileManagers[e];
 		if (!n) throw Error(`There is no tile manager with ID "${e}", cannot refresh tile`);
-		t === void 0 ? n.reload(!0) : n.refreshTiles(t.map((e) => new nb(e.z, e.x, e.y)));
+		t === void 0 ? n.reload(!0) : n.refreshTiles(t.map((e) => new rb(e.z, e.x, e.y)));
 	}
 	addImage(e, t, n = {}) {
 		this._lazyInitEmptyStyle();
@@ -35420,7 +35420,7 @@ var dN = class {
 		}
 		if (e.width === void 0 || e.height === void 0) return this.fire(new z(/* @__PURE__ */ Error("Invalid arguments to map.addImage(). The second argument must be an `HTMLImageElement`, `ImageData`, `ImageBitmap`, or object with `width`, `height`, and `data` properties with the same format as `ImageData`"))), null;
 		{
-			let { width: t, height: l, data: u } = e, d = e, f = g_(d.data);
+			let { width: t, height: l, data: u } = e, d = e, f = v_(d.data);
 			return {
 				data: f ? new Ef({
 					width: t,
@@ -35448,7 +35448,7 @@ var dN = class {
 		let { width: r, height: i, data: a } = t instanceof HTMLImageElement || Jt(t) ? bn.getImageData(t) : t;
 		if (r === void 0 || i === void 0) return this.fire(new z(/* @__PURE__ */ Error("Invalid arguments to map.updateImage(). The second argument must be an `HTMLImageElement`, `ImageData`, `ImageBitmap`, or object with `width`, `height`, and `data` properties with the same format as `ImageData`")));
 		if (r !== n.data.width || i !== n.data.height) return this.fire(new z(/* @__PURE__ */ Error("The width and height of the updated image must be that same as the previous version of the image")));
-		if (n.isWebGLImage = g_(a), n.isWebGLImage) n.userImage = t;
+		if (n.isWebGLImage = v_(a), n.isWebGLImage) n.userImage = t;
 		else {
 			let e = !(t instanceof HTMLImageElement || Jt(t));
 			n.data.replace(a, e);
@@ -36165,7 +36165,7 @@ var AN = class extends Un {}, jN = class extends Un {}, MN = class extends Wn {
 				e.linear ? this._map.easeTo(e, r) : this._map.flyTo(e, r);
 				return;
 			}
-			let i = e.coords.accuracy, a = I({ bearing: n }, this.options.fitBoundsOptions), o = Xy.fromLngLat(t, i);
+			let i = e.coords.accuracy, a = I({ bearing: n }, this.options.fitBoundsOptions), o = Zy.fromLngLat(t, i);
 			this._map.fitBounds(o, a, r);
 		}, this._updateMarker = (e) => {
 			if (e) {
@@ -42528,7 +42528,7 @@ function IU(e) {
 	let t = MU(e);
 	if (t === "mercator" || FU.has(t)) return t;
 	let n = hV(e), r = iU(e);
-	return Ob({
+	return kb({
 		name: t,
 		definition: n.proj4,
 		projection: {
@@ -48207,7 +48207,7 @@ function eY(e, t) {
 		Number.isFinite(e) && (m = e);
 	}
 	if ((r === "TCRS" || r === "TILEMATRIX") && m === void 0) return null;
-	let g = FV({
+	let g = r === "GCRS" ? jV(t) ? UV([u, p], [f, d], t) : null : FV({
 		cs: r,
 		hMin: u,
 		hMax: f,

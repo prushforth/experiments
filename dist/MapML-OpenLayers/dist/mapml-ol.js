@@ -19161,13 +19161,16 @@ const R = {
         );
       let l = R.csToAxes(e);
       return R.boundsToPCRSBounds(
-        K(
-          X(+r[`top-left-${l[0]}`], +r[`top-left-${l[1]}`]),
-          X(
-            +r[`bottom-right-${l[0]}`],
+        {
+          min: X(
+            +r[`top-left-${l[0]}`],
             +r[`bottom-right-${l[1]}`]
+          ),
+          max: X(
+            +r[`bottom-right-${l[0]}`],
+            +r[`top-left-${l[1]}`]
           )
-        ),
+        },
         o,
         s,
         e
@@ -52908,16 +52911,16 @@ class VP extends HTMLElement {
         }
       let l = R.csToAxes(o);
       e = R.boundsToPCRSBounds(
-        K(
-          X(
+        {
+          min: X(
             +r[`top-left-${l[0]}`],
-            +r[`top-left-${l[1]}`]
-          ),
-          X(
-            +r[`bottom-right-${l[0]}`],
             +r[`bottom-right-${l[1]}`]
+          ),
+          max: X(
+            +r[`bottom-right-${l[0]}`],
+            +r[`top-left-${l[1]}`]
           )
-        ),
+        },
         n,
         t,
         o
