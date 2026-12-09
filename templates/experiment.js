@@ -45,11 +45,13 @@
       label: 'MapML-MapLibre',
       src: 'dist/MapML-MapLibre/dist/mapml-maplibre.js'
     },
-    // Defines <gcds-ext-map> rather than <mapml-viewer>, so its pages author
-    // that element and can't be switched to another library with ?impl=.
+    // Defines <gcds-ext-map>; templates/gcds-ext-map.js also defines
+    // <mapml-viewer> as a subclass of it, so pages that author <mapml-viewer>
+    // run on it too (needs a gcds-ext-map build that finds its map by
+    // either tag, i.e. its cross-port-tests branch).
     gcds: {
       label: 'GC Design System map (gcds-ext-map)',
-      src: 'dist/gcds-ext-map/dist/gcds-ext-map/gcds-ext-map.esm.js'
+      src: 'templates/gcds-ext-map.js'
     }
   };
   const ALIASES = {

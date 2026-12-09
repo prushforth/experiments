@@ -41596,7 +41596,7 @@ var qV = {
 	fIndexNoFeatures: { message: "Aucun élément géographique trouvé" },
 	fIndexMoreResults: { message: "Plus de résultats" },
 	fIndexPreviousResults: { message: "Résultats précédents" }
-}, YV = /* @__PURE__ */ "cmBack.cmForward.cmReload.cmToggleControls.cmToggleDebug.cmCopyCoords.cmCopyMapML.cmCopyExtent.cmCopyLocation.cmPasteLayer.cmViewSource.btnFullScreen.btnExitFullScreen.btnZoomIn.btnZoomOut.btnAttribution.btnLayers.btnClosePopup.btnClose.altCGLogo.attrCG.btnLocTrackOff.btnLocTrackOn.btnLocTrackLastKnown.btnMyLocTrackOn.btnMyLastKnownLocTrackOn.btnSearch.btnSearchClose.searchPlaceholder.searchResultWithNoName.btnView.viewMap.viewGlobe.viewPerspective.btnStatic.btnCompass.btnFeatureIndex.fIndexNoFeatures.fIndexMoreResults.fIndexPreviousResults.lmZoomToLayer.lmCopyLayer.lmZoomToExtent.lmCopyExtent.lmLayerSettings.lmRemoveLayer.lmExtentSettings.lmRemoveExtent.lmStyle.lcOpacity.lcSublayers.dfLayer.dfExtent.dfPastedLayer.dfFeatureCaption.popupZoom.popupPropName.popupPropValue.kbdFocusMap.kbdPrevFeature.kbdNextFeature.kbdFocusControls.kbdShortcuts.kbdMovement.kbdFeature.kbdPanUp.kbdPanDown.kbdPanLeft.kbdPanRight.kbdPanIncrement.kbdZoom.amZoom.amMaxZoom.amMinZoom.amZoomedOut.amDraggedOut.amEastBound.amWestBound.amNorthBound.amSouthBound.scaleCentimetersTo.scaleInchesTo.scaleMeters.scaleKilometers.scaleFeet.scaleMiles".split(".");
+}, YV = /* @__PURE__ */ "cmBack.cmForward.cmReload.cmToggleControls.cmToggleDebug.cmCopyCoords.cmCopyMapML.cmCopyExtent.cmCopyLocation.cmPasteLayer.cmViewSource.btnFullScreen.btnExitFullScreen.btnZoomIn.btnZoomOut.btnAttribution.btnLayers.btnClosePopup.btnClose.altCGLogo.attrCG.btnLocTrackOff.btnLocTrackOn.btnLocTrackLastKnown.btnMyLocTrackOn.btnMyLastKnownLocTrackOn.btnSearch.btnSearchClose.searchPlaceholder.searchResultWithNoName.btnView.viewMap.viewGlobe.viewPerspective.btnStatic.btnCompass.btnFeatureIndex.fIndexNoFeatures.fIndexMoreResults.fIndexPreviousResults.lmZoomToLayer.lmCopyLayer.lmZoomToExtent.lmCopyExtent.lmLayerSettings.lmRemoveLayer.lmExtentSettings.lmRemoveExtent.lmStyle.lmLegend.lmOpenInNewTab.lcOpacity.lcSublayers.dfLayer.dfExtent.dfPastedLayer.dfFeatureCaption.popupZoom.popupPropName.popupPropValue.kbdFocusMap.kbdPrevFeature.kbdNextFeature.kbdFocusControls.kbdShortcuts.kbdMovement.kbdFeature.kbdPanUp.kbdPanDown.kbdPanLeft.kbdPanRight.kbdPanIncrement.kbdZoom.amZoom.amMaxZoom.amMinZoom.amZoomedOut.amDraggedOut.amEastBound.amWestBound.amNorthBound.amSouthBound.scaleCentimetersTo.scaleInchesTo.scaleMeters.scaleKilometers.scaleFeet.scaleMiles".split(".");
 function XV(e, t) {
 	let n = {};
 	for (let [t, r] of Object.entries(e)) t !== "extName" && t !== "extDescription" && (n[t] = r.message);
@@ -47041,6 +47041,9 @@ var fJ = class {
 	#a;
 	#o;
 	#s;
+	#c;
+	#l = 0;
+	#u;
 	constructor(e) {
 		this.#e = e;
 	}
@@ -47062,24 +47065,26 @@ var fJ = class {
 		let r = document.createElement("div");
 		r.className = "leaflet-control-layers-list", t.append(n, r);
 		let i = (e) => {
-			e?.preventDefault(), t.classList.add("leaflet-control-layers-expanded"), e?.type === "click" && e.detail === 0 && setTimeout(() => this.#d(), 0);
+			e?.preventDefault(), t.classList.add("leaflet-control-layers-expanded"), this.#m(), e?.type === "click" && e.detail === 0 && setTimeout(() => this.#h(), 0);
 		}, a = () => {
-			this.#u() || t.classList.remove("leaflet-control-layers-expanded");
+			this.#p() || t.classList.remove("leaflet-control-layers-expanded");
 		};
 		return n.addEventListener("click", i), n.addEventListener("touchend", (e) => {
 			e.preventDefault(), i();
 		}, { passive: !1 }), t.addEventListener("mouseenter", i), t.addEventListener("mouseleave", a), this.#s = (e) => {
 			e.target instanceof Node && !t.contains(e.target) && a();
-		}, e.getContainer().addEventListener("touchstart", this.#s, { passive: !0 }), this.#o = a, e.on("movestart", this.#o), e.on("click", this.#o), this.#a = () => this.#c(), this.#e.addEventListener("mapml:layerschanged", this.#a), this.#t = t, this.#n = n, this.#r = r, this.#c(), t;
+		}, e.getContainer().addEventListener("touchstart", this.#s, { passive: !0 }), this.#o = a, e.on("movestart", this.#o), e.on("click", this.#o), this.#a = () => this.#d(), this.#e.addEventListener("mapml:layerschanged", this.#a), this.#t = t, this.#n = n, this.#r = r, this.#c = new ResizeObserver(() => {
+			cancelAnimationFrame(this.#l), this.#l = requestAnimationFrame(() => this.#m());
+		}), this.#c.observe(e.getContainer()), this.#d(), t;
 	}
 	onRemove() {
-		this.#o && this.#i && (this.#i.off("movestart", this.#o), this.#i.off("click", this.#o)), this.#s && this.#i && (this.#i.getContainer().removeEventListener("touchstart", this.#s), this.#s = void 0), this.#a && this.#e.removeEventListener("mapml:layerschanged", this.#a), this.#t?.remove(), this.#t = void 0, this.#n = void 0, this.#r = void 0, this.#i = void 0;
+		this.#o && this.#i && (this.#i.off("movestart", this.#o), this.#i.off("click", this.#o)), this.#s && this.#i && (this.#i.getContainer().removeEventListener("touchstart", this.#s), this.#s = void 0), this.#a && this.#e.removeEventListener("mapml:layerschanged", this.#a), this.#c?.disconnect(), this.#c = void 0, this.#u = void 0, cancelAnimationFrame(this.#l), this.#t?.remove(), this.#t = void 0, this.#n = void 0, this.#r = void 0, this.#i = void 0;
 	}
-	#c() {
+	#d() {
 		let e = this.#r, t = this.#t;
 		if (!e || !t) return;
 		let n = e.getRootNode(), r = e.contains(n.activeElement) ? n.activeElement : null;
-		e.replaceChildren();
+		e.replaceChildren(), this.#u &&= (this.#c?.unobserve(this.#u), void 0);
 		let i = this.#e.layers.filter((e) => !e.hasAttribute("hidden"));
 		if (this.isEmpty()) {
 			t.setAttribute("hidden", "");
@@ -47088,13 +47093,13 @@ var fJ = class {
 		t.removeAttribute("hidden");
 		let a = document.createElement("fieldset");
 		a.className = "leaflet-control-layers-overlays";
-		for (let e of i) a.appendChild(this.#l(e));
-		e.appendChild(a), r !== null && e.contains(r) && r.focus({ preventScroll: !0 });
+		for (let e of i) a.appendChild(this.#f(e));
+		e.appendChild(a), this.#u = a, this.#c?.observe(a), r !== null && e.contains(r) && r.focus({ preventScroll: !0 });
 	}
-	#l(e) {
+	#f(e) {
 		return e.getLayerControlHTML(this.#e.locale);
 	}
-	#u() {
+	#p() {
 		let e = this.#t;
 		if (!e) return !1;
 		let t = e.getRootNode();
@@ -47103,11 +47108,17 @@ var fJ = class {
 		for (let e of n) if (!e.hidden) return !0;
 		return !1;
 	}
-	#d() {
+	#m() {
+		let e = this.#i, t = this.#t, n = this.#r;
+		if (!e || !t || !n || !t.classList.contains("leaflet-control-layers-expanded")) return;
+		let r = e.getContainer().clientHeight - (t.offsetTop + 50);
+		r < n.scrollHeight ? (n.classList.add("leaflet-control-layers-scrollbar"), n.style.height = `${r}px`) : (n.classList.remove("leaflet-control-layers-scrollbar"), n.style.height = "");
+	}
+	#h() {
 		let e = this.#r;
 		e && e.querySelector("fieldset.mapml-layer-item input.leaflet-control-layers-selector")?.focus();
 	}
-}, pJ = "\n.mapml-layer-control {\n  color: #333;\n  background-color: #fff;\n  border: 1px solid #e3e3e3;\n  border-radius: 4px;\n  box-shadow: rgb(0 0 0 / 30%) 0px 1px 4px -1px;\n}\n\n/* The viewer hides a control by setting hidden on it and on its children\n   (MapML.js _setControlsVisibility). Adding a layer clears hidden on this\n   container alone, even while controls are off, leaving it with no visible\n   children. MapML.js's layer control is then a 0x0 box; this one has a border\n   and shadow, so it would show as a dot. Take it out of the layout instead. */\n.mapml-layer-control:not(:has(> :not([hidden]))) {\n  display: none;\n}\n\n.mapml-layer-control:not(.leaflet-control-layers-expanded)\n  .leaflet-control-layers-list {\n  display: none;\n}\n\n.mapml-layer-control.leaflet-control-layers-expanded\n  .leaflet-control-layers-toggle {\n  display: none;\n}\n\n.mapml-layer-control .leaflet-control-layers-toggle {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  color: #333;\n  text-decoration: none;\n  /* MapML.js-parity icon: stacked-layers SVG data URI, verbatim from\n     MapML.js/src/mapml.css (line 303). Scaled proportionally for our\n     40 x 40 button (MapML.js uses 34px inside a 44px button). */\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='24' width='24'%3E%3Cpath d='M0 0h24v24H0V0z' fill='none'/%3E%3Cpath d='m11.99 18.54-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16zm0-11.47L17.74 9 12 13.47 6.26 9 12 4.53z'/%3E%3C/svg%3E\");\n  background-repeat: no-repeat;\n  background-position: center;\n  background-size: 30px;\n}\n\n.mapml-layer-control.leaflet-control-layers-expanded {\n  padding: 0;\n}\n\n.mapml-layer-control .leaflet-control-layers-list {\n  padding: 0;\n  min-width: 180px;\n}\n\n/* Neutralise the browser default <fieldset> border, padding, margin and\n * min-inline-size for every fieldset inside the layer control. MapML.js\n * gets this for free from leaflet.css; we don't ship leaflet.css so the\n * outer .leaflet-control-layers-overlays wrapper and inner items would\n * otherwise render with the UA's groove border and ~0.75em padding. */\n.mapml-layer-control fieldset {\n  border: none;\n  margin: 0;\n  padding: 0;\n  min-inline-size: 0;\n}\n\n.mapml-layer-control .leaflet-control-layers-overlays {\n  min-height: 0;\n}\n\n/* MapLibre's default '.maplibregl-ctrl-group' rules assume each control is\n * a stack of single 29x29 buttons. Our layer control places multiple\n * buttons side-by-side inside each layer row, so we have to neutralise\n * the rules that would otherwise paint a hairline border above every\n * adjacent button, force 'display: block', and shrink them to 29x29. */\n.mapml-layer-control button + button {\n  border-top: 0;\n}\n\n.mapml-layer-control button.mapml-button {\n  display: flex;\n  width: auto;\n  height: auto;\n}\n\n.mapml-layer-control button.mapml-button:focus {\n  box-shadow: none;\n}\n\n/* Restore a visible keyboard focus ring on the remove / settings buttons\n * inside each layer & extent fieldset. MapLibre's control CSS resets\n * outline and paints its own focus box-shadow; the .mapml-button reset\n * above then removes that box-shadow. Without this rule, tabbing from\n * the checkbox to the ✕ or the settings gear leaves no visible focus\n * marker. Uses :focus-visible so mouse clicks don't leave a persistent\n * ring, matching browser conventions. */\n.mapml-layer-control button.mapml-button:focus-visible {\n  outline: 2px solid -webkit-focus-ring-color;\n  outline: 2px solid Highlight;\n  outline-offset: -2px;\n}\n\n/* Draw the checkbox's keyboard focus ring around the whole\n * layer/sub-layer name label instead of just the tiny checkbox glyph.\n * The checkbox is nested inside label.mapml-layer-item-toggle, so\n * :has(:focus-visible) lifts the outline up to the label. The nested\n * checkbox's own outline is suppressed to avoid a doubled ring. */\nlabel.mapml-layer-item-toggle:has(:focus-visible) {\n  outline: 2px solid -webkit-focus-ring-color;\n  outline: 2px solid Highlight;\n  outline-offset: -2px;\n  border-radius: 2px;\n}\nlabel.mapml-layer-item-toggle:has(:focus-visible)\n  input[type='checkbox']:focus-visible {\n  outline: none;\n}\n\n/* Per-layer / per-extent fieldsets */\n\n.mapml-layer-item,\n.mapml-layer-item * {\n  box-sizing: border-box;\n}\n\n.mapml-layer-item,\n.mapml-layer-grouped-extents,\n.mapml-layer-extent {\n  background-color: #fff;\n  border: 1px solid #fff;\n  margin: 0;\n  padding: 0;\n  /* 40px matches the collapsed toggle + standalone controls, so a single-layer\n     control doesn't grow (shifting controls below) when expanded on hover. */\n  min-height: 40px;\n}\n\n.mapml-layer-item:first-of-type,\n.mapml-layer-extent:first-of-type {\n  border-top-left-radius: 4px;\n  border-top-right-radius: 4px;\n}\n\n.mapml-layer-item:last-of-type,\n.mapml-layer-extent:last-of-type {\n  border-bottom-left-radius: 4px;\n  border-bottom-right-radius: 4px;\n}\n\n.mapml-layer-item:not(:last-of-type) {\n  border-bottom: 1px solid #e3e3e3;\n}\n\n.mapml-layer-item-properties {\n  align-items: center;\n  display: flex;\n  justify-content: space-between;\n  padding-inline-start: 0.5rem;\n}\n\n.mapml-layer-item-controls {\n  margin-inline-start: auto;\n  align-items: center;\n  display: flex;\n  justify-content: center;\n}\n\n.mapml-layer-item-remove-control,\n.mapml-layer-item-settings-control {\n  align-items: center;\n  display: flex;\n  justify-content: center;\n  min-height: 40px;\n  min-width: 40px;\n  height: 40px;\n  width: 40px;\n}\n\n.mapml-layer-item-controls button span {\n  font-size: large;\n  font-weight: 900;\n  vertical-align: middle;\n}\n\n.mapml-layer-item-controls button svg {\n  vertical-align: text-bottom;\n}\n\nlabel.mapml-layer-item-toggle {\n  display: inline-flex;\n  align-items: center;\n  width: 100%;\n  min-height: 40px;\n  cursor: pointer;\n}\n\n.mapml-layer-item-name,\n.mapml-extent-item-name {\n  word-break: break-word;\n  padding-block-start: 0.25rem;\n  padding-block-end: 0.25rem;\n  padding-inline-start: 0.25rem;\n  padding-inline-end: 1rem;\n}\n\n.mapml-layer-item-name a {\n  color: revert;\n}\n\n/* Generic seamless button */\n.mapml-button {\n  background-color: transparent;\n  border: none;\n  border-radius: 0;\n  color: inherit;\n  font: inherit;\n  line-height: inherit;\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n  text-align: inherit;\n  text-transform: none;\n  -webkit-appearance: none;\n  -moz-appearance: none;\n  appearance: none;\n  cursor: pointer;\n}\n\nbutton.mapml-button:disabled,\n.mapml-button[aria-disabled='true'] {\n  color: #bbb;\n}\n\n.mapml-button-icon {\n  pointer-events: none;\n}\n\n.mapml-button-icon svg {\n  fill: currentColor;\n}\n\n/* Collapsible settings panel */\n\n.mapml-layer-item-settings > * {\n  display: block;\n  padding-block-start: 0.25rem;\n  padding-block-end: 0.25rem;\n  padding-inline-start: 2rem;\n  padding-inline-end: 1rem;\n}\n\n.mapml-control-layers > :not(summary) {\n  display: block;\n  margin-block-start: 5px;\n  margin-inline-start: 15px;\n  width: calc(100% - 15px);\n}\n\n.mapml-layer-item-settings summary {\n  cursor: pointer;\n  -webkit-user-select: none;\n  -moz-user-select: none;\n  -ms-user-select: none;\n  user-select: none;\n}\n\n.mapml-layer-item-settings .mapml-control-layers summary label {\n  pointer-events: none !important;\n}\n\n/* Extents inside settings */\n\n.mapml-layer-item-settings .mapml-layer-extent {\n  padding-inline-start: 1.8rem;\n}\n\n.mapml-layer-item-settings .mapml-layer-extent .mapml-layer-item-properties {\n  padding-inline-start: 0;\n}\n\n.mapml-layer-item-settings .mapml-layer-extent .mapml-layer-item-details {\n  padding-inline-start: 1.6rem;\n}\n\n/* Drag-reorder visual cue: while the user is dragging a layer or\n * extent fieldset, the parent container gets mapml-draggable so\n * every child (and its descendants) shows the row-resize cursor.\n * Matches MapML.js's mapml.css rule of the same name. */\n.mapml-draggable,\n.mapml-draggable * {\n  cursor: row-resize;\n}\n\n/* Disabled layer/extent fieldsets show their name in italic. Matches\n * MapML.js's mapml.css rule but also targets .mapml-layer-item-disabled\n * (added by MapLayer/MapExtent.getLayerControlHTML) because we don't\n * put aria-disabled on the outer fieldset — that would cascade the\n * disabled state to descendants including the remove/settings buttons,\n * breaking the context-menu contract MapML.js preserves for disabled\n * layers. */\n.leaflet-control-layers-overlays fieldset:disabled span.mapml-layer-item-name,\n.leaflet-control-layers-overlays fieldset.mapml-layer-item-disabled span.mapml-layer-item-name,\n.leaflet-control-layers-overlays fieldset.mapml-layer-item-disabled span.mapml-extent-item-name {\n  font-style: italic;\n}\n\n/* Visually-hidden ARIA live region used by MapmlScaleControl to\n * announce the current scale to screen readers. Same rules as\n * MapML.js's mapml.css. */\n.mapml-screen-reader-output-scale {\n  clip: rect(0 0 0 0);\n  clip-path: inset(50%);\n  height: 1px;\n  overflow: hidden;\n  position: absolute;\n  white-space: nowrap;\n  width: 1px;\n}\n\n/* Visually-hidden ARIA live region used by the announceMovement\n * feature (M.options.announceMovement) to spell out zoom / pan /\n * bounds events. Same rules as MapML.js's .mapml-screen-reader-output\n * in mapml.css. Mounted directly under the viewer's shadow root\n * ahead of the container so shadowRoot.querySelector('output')\n * finds this one before the scale-control output. */\n.mapml-screen-reader-output {\n  clip: rect(0 0 0 0);\n  clip-path: inset(50%);\n  height: 1px;\n  overflow: hidden;\n  position: absolute;\n  white-space: nowrap;\n  width: 1px;\n}\n\n/* Scale control: keyboard focus ring. MapLibre's control CSS doesn't\n * paint a visible focus indicator; matches the pattern used by the\n * mapml-button rule above. */\n.mapml-control-scale:focus-visible {\n  outline: 2px solid -webkit-focus-ring-color;\n  outline: 2px solid Highlight;\n  outline-offset: 2px;\n}\n\n[hidden] {\n  display: none !important;\n}\n", mJ = class {
+}, pJ = "\n.mapml-layer-control {\n  color: #333;\n  background-color: #fff;\n  border: 1px solid #e3e3e3;\n  border-radius: 4px;\n  box-shadow: rgb(0 0 0 / 30%) 0px 1px 4px -1px;\n}\n\n/* The viewer hides a control by setting hidden on it and on its children\n   (MapML.js _setControlsVisibility). Adding a layer clears hidden on this\n   container alone, even while controls are off, leaving it with no visible\n   children. MapML.js's layer control is then a 0x0 box; this one has a border\n   and shadow, so it would show as a dot. Take it out of the layout instead. */\n.mapml-layer-control:not(:has(> :not([hidden]))) {\n  display: none;\n}\n\n.mapml-layer-control:not(.leaflet-control-layers-expanded)\n  .leaflet-control-layers-list {\n  display: none;\n}\n\n.mapml-layer-control.leaflet-control-layers-expanded\n  .leaflet-control-layers-toggle {\n  display: none;\n}\n\n.mapml-layer-control .leaflet-control-layers-toggle {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  color: #333;\n  text-decoration: none;\n  /* MapML.js-parity icon: stacked-layers SVG data URI, verbatim from\n     MapML.js/src/mapml.css (line 303). Scaled proportionally for our\n     40 x 40 button (MapML.js uses 34px inside a 44px button). */\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='24' width='24'%3E%3Cpath d='M0 0h24v24H0V0z' fill='none'/%3E%3Cpath d='m11.99 18.54-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16zm0-11.47L17.74 9 12 13.47 6.26 9 12 4.53z'/%3E%3C/svg%3E\");\n  background-repeat: no-repeat;\n  background-position: center;\n  background-size: 30px;\n}\n\n.mapml-layer-control.leaflet-control-layers-expanded {\n  padding: 0;\n}\n\n.mapml-layer-control .leaflet-control-layers-list {\n  padding: 0;\n  min-width: 180px;\n}\n\n/* A list taller than the map scrolls (LayerControl #fitToMap); from\n   leaflet.css. */\n.mapml-layer-control .leaflet-control-layers-scrollbar {\n  overflow-y: scroll;\n  overflow-x: hidden;\n  padding-right: 5px;\n}\n\n/* Neutralise the browser default <fieldset> border, padding, margin and\n * min-inline-size for every fieldset inside the layer control. MapML.js\n * gets this for free from leaflet.css; we don't ship leaflet.css so the\n * outer .leaflet-control-layers-overlays wrapper and inner items would\n * otherwise render with the UA's groove border and ~0.75em padding. */\n.mapml-layer-control fieldset {\n  border: none;\n  margin: 0;\n  padding: 0;\n  min-inline-size: 0;\n}\n\n.mapml-layer-control .leaflet-control-layers-overlays {\n  min-height: 0;\n}\n\n/* MapLibre's default '.maplibregl-ctrl-group' rules assume each control is\n * a stack of single 29x29 buttons. Our layer control places multiple\n * buttons side-by-side inside each layer row, so we have to neutralise\n * the rules that would otherwise paint a hairline border above every\n * adjacent button, force 'display: block', and shrink them to 29x29. */\n.mapml-layer-control button + button {\n  border-top: 0;\n}\n\n.mapml-layer-control button.mapml-button {\n  display: flex;\n  width: auto;\n  height: auto;\n}\n\n.mapml-layer-control button.mapml-button:focus {\n  box-shadow: none;\n}\n\n/* Restore a visible keyboard focus ring on the remove / settings buttons\n * inside each layer & extent fieldset. MapLibre's control CSS resets\n * outline and paints its own focus box-shadow; the .mapml-button reset\n * above then removes that box-shadow. Without this rule, tabbing from\n * the checkbox to the ✕ or the settings gear leaves no visible focus\n * marker. Uses :focus-visible so mouse clicks don't leave a persistent\n * ring, matching browser conventions. */\n.mapml-layer-control button.mapml-button:focus-visible {\n  outline: 2px solid -webkit-focus-ring-color;\n  outline: 2px solid Highlight;\n  outline-offset: -2px;\n}\n\n/* Draw the checkbox's keyboard focus ring around the whole\n * layer/sub-layer name label instead of just the tiny checkbox glyph.\n * The checkbox is nested inside label.mapml-layer-item-toggle, so\n * :has(:focus-visible) lifts the outline up to the label. The nested\n * checkbox's own outline is suppressed to avoid a doubled ring. */\nlabel.mapml-layer-item-toggle:has(:focus-visible) {\n  outline: 2px solid -webkit-focus-ring-color;\n  outline: 2px solid Highlight;\n  outline-offset: -2px;\n  border-radius: 2px;\n}\nlabel.mapml-layer-item-toggle:has(:focus-visible)\n  input[type='checkbox']:focus-visible {\n  outline: none;\n}\n\n/* Per-layer / per-extent fieldsets */\n\n.mapml-layer-item,\n.mapml-layer-item * {\n  box-sizing: border-box;\n}\n\n.mapml-layer-item,\n.mapml-layer-grouped-extents,\n.mapml-layer-extent {\n  background-color: #fff;\n  border: 1px solid #fff;\n  margin: 0;\n  padding: 0;\n  /* 40px matches the collapsed toggle + standalone controls, so a single-layer\n     control doesn't grow (shifting controls below) when expanded on hover. */\n  min-height: 40px;\n}\n\n.mapml-layer-item:first-of-type,\n.mapml-layer-extent:first-of-type {\n  border-top-left-radius: 4px;\n  border-top-right-radius: 4px;\n}\n\n.mapml-layer-item:last-of-type,\n.mapml-layer-extent:last-of-type {\n  border-bottom-left-radius: 4px;\n  border-bottom-right-radius: 4px;\n}\n\n.mapml-layer-item:not(:last-of-type) {\n  border-bottom: 1px solid #e3e3e3;\n}\n\n.mapml-layer-item-properties {\n  align-items: center;\n  display: flex;\n  justify-content: space-between;\n  padding-inline-start: 0.5rem;\n}\n\n.mapml-layer-item-controls {\n  margin-inline-start: auto;\n  align-items: center;\n  display: flex;\n  justify-content: center;\n}\n\n.mapml-layer-item-remove-control,\n.mapml-layer-item-settings-control {\n  align-items: center;\n  display: flex;\n  justify-content: center;\n  min-height: 40px;\n  min-width: 40px;\n  height: 40px;\n  width: 40px;\n}\n\n.mapml-layer-item-controls button span {\n  font-size: large;\n  font-weight: 900;\n  vertical-align: middle;\n}\n\n.mapml-layer-item-controls button svg {\n  vertical-align: text-bottom;\n}\n\nlabel.mapml-layer-item-toggle {\n  display: inline-flex;\n  align-items: center;\n  width: 100%;\n  min-height: 40px;\n  cursor: pointer;\n}\n\n.mapml-layer-item-name,\n.mapml-extent-item-name {\n  word-break: break-word;\n  padding-block-start: 0.25rem;\n  padding-block-end: 0.25rem;\n  padding-inline-start: 0.25rem;\n  padding-inline-end: 1rem;\n}\n\n.mapml-layer-item-name a {\n  color: revert;\n}\n\n.mapml-layer-item-legend-link {\n  display: inline-block;\n  margin-block-start: 0.25rem;\n}\n\n.mapml-layer-item-legend-image {\n  display: block;\n  max-width: min(100%, 16rem);\n  height: auto;\n  border: 1px solid #e3e3e3;\n  border-radius: 2px;\n}\n\n/* Generic seamless button */\n.mapml-button {\n  background-color: transparent;\n  border: none;\n  border-radius: 0;\n  color: inherit;\n  font: inherit;\n  line-height: inherit;\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n  text-align: inherit;\n  text-transform: none;\n  -webkit-appearance: none;\n  -moz-appearance: none;\n  appearance: none;\n  cursor: pointer;\n}\n\nbutton.mapml-button:disabled,\n.mapml-button[aria-disabled='true'] {\n  color: #bbb;\n}\n\n.mapml-button-icon {\n  pointer-events: none;\n}\n\n.mapml-button-icon svg {\n  fill: currentColor;\n}\n\n/* Collapsible settings panel */\n\n.mapml-layer-item-settings > * {\n  display: block;\n  padding-block-start: 0.25rem;\n  padding-block-end: 0.25rem;\n  padding-inline-start: 2rem;\n  padding-inline-end: 1rem;\n}\n\n.mapml-control-layers > :not(summary) {\n  display: block;\n  margin-block-start: 5px;\n  margin-inline-start: 15px;\n  width: calc(100% - 15px);\n}\n\n.mapml-layer-item-settings summary {\n  cursor: pointer;\n  -webkit-user-select: none;\n  -moz-user-select: none;\n  -ms-user-select: none;\n  user-select: none;\n}\n\n.mapml-layer-item-settings .mapml-control-layers summary label {\n  pointer-events: none !important;\n}\n\n/* Extents inside settings */\n\n.mapml-layer-item-settings .mapml-layer-extent {\n  padding-inline-start: 1.8rem;\n}\n\n.mapml-layer-item-settings .mapml-layer-extent .mapml-layer-item-properties {\n  padding-inline-start: 0;\n}\n\n.mapml-layer-item-settings .mapml-layer-extent .mapml-layer-item-details {\n  padding-inline-start: 1.6rem;\n}\n\n/* Drag-reorder visual cue: while the user is dragging a layer or\n * extent fieldset, the parent container gets mapml-draggable so\n * every child (and its descendants) shows the row-resize cursor.\n * Matches MapML.js's mapml.css rule of the same name. */\n.mapml-draggable,\n.mapml-draggable * {\n  cursor: row-resize;\n}\n\n/* Disabled layer/extent fieldsets show their name in italic. Matches\n * MapML.js's mapml.css rule but also targets .mapml-layer-item-disabled\n * (added by MapLayer/MapExtent.getLayerControlHTML) because we don't\n * put aria-disabled on the outer fieldset — that would cascade the\n * disabled state to descendants including the remove/settings buttons,\n * breaking the context-menu contract MapML.js preserves for disabled\n * layers. */\n.leaflet-control-layers-overlays fieldset:disabled span.mapml-layer-item-name,\n.leaflet-control-layers-overlays fieldset.mapml-layer-item-disabled span.mapml-layer-item-name,\n.leaflet-control-layers-overlays fieldset.mapml-layer-item-disabled span.mapml-extent-item-name {\n  font-style: italic;\n}\n\n/* Visually-hidden ARIA live region used by MapmlScaleControl to\n * announce the current scale to screen readers. Same rules as\n * MapML.js's mapml.css. */\n.mapml-screen-reader-output-scale {\n  clip: rect(0 0 0 0);\n  clip-path: inset(50%);\n  height: 1px;\n  overflow: hidden;\n  position: absolute;\n  white-space: nowrap;\n  width: 1px;\n}\n\n/* Visually-hidden ARIA live region used by the announceMovement\n * feature (M.options.announceMovement) to spell out zoom / pan /\n * bounds events. Same rules as MapML.js's .mapml-screen-reader-output\n * in mapml.css. Mounted directly under the viewer's shadow root\n * ahead of the container so shadowRoot.querySelector('output')\n * finds this one before the scale-control output. */\n.mapml-screen-reader-output {\n  clip: rect(0 0 0 0);\n  clip-path: inset(50%);\n  height: 1px;\n  overflow: hidden;\n  position: absolute;\n  white-space: nowrap;\n  width: 1px;\n}\n\n/* Scale control: keyboard focus ring. MapLibre's control CSS doesn't\n * paint a visible focus indicator; matches the pattern used by the\n * mapml-button rule above. */\n.mapml-control-scale:focus-visible {\n  outline: 2px solid -webkit-focus-ring-color;\n  outline: 2px solid Highlight;\n  outline-offset: 2px;\n}\n\n[hidden] {\n  display: none !important;\n}\n", mJ = class {
 	#e;
 	#t;
 	#n;
@@ -58528,38 +58539,43 @@ var N7 = class extends VU {
 		let o = document.createElement("span");
 		o.className = "mapml-layer-item-name";
 		let s = `mapml-layer-item-name-${O7()}`;
-		o.id = s;
-		let c = this.legendUrl;
-		if (c !== null) {
-			let e = document.createElement("a");
-			e.href = c, e.target = "_blank", e.rel = "noopener noreferrer", e.textContent = this.label, e.draggable = !1, e.addEventListener("click", (e) => {
-				e.stopPropagation();
-			}), o.appendChild(e);
-		} else o.textContent = this.label;
-		t.setAttribute("aria-labelledby", s), i.appendChild(o);
-		let l = document.createElement("div");
-		l.className = "mapml-layer-item-controls", n.appendChild(l);
-		let u = document.createElement("button");
-		u.type = "button", u.className = "mapml-layer-item-remove-control mapml-button", u.title = e.lmRemoveLayer, u.innerHTML = "<span aria-hidden='true'>&#10005;</span>", u.addEventListener("click", (e) => {
+		o.id = s, o.textContent = this.label, t.setAttribute("aria-labelledby", s), i.appendChild(o);
+		let c = document.createElement("div");
+		c.className = "mapml-layer-item-controls", n.appendChild(c);
+		let l = document.createElement("button");
+		l.type = "button", l.className = "mapml-layer-item-remove-control mapml-button", l.title = e.lmRemoveLayer, l.innerHTML = "<span aria-hidden='true'>&#10005;</span>", l.addEventListener("click", (e) => {
 			e.preventDefault(), e.stopPropagation(), this.remove();
-		}), l.appendChild(u);
-		let d = document.createElement("button");
-		d.type = "button", d.className = "mapml-layer-item-settings-control mapml-button", d.title = e.lmLayerSettings, d.setAttribute("aria-expanded", String(this.#r));
-		let f = document.createElement("span");
-		f.className = "mapml-button-icon", f.setAttribute("aria-hidden", "true"), f.appendChild(k7()), d.appendChild(f), d.addEventListener("click", () => {
+		}), c.appendChild(l);
+		let u = document.createElement("button");
+		u.type = "button", u.className = "mapml-layer-item-settings-control mapml-button", u.title = e.lmLayerSettings, u.setAttribute("aria-expanded", String(this.#r));
+		let d = document.createElement("span");
+		d.className = "mapml-button-icon", d.setAttribute("aria-hidden", "true"), d.appendChild(k7()), u.appendChild(d), u.addEventListener("click", () => {
 			let e = !!r.hidden;
-			r.hidden = !e, this.#r = e, d.setAttribute("aria-expanded", String(e));
-		}), l.appendChild(d);
-		let p = document.createElement("details");
-		p.className = "mapml-layer-item-opacity mapml-control-layers", r.appendChild(p);
-		let m = document.createElement("summary");
-		m.textContent = e.lcOpacity;
-		let h = `mapml-layer-item-opacity-${O7()}`;
-		m.id = h, p.appendChild(m);
-		let g = document.createElement("input");
-		g.type = "range", g.min = "0", g.max = "1", g.step = "0.1", g.value = String(this.#e.getOpacity()), g.setAttribute("aria-labelledby", h), g.addEventListener("input", () => {
-			this.setOpacity(Number(g.value));
-		}), p.appendChild(g), this.#a = g;
+			r.hidden = !e, this.#r = e, u.setAttribute("aria-expanded", String(e));
+		}), c.appendChild(u);
+		let f = document.createElement("details");
+		f.className = "mapml-layer-item-opacity mapml-control-layers", r.appendChild(f);
+		let p = document.createElement("summary");
+		p.textContent = e.lcOpacity;
+		let m = `mapml-layer-item-opacity-${O7()}`;
+		p.id = m, f.appendChild(p);
+		let h = document.createElement("input");
+		h.type = "range", h.min = "0", h.max = "1", h.step = "0.1", h.value = String(this.#e.getOpacity()), h.setAttribute("aria-labelledby", m), h.addEventListener("input", () => {
+			this.setOpacity(Number(h.value));
+		}), f.appendChild(h), this.#a = h;
+		let g = this.legendUrl;
+		if (g !== null) {
+			let t = document.createElement("details");
+			t.className = "mapml-layer-item-legend mapml-control-layers";
+			let n = document.createElement("summary");
+			n.textContent = e.lmLegend, t.appendChild(n);
+			let i = document.createElement("a");
+			i.href = g, i.target = "_blank", i.rel = "noopener noreferrer", i.draggable = !1, i.className = "mapml-layer-item-legend-link";
+			let a = document.createElement("img");
+			a.alt = `${this.label} ${e.lmLegend}`, a.referrerPolicy = "no-referrer", a.loading = "lazy", a.decoding = "async", a.className = "mapml-layer-item-legend-image", a.src = g, a.addEventListener("error", () => {
+				i.textContent = e.lmOpenInNewTab, a.remove();
+			}), i.appendChild(a), t.appendChild(i), r.appendChild(t);
+		}
 		let _ = this.contentRoot.querySelectorAll("map-link[rel=\"style\"], map-link[rel=\"self style\"], map-link[rel=\"style self\"]");
 		if (_.length > 1) {
 			let t = document.createElement("details");
@@ -58577,7 +58593,7 @@ var N7 = class extends VU {
 		v.className = "mapml-layer-grouped-extents", v.setAttribute("aria-label", e.lcSublayers);
 		let y = 0;
 		for (let t of this.#B()) t.hasAttribute("hidden") || (v.appendChild(t.getLayerControlHTML(e)), y += 1);
-		y === 0 && v.setAttribute("hidden", ""), r.appendChild(v), this.disabled && (t.classList.add("mapml-layer-item-disabled"), a.disabled = !0, a.setAttribute("aria-disabled", "true"), g.disabled = !0, g.setAttribute("aria-disabled", "true"), i.style.fontStyle = "italic", m.style.fontStyle = "italic"), t._mapLayer = this;
+		y === 0 && v.setAttribute("hidden", ""), r.appendChild(v), this.disabled && (t.classList.add("mapml-layer-item-disabled"), a.disabled = !0, a.setAttribute("aria-disabled", "true"), h.disabled = !0, h.setAttribute("aria-disabled", "true"), i.style.fontStyle = "italic", p.style.fontStyle = "italic"), t._mapLayer = this;
 		let b = this.viewer, x = b?.renderRoot ?? null;
 		return b && x && A7({
 			fieldset: t,

@@ -20943,7 +20943,7 @@ class RS extends zi {
     n.className = "leaflet-control-layers-toggle", n.href = "#", n.title = t.locale.btnLayers, n.setAttribute("role", "button"), n.setAttribute("aria-label", t.locale.btnLayers);
     const s = document.createElement("div");
     s.className = "leaflet-control-layers-list", e.append(n, s), super({ element: e }), this._viewer = t, this._container = e, this._toggle = n, this._list = s, this._expand = (r) => {
-      r == null || r.preventDefault(), e.classList.add("leaflet-control-layers-expanded"), (r == null ? void 0 : r.type) === "click" && r.detail === 0 && setTimeout(() => this._focusFirstCheckbox(), 0);
+      r == null || r.preventDefault(), e.classList.add("leaflet-control-layers-expanded"), this._fitToMap(), (r == null ? void 0 : r.type) === "click" && r.detail === 0 && setTimeout(() => this._focusFirstCheckbox(), 0);
     }, this._collapse = () => {
       var r;
       (r = this._viewer._contextMenu) != null && r.isLayerMenuOpen || e.classList.remove("leaflet-control-layers-expanded");
@@ -20957,19 +20957,21 @@ class RS extends zi {
       this._openLayerContextMenu(r), r.preventDefault(), r.stopPropagation();
     }, e.addEventListener("contextmenu", this._onContextMenu), this._outsideTouch = (r) => {
       r.target instanceof Node && !e.contains(r.target) && this._collapse();
-    }, this._rebuild = () => this._rebuildList(), t.addEventListener("mapml:layerschanged", this._rebuild), this._rebuildList();
+    }, this._fitObserver = new ResizeObserver(() => {
+      cancelAnimationFrame(this._fitFrame), this._fitFrame = requestAnimationFrame(() => this._fitToMap());
+    }), this._rebuild = () => this._rebuildList(), t.addEventListener("mapml:layerschanged", this._rebuild), this._rebuildList();
   }
   // Called by the viewer's _deleteControls when it disconnects. Stop listening
   // to the viewer: its map is gone, and a re-attached viewer builds a new
   // layer control, so this one would otherwise rebuild against a dead map.
   destroy() {
-    this._viewer.removeEventListener("mapml:layerschanged", this._rebuild), this._stopHoverCheck();
+    this._viewer.removeEventListener("mapml:layerschanged", this._rebuild), this._stopHoverCheck(), this._fitObserver.disconnect(), cancelAnimationFrame(this._fitFrame);
   }
   // Called by map.addControl / removeControl; wire the map-scoped listeners.
   setMap(t) {
     var n, s;
     const e = this.getMap();
-    e && (Ig(this._collapseKeys), (n = e.getTargetElement()) == null || n.removeEventListener("touchstart", this._outsideTouch)), super.setMap(t), t && (this._collapseKeys = [
+    e && (Ig(this._collapseKeys), (n = e.getTargetElement()) == null || n.removeEventListener("touchstart", this._outsideTouch), this._fitObserver.unobserve(e.getViewport())), super.setMap(t), t && (this._fitObserver.observe(t.getViewport()), this._collapseKeys = [
       t.once("moveend", () => {
         this._collapseKeys.push(t.on("movestart", this._collapse));
       }),
@@ -20989,7 +20991,7 @@ class RS extends zi {
     const t = this._list, e = this._container;
     if (!t || !e)
       return;
-    t.replaceChildren();
+    t.replaceChildren(), this._overlays && (this._fitObserver.unobserve(this._overlays), this._overlays = null);
     const n = this._viewer.layers.filter(
       (r) => !r.hasAttribute("hidden") && !(r._mql && !r._mql.matches) && typeof r.getLayerControlHTML == "function"
     );
@@ -21002,7 +21004,7 @@ class RS extends zi {
     s.className = "leaflet-control-layers-overlays";
     for (const r of n)
       s.appendChild(r.getLayerControlHTML(this._viewer.locale));
-    t.appendChild(s), e.classList.contains("leaflet-control-layers-expanded") && this._checkHoverOnNextMove();
+    t.appendChild(s), this._overlays = s, this._fitObserver.observe(s), e.classList.contains("leaflet-control-layers-expanded") && this._checkHoverOnNextMove();
   }
   // Replacing the list removes the element under the pointer (e.g. the style
   // radio just clicked), and the browser then sends the container no
@@ -21020,6 +21022,18 @@ class RS extends zi {
   }
   _stopHoverCheck() {
     this._hoverCheck && (document.removeEventListener("mousemove", this._hoverCheck, !0), this._hoverCheck = null);
+  }
+  // Leaflet's Control.Layers expand() sizing, for an open control (MapML.js
+  // LayerControl _fitToMap): cap the list at the map's height, less the
+  // control's offset and 50px, and let it scroll. scrollHeight is the
+  // content's height whether the list is capped or not, so refitting keeps
+  // the list's scroll position.
+  _fitToMap() {
+    const t = this.getMap(), e = this._list;
+    if (!t || !this._container.classList.contains("leaflet-control-layers-expanded"))
+      return;
+    const n = t.getViewport().clientHeight - (this._container.offsetTop + 50);
+    n < e.scrollHeight ? (e.classList.add("leaflet-control-layers-scrollbar"), e.style.height = `${n}px`) : (e.classList.remove("leaflet-control-layers-scrollbar"), e.style.height = "");
   }
   _focusFirstCheckbox() {
     var t, e;
@@ -21122,6 +21136,14 @@ const PS = (
   min-width: 180px;
 }
 
+/* A list taller than the map scrolls (LayerControl _fitToMap); from
+   leaflet.css. */
+.mapml-layer-control .leaflet-control-layers-scrollbar {
+  overflow-y: scroll;
+  overflow-x: hidden;
+  padding-right: 5px;
+}
+
 .mapml-layer-control fieldset {
   border: none;
   margin: 0;
@@ -21220,6 +21242,19 @@ label.mapml-layer-item-toggle {
 
 .mapml-layer-item-name a {
   color: revert;
+}
+
+.mapml-layer-item-legend-link {
+  display: inline-block;
+  margin-block-start: 0.25rem;
+}
+
+.mapml-layer-item-legend-image {
+  display: block;
+  max-width: min(100%, 16rem);
+  height: auto;
+  border: 1px solid #e3e3e3;
+  border-radius: 2px;
 }
 
 /* Generic seamless button */
@@ -39325,12 +39360,7 @@ function d4(i, t) {
   const l = document.createElement("span");
   l.className = "mapml-layer-item-name";
   const h = `mapml-layer-item-name-${jr()}`;
-  if (l.id = h, i._legendUrl) {
-    const w = document.createElement("a");
-    w.text = " " + i.label, w.href = i._legendUrl, w.target = "_blank", w.rel = "noopener noreferrer", w.draggable = !1, l.appendChild(w);
-  } else
-    l.textContent = i.label;
-  n.setAttribute("aria-labelledby", h), o.appendChild(l), i._layerControlLabel = l;
+  l.id = h, l.textContent = i.label, n.setAttribute("aria-labelledby", h), o.appendChild(l), i._layerControlLabel = l;
   const c = document.createElement("div");
   c.className = "mapml-layer-item-controls", s.appendChild(c);
   const u = document.createElement("button");
@@ -39351,9 +39381,20 @@ function d4(i, t) {
   const g = `mapml-layer-item-opacity-${jr()}`;
   p.id = g, m.appendChild(p);
   const _ = document.createElement("input");
-  _.type = "range", _.min = "0", _.max = "1", _.step = "0.1", _.value = String(i.getLayerGroup().getOpacity()), _.setAttribute("aria-labelledby", g), _.addEventListener("input", () => {
+  if (_.type = "range", _.min = "0", _.max = "1", _.step = "0.1", _.value = String(i.getLayerGroup().getOpacity()), _.setAttribute("aria-labelledby", g), _.addEventListener("input", () => {
     i.setOpacity(Number(_.value));
-  }), m.appendChild(_), i._opacitySlider = _;
+  }), m.appendChild(_), i._opacitySlider = _, i._legendUrl) {
+    const w = document.createElement("details");
+    w.className = "mapml-layer-item-legend mapml-control-layers";
+    const E = document.createElement("summary");
+    E.textContent = t.lmLegend, w.appendChild(E);
+    const C = document.createElement("a");
+    C.href = i._legendUrl, C.target = "_blank", C.rel = "noopener noreferrer", C.draggable = !1, C.className = "mapml-layer-item-legend-link";
+    const S = document.createElement("img");
+    S.alt = `${i.label} ${t.lmLegend}`, S.referrerPolicy = "no-referrer", S.loading = "lazy", S.decoding = "async", S.className = "mapml-layer-item-legend-image", S.src = i._legendUrl, S.addEventListener("error", () => {
+      C.textContent = t.lmOpenInNewTab, S.remove();
+    }), C.appendChild(S), w.appendChild(C), r.appendChild(w);
+  }
   const x = (e == null ? void 0 : e.querySelectorAll(
     'map-link[rel=style],map-link[rel="self style"],map-link[rel="style self"]'
   )) ?? [];
