@@ -35,7 +35,7 @@
   const LIBRARIES = {
     leaflet: {
       label: 'MapML.js (Leaflet)',
-      src: 'dist/MapML.js/dist/mapml.js'
+      src: 'dist/MapML-Leaflet/dist/mapml.js'
     },
     openlayers: {
       label: 'MapML-OpenLayers',

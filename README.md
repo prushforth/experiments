@@ -6,13 +6,20 @@ Hosts experiments for the [Web Map Custom Element](https://github.com/Maps4HTML/
 
 Experiments are listed here: https://maps4html.org/experiments/index.html
 
-## Creating a three-implementation experiment
+## Creating a three- or four-implementation experiment
 
 An experiment compares one use case in MapML.js (Leaflet), MapML-MapLibre and
 MapML-OpenLayers, each in its own `<iframe>`, because each library defines its
-own `<mapml-viewer>`. [templates/use-case/](templates/use-case/) is the folder to
-copy. Its [index.html](templates/use-case/index.html) comment describes the
-layout. For a single map in one library, copy
+own `<mapml-viewer>`. Pick the template folder to copy:
+
+- [templates/use-case/](templates/use-case/): those three implementations,
+  with both `<mapml-viewer>` and `<map is="web-map">` variants.
+- [templates/use-case-4/](templates/use-case-4/): the same three plus the GC
+  Design System map component, `<gcds-ext-map>`, as a fourth frame (see
+  [the fourth implementation](#the-fourth-implementation-gcds-ext-map) below).
+
+Each template's `index.html` comment describes its layout. For a single map in
+one library, copy
 [templates/full-page/index.html](templates/full-page/index.html) instead.
 
 1. **Build the libraries into `dist/`.** Pages load them from there, through
@@ -20,7 +27,7 @@ layout. For a single map in one library, copy
    checkout:
 
    ```sh
-   (cd ../mapml.js && npx grunt experiments)        # dist/MapML.js/
+   (cd ../mapml.js && npx grunt experiments)        # dist/MapML-Leaflet/
    (cd ../MapML-MapLibre && npm run experiments)    # dist/MapML-MapLibre/
    (cd ../MapML-OpenLayers && npm run experiments)  # dist/MapML-OpenLayers/
    ```
@@ -42,7 +49,8 @@ layout. For a single map in one library, copy
    case:
 
    ```sh
-   cp -r templates/use-case styling/my-use-case
+   cp -r templates/use-case styling/my-use-case     # three implementations
+   cp -r templates/use-case-4 styling/my-use-case   # or four
    ```
 
 3. **Fix the script path in every page.** Each page has one relative path, the
@@ -72,7 +80,7 @@ layout. For a single map in one library, copy
    - Write the markup in one frame, for example `inline/leaflet/index.html`,
      between its `<!-- code -->` and `<!-- /code -->` markers. That's what the
      comparison page shows under **View code** and what **Copy code** copies.
-   - Copy it to the other two frames. Only `data-impl`, the `<title>` and the
+   - Copy it to the other frames. Only `data-impl`, the `<title>` and the
      `<h1>` differ. Check with
      `diff inline/leaflet/index.html inline/ol/index.html`.
    - Each frame's `web-map.html` has the same layer markup inside
@@ -125,20 +133,26 @@ layout. For a single map in one library, copy
     with a **Candidate issues** section. Then add a row for it to the table
     below.
 
-### Adding a fourth implementation: gcds-ext-map
+### The fourth implementation: gcds-ext-map
 
-[interoperability/framework/](interoperability/framework/) extends
-the template with a fourth frame, `stencil/`, for `<gcds-ext-map>`, in both
-its `inline/` and `remote/` variants:
+[templates/use-case-4/](templates/use-case-4/) is modelled on
+[interoperability/framework/](interoperability/framework/). It differs from the
+three-implementation template in these ways, in both its `inline/` and
+`remote/` variants:
 
-- The frame is a copy of another frame with `data-impl="gcds"` (which loads
-  `dist/gcds-ext-map/`) and the root element renamed from `<mapml-viewer>` to
-  `<gcds-ext-map>`. The layer markup inside it is the same.
-- `<gcds-ext-map>` has no `<map is="web-map">` form, so drop the root element
-  axis: no `web-map.html` pages, and a landing page with a single column.
-- The comparison page adds a fourth `.example` and the `examples-four` class on
-  `<main class="examples">`, which lays the frames out four, two or one across,
-  so they never wrap three over one.
+- A fourth frame, `stencil/`, is a copy of another frame with
+  `data-impl="gcds"` (which loads `dist/gcds-ext-map/`), the GC Design System
+  core stylesheet and script, and the root element renamed from
+  `<mapml-viewer>` to `<gcds-ext-map>`. The layer markup inside it is the same:
+  when you copy the authored map between frames (step 5), rename only the root
+  element in `stencil/`.
+- `<gcds-ext-map>` has no `<map is="web-map">` form, so there is no root
+  element axis: no `web-map.html` pages, and a landing page with a single
+  column.
+- The comparison pages have a fourth `.example` and the `examples-four` class
+  on `<main class="examples">`, which lays the frames out four, two or one
+  across, so they never wrap three over one. Keep the column order MapML.js,
+  MapML-MapLibre, MapML-OpenLayers, Stencil.js.
 
 ## Findings to raise as issues
 

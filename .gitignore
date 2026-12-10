@@ -1,5 +1,5 @@
 /dist/*
-!/dist/MapML.js/
+!/dist/MapML-Leaflet/
 !/dist/MapML-MapLibre/
 !/dist/MapML-OpenLayers/
 !/dist/gcds-ext-map/
