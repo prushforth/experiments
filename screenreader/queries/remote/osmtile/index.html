@@ -3,22 +3,23 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Fire danger queries &mdash; OSMTILE, remote MapML</title>
+    <title>Large fire queries &mdash; OSMTILE, remote MapML</title>
     <script src="../../../../templates/experiment.js"></script>
   </head>
   <body>
     <header class="experiment-header">
       <p class="experiment-breadcrumb"><a data-home href="../../../../index.html">Experiments</a></p>
-      <h1>Fire danger queries, in Web Mercator, from remote MapML</h1>
+      <h1>Large fire queries, in Web Mercator, from remote MapML</h1>
       <p class="lede">
         The same maps as the <a href="../../inline/osmtile/">inline version</a>, except that
-        the page says only <code>&lt;map-layer src="fire-danger.mapml"&gt;</code> for the fire
-        danger layer. The WMS image and query templates, the style
-        <code>&lt;map-select&gt;</code>, and the legend and licence links are in that
-        document, which is how the service could publish a queryable layer for anyone to put
-        on a page.
+        the page says only <code>&lt;map-layer src="nfdb-point.mapml"&gt;</code> for the fires
+        layer. That document is GeoServer's own answer to a <code>GetMap</code> request with
+        <code>format=text/mapml</code>, saved next to the page: the WMS image and query
+        templates, the legend link, the point styles and links to the layer's other styles
+        and projections are all in it, which is how the service publishes a queryable layer
+        for anyone to put on a page.
       </p>
-      <p class="experiment-feature-tags" data-tags="rel-query projections keyboard-access hidden legends map-select map-caption">
+      <p class="experiment-feature-tags" data-tags="rel-query projections keyboard-access hidden legends css alternate-styles map-caption">
         <span class="experiment-nav-label">Feature tags</span>
       </p>
       <nav class="experiment-nav" aria-labelledby="content-type-label">
@@ -37,13 +38,13 @@
       <article class="example">
         <h2>MapML.js (Leaflet)</h2>
         <div class="example-map">
-          <iframe src="leaflet/" title="Queryable fire danger forecast in Web Mercator, from remote MapML, rendered by MapML.js" loading="lazy" allowfullscreen></iframe>
+          <iframe src="leaflet/" title="Queryable map of large fires in Web Mercator, from remote MapML, rendered by MapML.js" loading="lazy" allowfullscreen></iframe>
         </div>
         <div class="example-description">
           <p>
             The document names itself with <code>&lt;map-title&gt;</code>, so the layer
-            control reads <em>Fire Danger / Risque d'incendie</em> without the page saying
-            so, and the name still links to the legend from the document's
+            control reads <em>National Fire Database fire point data</em> without the page
+            saying so, and the name still links to the legend from the document's
             <code>&lt;map-head&gt;</code>.
           </p>
         </div>
@@ -52,14 +53,14 @@
       <article class="example">
         <h2>MapML-MapLibre</h2>
         <div class="example-map">
-          <iframe src="maplibre/" title="Queryable fire danger forecast in Web Mercator, from remote MapML, rendered by MapML-MapLibre" loading="lazy" allowfullscreen></iframe>
+          <iframe src="maplibre/" title="Queryable map of large fires in Web Mercator, from remote MapML, rendered by MapML-MapLibre" loading="lazy" allowfullscreen></iframe>
         </div>
         <div class="example-description">
           <p>
-            Remote MapML is XHTML, so the bare <code>checked</code> and
-            <code>selected</code> attributes of the inline version are written
-            <code>checked="checked"</code> and <code>selected="selected"</code>: the same
-            declarations, spelled the way an XML parser requires.
+            Remote MapML is XHTML, so GeoServer writes the extent's boolean attributes in
+            full, <code>checked="checked"</code> and <code>hidden="hidden"</code>: the
+            declarations an HTML page would write bare, spelled the way an XML parser
+            requires.
           </p>
         </div>
       </article>
@@ -67,7 +68,7 @@
       <article class="example">
         <h2>MapML-OpenLayers</h2>
         <div class="example-map">
-          <iframe src="ol/" title="Queryable fire danger forecast in Web Mercator, from remote MapML, rendered by MapML-OpenLayers" loading="lazy" allowfullscreen></iframe>
+          <iframe src="ol/" title="Queryable map of large fires in Web Mercator, from remote MapML, rendered by MapML-OpenLayers" loading="lazy" allowfullscreen></iframe>
         </div>
         <div class="example-description">
           <p>
@@ -90,8 +91,11 @@
       <p>
         The basemap layer is still inline and <code>hidden</code>, so the layer control lists
         only the remote layer. Each frame fetches its own copy of
-        <code>fire-danger.mapml</code>, so that <em>View code</em> and <em>Open full
-        page</em> show a self-contained example; the three copies are identical.
+        <code>nfdb-point.mapml</code>, so that <em>View code</em> and <em>Open full
+        page</em> show a self-contained example; the three copies are identical. They are
+        saved rather than fetched from GeoServer, so loading the page costs the service only
+        its images; choosing another style in the layer control does fetch that style's
+        document from the live service.
       </p>
     </footer>
   </body>

@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Fire danger queries &mdash; CBMTILE, inline MapML</title>
+    <title>Large fire queries &mdash; CBMTILE, inline MapML</title>
     <script src="../../../../templates/experiment.js"></script>
   </head>
   <body>
     <header class="experiment-header">
       <p class="experiment-breadcrumb"><a data-home href="../../../../index.html">Experiments</a></p>
-      <h1>Fire danger queries, in Canada Lambert</h1>
+      <h1>Large fire queries, in Canada Lambert</h1>
       <p class="lede">
-        The same forecast and the same queries as the <a href="../osmtile/">Web Mercator
+        The same fires and the same queries as the <a href="../osmtile/">Web Mercator
         version</a>, with the map, the basemap and the WMS requests all in
-        <code>CBMTILE</code> (<code>EPSG:3978</code>), the Lambert projection the Canadian
+        <code>CBMTILE</code>, the Lambert projection the Canadian
         services are built for.
       </p>
-      <p class="experiment-feature-tags" data-tags="rel-query projections keyboard-access hidden legends map-select map-caption">
+      <p class="experiment-feature-tags" data-tags="rel-query projections keyboard-access hidden legends css map-caption">
         <span class="experiment-nav-label">Feature tags</span>
       </p>
       <nav class="experiment-nav" aria-labelledby="content-type-label">
@@ -35,7 +35,7 @@
       <article class="example">
         <h2>MapML.js (Leaflet)</h2>
         <div class="example-map">
-          <iframe src="leaflet/" title="Queryable fire danger forecast in Canada Lambert, rendered by MapML.js" loading="lazy" allowfullscreen></iframe>
+          <iframe src="leaflet/" title="Queryable map of large fires in Canada Lambert, rendered by MapML.js" loading="lazy" allowfullscreen></iframe>
         </div>
         <div class="example-description">
           <p>
@@ -47,13 +47,13 @@
       <article class="example">
         <h2>MapML-MapLibre</h2>
         <div class="example-map">
-          <iframe src="maplibre/" title="Queryable fire danger forecast in Canada Lambert, rendered by MapML-MapLibre" loading="lazy" allowfullscreen></iframe>
+          <iframe src="maplibre/" title="Queryable map of large fires in Canada Lambert, rendered by MapML-MapLibre" loading="lazy" allowfullscreen></iframe>
         </div>
         <div class="example-description">
           <p>
             MapLibre now draws <code>CBMTILE</code> as well as Web Mercator, so the Lambert
-            tiles and the <code>EPSG:3978</code> WMS image line up here as they do in the
-            other two, and the popup is again titled <q>Feature</q>.
+            tiles and the <code>CBMTILE</code> WMS image line up here as they do in the
+            other two.
           </p>
         </div>
       </article>
@@ -61,11 +61,11 @@
       <article class="example">
         <h2>MapML-OpenLayers</h2>
         <div class="example-map">
-          <iframe src="ol/" title="Queryable fire danger forecast in Canada Lambert, rendered by MapML-OpenLayers" loading="lazy" allowfullscreen></iframe>
+          <iframe src="ol/" title="Queryable map of large fires in Canada Lambert, rendered by MapML-OpenLayers" loading="lazy" allowfullscreen></iframe>
         </div>
         <div class="example-description">
           <p>
-            For the same place, the query returns the same rating here as in the other two,
+            For the same place, the query returns the same fires here as in the other two,
             and as in all three Web Mercator maps: the projection changes the request, not the
             answer.
           </p>
@@ -78,13 +78,11 @@
       <p>
         As in the <a href="../osmtile/">Web Mercator version</a>: Tab to a map, press
         <kbd>Enter</kbd> or <kbd>Space</kbd> to query its centre, and focus moves to the
-        popup; <kbd>Escape</kbd> returns it to the map. Outside the forecast area the service
-        answers with its no-data value, <code>-3.4028234663852886e+38</code>, which is read
-        out as if it were a rating.
+        popup; <kbd>Escape</kbd> returns it to the map.
       </p>
       <p>
         The faint rectangle around Canada is drawn by the Lambert basemap's own tiles; it is
-        not the fire danger layer's extent.
+        not the fires layer's extent.
       </p>
     </footer>
   </body>

@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Fire danger queries, remote, OSMTILE — MapML-MapLibre</title>
+    <title>Large fire queries, remote, OSMTILE — MapML-MapLibre</title>
     <script src="../../../../../templates/experiment.js" data-impl="maplibre"></script>
   </head>
   <body class="full-page">
     <main class="example">
-      <h1 class="visually-hidden">Queryable fire danger forecast in Web Mercator, from remote MapML, rendered by MapML-MapLibre</h1>
+      <h1 class="visually-hidden">Queryable map of large fires in Web Mercator, from remote MapML, rendered by MapML-MapLibre</h1>
       <div class="example-map">
         <!-- code -->
         <mapml-viewer projection="OSMTILE" zoom="3" lat="55" lon="-95" controls controlslist="static" static>
-          <map-caption>Fire danger forecast for Canada, 25 November 2026</map-caption>
+          <map-caption>Large fires (200 hectares or more) in Canada, 1970 to 2025</map-caption>
           <map-layer label="Canada Base Map" checked hidden>
             <map-extent checked units="OSMTILE">
               <map-link rel="license" href="https://open.canada.ca/en/open-government-licence-canada" title="Open Government Licence - Canada"></map-link>
@@ -23,7 +23,7 @@
               <map-link rel="tile" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_TXT_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
             </map-extent>
           </map-layer>
-          <map-layer src="fire-danger.mapml" checked></map-layer>
+          <map-layer src="nfdb-point.mapml" checked></map-layer>
         </mapml-viewer>
         <!-- /code -->
       </div>
