@@ -47153,7 +47153,7 @@ var fJ = class {
 		let e = this.#n.historyIndex > 0;
 		this.#t.setAttribute("aria-disabled", e ? "false" : "true");
 	}
-}, hJ = "\n.mapml-reload-button button.mapml-button {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  color: #333;\n}\n\n.mapml-reload-button .mapml-reload-button-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  font-size: 30px;\n  font-weight: 700;\n  line-height: 1;\n}\n\n.mapml-reload-button button.mapml-button[aria-disabled='true'],\n.mapml-reload-button button.mapml-button:disabled {\n  color: #bbb;\n  cursor: default;\n}\n", gJ = class {
+}, hJ = "\n.mapml-reload-button button.mapml-button {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  color: #333;\n}\n\n.mapml-reload-button .mapml-reload-button-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  font-size: 30px;\n  font-weight: 700;\n  line-height: 1;\n}\n\n/* As MapML.js (mapml.css): a disabled button is a #bbb glyph on #f4f4f4. */\n.mapml-reload-button button.mapml-button[aria-disabled='true'],\n.mapml-reload-button button.mapml-button:disabled {\n  color: #bbb;\n  background-color: #f4f4f4;\n  cursor: default;\n}\n", gJ = class {
 	#e;
 	#t;
 	#n;
