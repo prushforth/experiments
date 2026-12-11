@@ -11,7 +11,7 @@
       <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a></p>
       <h1>Non-geographic image map, declared inline in a <code>&lt;map is="web-map"&gt;</code></h1>
       <p class="lede">
-        The same painting and the same linked figures, hosted by the customized built-in
+        The same painting and the same linked figures, hosted by a
         <code>&lt;map&gt;</code>. A picture with clickable regions in it is what
         <code>&lt;map&gt;</code> has always been for; the difference is that these regions are
         content — named, focusable, and still there when the image is zoomed.
@@ -53,11 +53,10 @@
         </div>
         <div class="example-description">
           <p>
-            The same <code>WGS84</code> painting, hosted by <code>&lt;map&gt;</code>. In WebKit the
-            customized built-in never upgrades, in this column as in the other two, and the
-            page is left with what a <code>&lt;map&gt;</code> always had: an
-            <code>&lt;img usemap&gt;</code> with an <code>&lt;area&gt;</code> per figure, each
-            linking to a close-up of it.
+            The same <code>WGS84</code> painting, hosted by <code>&lt;map&gt;</code>. In Safari
+            the <code>&lt;map&gt;</code> stays an image map, in this column as in the other two:
+            an <code>&lt;img usemap&gt;</code> with an <code>&lt;area&gt;</code> per figure,
+            each linking to a close-up of it.
           </p>
         </div>
       </article>
@@ -85,6 +84,31 @@
         and the two versions of the girl show that the author can change the answer by scale.
         The fallback is exactly such an image map, for one rendering: the map's starting view,
         its areas computed from the figures by <code>fallback/build.py</code>.
+      </p>
+      <h2>Browser engine interoperability</h2>
+      <p>
+        The page is the same in every browser; what differs is what the browser engine does
+        with it. Where the <code>&lt;map&gt;</code> renders MapML (here because a script
+        teaches it to, standing in for a browser that would do so natively) it is a map. Where
+        it doesn't, the page is left with what a <code>&lt;map&gt;</code> has always given it:
+        the <code>&lt;img usemap&gt;</code> it names, with an <code>&lt;area&gt;</code> per
+        figure, each a link to a close-up. Turn scripting off and any browser shows that image
+        map; Safari shows it with scripting on.
+      </p>
+      <p>
+        The <code>is="web-map"</code> attribute is only the means by which a script can give a
+        <code>&lt;map&gt;</code> new behaviour today; this page makes no case for it. The
+        question is about the <code>&lt;map&gt;</code> element: whether a map element built
+        into browsers should keep the image map as its fallback, so that a page still has its
+        picture and its links, without any script, where the map can't be drawn. The MapML
+        inside the <code>&lt;map&gt;</code> stays hidden there, and the elements that would
+        render it leave the page alone.
+      </p>
+      <p>
+        That fallback has a cost: an image map is a single rendering, its areas are pixels of
+        it, and they have to be generated from the figures and generated again when the
+        figures change. The other fallback, a script that supplies the map where the browser
+        can't, would be the more useful one; it has no experiment yet.
       </p>
     </footer>
   </body>
