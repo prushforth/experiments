@@ -16,7 +16,7 @@
         <code>&lt;map&gt;</code> has always been for; the difference is that these regions are
         content — named, focusable, and still there when the image is zoomed.
       </p>
-      <p class="experiment-feature-tags" data-tags="tms non-geo wgs84 map-a map-feature keyboard-access rendering-order">
+      <p class="experiment-feature-tags" data-tags="tms non-geo wgs84 map-a map-feature keyboard-access rendering-order progressive-enhancement graceful-degradation">
         <span class="experiment-nav-label">Feature tags</span>
       </p>
       <nav class="experiment-nav" aria-labelledby="content-type-label">
@@ -54,12 +54,10 @@
         <div class="example-description">
           <p>
             The same <code>WGS84</code> painting, hosted by <code>&lt;map&gt;</code>. In WebKit the
-            customized built-in never upgrades, in this column as in the other two.
-          </p>
-          <p>
-            Worth comparing with the <code>&lt;area&gt;</code>-based image map in
-            <a href="../../../progressive-enhancement/">Progressive enhancement</a>, which is
-            what a browser is left with when the element does not upgrade.
+            customized built-in never upgrades, in this column as in the other two, and the
+            page is left with what a <code>&lt;map&gt;</code> always had: an
+            <code>&lt;img usemap&gt;</code> with an <code>&lt;area&gt;</code> per figure, each
+            linking to a close-up of it.
           </p>
         </div>
       </article>
@@ -85,6 +83,8 @@
         image is scaled or panned, because its coordinates are pixels of a particular rendering.
         These figures are in the painting's own coordinate system, so they survive zooming —
         and the two versions of the girl show that the author can change the answer by scale.
+        The fallback is exactly such an image map, for one rendering: the map's starting view,
+        its areas computed from the figures by <code>fallback/build.py</code>.
       </p>
     </footer>
   </body>

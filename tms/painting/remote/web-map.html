@@ -16,7 +16,7 @@
         <code>&lt;mapml-viewer&gt;</code> page beside them — a tiled artwork and the figures
         found in it do not care which element ends up showing them.
       </p>
-      <p class="experiment-feature-tags" data-tags="tms non-geo wgs84 map-a map-feature keyboard-access rendering-order">
+      <p class="experiment-feature-tags" data-tags="tms non-geo wgs84 map-a map-feature keyboard-access rendering-order progressive-enhancement graceful-degradation">
         <span class="experiment-nav-label">Feature tags</span>
       </p>
       <nav class="experiment-nav" aria-labelledby="content-type-label">
@@ -53,9 +53,10 @@
         </div>
         <div class="example-description">
           <p>
-            Remote documents in a <code>&lt;map&gt;</code> root: the most fragile of the four
-            cells, because in WebKit the customized built-in does not upgrade and there is
-            nothing in the page to fall back to.
+            Remote documents in a <code>&lt;map&gt;</code> root. In WebKit the customized
+            built-in does not upgrade and the figures are never fetched, so the page carries
+            its own copy of them as an image map: the <code>&lt;area&gt;</code>s
+            <code>fallback/build.py</code> writes from <code>people.mapml</code>.
           </p>
         </div>
       </article>
